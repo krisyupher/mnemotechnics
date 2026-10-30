@@ -15,6 +15,16 @@
           "sombras": [
             "⇑: Lo verdadero e inmutable (Norte)",
             "⇓: Lo falso y variable (Sur)"
+          ],
+          "items": [
+            {
+              "nota": "Lo verdadero e inmutable",
+              "orientacion": "Norte"
+            },
+            {
+              "nota": "Lo falso y variable",
+              "orientacion": "Sur"
+            }
           ]
         }
       ]

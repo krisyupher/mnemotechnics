@@ -17,6 +17,24 @@
             "🜂: Fuego · Belleza (Este)",
             "🜄: Agua · Creatividad (Sur)",
             "🜁: Aire · Practicidad (Oeste)"
+          ],
+          "items": [
+            {
+              "nota": "Tierra",
+              "orientacion": "Norte"
+            },
+            {
+              "nota": "Fuego",
+              "orientacion": "Este"
+            },
+            {
+              "nota": "Agua",
+              "orientacion": "Sur"
+            },
+            {
+              "nota": "Aire",
+              "orientacion": "Oeste"
+            }
           ]
         }
       ]

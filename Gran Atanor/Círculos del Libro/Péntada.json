@@ -18,6 +18,28 @@
             "水: Agua (Sur)",
             "木: Madera (Suroeste)",
             "火: Fuego (Noroeste)"
+          ],
+          "items": [
+            {
+              "nota": "Tierra",
+              "orientacion": "Noreste"
+            },
+            {
+              "nota": "Metal",
+              "orientacion": "Sureste"
+            },
+            {
+              "nota": "Agua",
+              "orientacion": "Sur"
+            },
+            {
+              "nota": "Madera",
+              "orientacion": "Suroeste"
+            },
+            {
+              "nota": "Fuego",
+              "orientacion": "Noroeste"
+            }
           ]
         }
       ]

@@ -22,6 +22,44 @@
             "Melpómene: Oeste",
             "Polimnia: Oeste",
             "Urania: Norte"
+          ],
+          "items": [
+            {
+              "nota": "Euterpe",
+              "orientacion": "Norte"
+            },
+            {
+              "nota": "Terpsícore",
+              "orientacion": "Norte"
+            },
+            {
+              "nota": "Erató",
+              "orientacion": "Este"
+            },
+            {
+              "nota": "Talía",
+              "orientacion": "Este"
+            },
+            {
+              "nota": "Calíope",
+              "orientacion": "Sur"
+            },
+            {
+              "nota": "Klío",
+              "orientacion": "Sur"
+            },
+            {
+              "nota": "Melpómene",
+              "orientacion": "Oeste"
+            },
+            {
+              "nota": "Polimnia",
+              "orientacion": "Oeste"
+            },
+            {
+              "nota": "Urania",
+              "orientacion": "Norte"
+            }
           ]
         }
       ]

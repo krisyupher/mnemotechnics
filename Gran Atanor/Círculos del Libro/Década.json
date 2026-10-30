@@ -23,6 +23,48 @@
             "Biná: Oeste",
             "Jésed: Oeste",
             "Gevurá: Norte"
+          ],
+          "items": [
+            {
+              "nota": "Tiféret",
+              "orientacion": "Norte"
+            },
+            {
+              "nota": "Netsaj",
+              "orientacion": "Este"
+            },
+            {
+              "nota": "Hod",
+              "orientacion": "Este"
+            },
+            {
+              "nota": "Yesod",
+              "orientacion": "Este"
+            },
+            {
+              "nota": "Maljut",
+              "orientacion": "Sur"
+            },
+            {
+              "nota": "Kéter",
+              "orientacion": "Sur"
+            },
+            {
+              "nota": "Jojmá",
+              "orientacion": "Oeste"
+            },
+            {
+              "nota": "Biná",
+              "orientacion": "Oeste"
+            },
+            {
+              "nota": "Jésed",
+              "orientacion": "Oeste"
+            },
+            {
+              "nota": "Gevurá",
+              "orientacion": "Norte"
+            }
           ]
         }
       ]

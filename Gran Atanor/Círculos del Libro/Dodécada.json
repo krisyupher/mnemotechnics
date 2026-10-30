@@ -25,6 +25,56 @@
             "♓︎: Piscis (Oeste)",
             "♈︎: Aries (Oeste)",
             "♉︎: Tauro (Norte)"
+          ],
+          "items": [
+            {
+              "nota": "Géminis",
+              "orientacion": "Norte"
+            },
+            {
+              "nota": "Cáncer",
+              "orientacion": "Este"
+            },
+            {
+              "nota": "Leo",
+              "orientacion": "Este"
+            },
+            {
+              "nota": "Virgo",
+              "orientacion": "Este"
+            },
+            {
+              "nota": "Libra",
+              "orientacion": "Este"
+            },
+            {
+              "nota": "Escorpio",
+              "orientacion": "Sur"
+            },
+            {
+              "nota": "Sagitario",
+              "orientacion": "Sur"
+            },
+            {
+              "nota": "Capricornio",
+              "orientacion": "Oeste"
+            },
+            {
+              "nota": "Acuario",
+              "orientacion": "Oeste"
+            },
+            {
+              "nota": "Piscis",
+              "orientacion": "Oeste"
+            },
+            {
+              "nota": "Aries",
+              "orientacion": "Oeste"
+            },
+            {
+              "nota": "Tauro",
+              "orientacion": "Norte"
+            }
           ]
         }
       ]

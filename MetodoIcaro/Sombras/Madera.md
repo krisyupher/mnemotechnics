@@ -1,0 +1,11 @@
+---
+tags: [sombra]
+---
+# Madera
+
+木. Elemento chino del crecimiento y la primavera. En el ciclo chino de generación nace de [[Agua]] y da origen a [[Fuego]].
+
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+## En el Método Ícaro
+- Sombra 4 de 5 de la [[Péntada]] · 木 · al [[Suroeste]] · Madera (Suroeste)
+%% auto-fin %%

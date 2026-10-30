@@ -21,6 +21,40 @@
             "Silencio",
             "Mente",
             "Verdad"
+          ],
+          "items": [
+            {
+              "nota": "Palabra",
+              "orientacion": "Norte"
+            },
+            {
+              "nota": "Vida",
+              "orientacion": "Noreste"
+            },
+            {
+              "nota": "Hombre",
+              "orientacion": "Este"
+            },
+            {
+              "nota": "Iglesia",
+              "orientacion": "Sureste"
+            },
+            {
+              "nota": "Profundidad",
+              "orientacion": "Sur"
+            },
+            {
+              "nota": "Silencio",
+              "orientacion": "Suroeste"
+            },
+            {
+              "nota": "Mente",
+              "orientacion": "Oeste"
+            },
+            {
+              "nota": "Verdad",
+              "orientacion": "Noroeste"
+            }
           ]
         }
       ]

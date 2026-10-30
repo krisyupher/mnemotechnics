@@ -35,6 +35,96 @@
             "ר: Resh",
             "ש: Shin",
             "ת: Tav"
+          ],
+          "items": [
+            {
+              "nota": "Álef",
+              "orientacion": "Sur"
+            },
+            {
+              "nota": "Bet",
+              "orientacion": "Suroeste"
+            },
+            {
+              "nota": "Guímel",
+              "orientacion": "Suroeste"
+            },
+            {
+              "nota": "Dálet",
+              "orientacion": "Suroeste"
+            },
+            {
+              "nota": "He",
+              "orientacion": "Oeste"
+            },
+            {
+              "nota": "Vav",
+              "orientacion": "Oeste"
+            },
+            {
+              "nota": "Zain",
+              "orientacion": "Oeste"
+            },
+            {
+              "nota": "Jet",
+              "orientacion": "Noroeste"
+            },
+            {
+              "nota": "Tet",
+              "orientacion": "Noroeste"
+            },
+            {
+              "nota": "Yod",
+              "orientacion": "Noroeste"
+            },
+            {
+              "nota": "Kaf",
+              "orientacion": "Norte"
+            },
+            {
+              "nota": "Lámed",
+              "orientacion": "Norte"
+            },
+            {
+              "nota": "Mem",
+              "orientacion": "Noreste"
+            },
+            {
+              "nota": "Nun",
+              "orientacion": "Noreste"
+            },
+            {
+              "nota": "Sámej",
+              "orientacion": "Noreste"
+            },
+            {
+              "nota": "Ayin",
+              "orientacion": "Este"
+            },
+            {
+              "nota": "Pe",
+              "orientacion": "Este"
+            },
+            {
+              "nota": "Tsadi",
+              "orientacion": "Este"
+            },
+            {
+              "nota": "Kuf",
+              "orientacion": "Sureste"
+            },
+            {
+              "nota": "Resh",
+              "orientacion": "Sureste"
+            },
+            {
+              "nota": "Shin",
+              "orientacion": "Sureste"
+            },
+            {
+              "nota": "Tav",
+              "orientacion": "Sur"
+            }
           ]
         }
       ]

@@ -16,6 +16,20 @@
             "☿: Mercurio · Alma racional (Noreste)",
             "🜍: Azufre · Alma sensitiva (Sur)",
             "🜔: Sal · Alma pasional (Noroeste)"
+          ],
+          "items": [
+            {
+              "nota": "Alma racional",
+              "orientacion": "Noreste"
+            },
+            {
+              "nota": "Alma sensitiva",
+              "orientacion": "Sur"
+            },
+            {
+              "nota": "Alma pasional",
+              "orientacion": "Noroeste"
+            }
           ]
         }
       ]

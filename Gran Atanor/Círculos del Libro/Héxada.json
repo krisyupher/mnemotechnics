@@ -19,6 +19,32 @@
             "Pav: Miedo",
             "Ira: Ira",
             "Asc: Asco"
+          ],
+          "items": [
+            {
+              "nota": "Tristeza",
+              "orientacion": "Norte"
+            },
+            {
+              "nota": "Alegría",
+              "orientacion": "Este"
+            },
+            {
+              "nota": "Curiosidad",
+              "orientacion": "Sur"
+            },
+            {
+              "nota": "Miedo",
+              "orientacion": "Sur"
+            },
+            {
+              "nota": "Ira",
+              "orientacion": "Oeste"
+            },
+            {
+              "nota": "Asco",
+              "orientacion": "Norte"
+            }
           ]
         }
       ]

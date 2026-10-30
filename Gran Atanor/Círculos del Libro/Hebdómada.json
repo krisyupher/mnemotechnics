@@ -20,6 +20,36 @@
             "☽: Luna (Sur)",
             "☿: Mercurio (Oeste)",
             "♀︎: Venus (Noroeste)"
+          ],
+          "items": [
+            {
+              "nota": "Sol",
+              "orientacion": "Norte"
+            },
+            {
+              "nota": "Marte",
+              "orientacion": "Noreste"
+            },
+            {
+              "nota": "Júpiter",
+              "orientacion": "Este"
+            },
+            {
+              "nota": "Saturno",
+              "orientacion": "Sur"
+            },
+            {
+              "nota": "Luna",
+              "orientacion": "Sur"
+            },
+            {
+              "nota": "Mercurio",
+              "orientacion": "Oeste"
+            },
+            {
+              "nota": "Venus",
+              "orientacion": "Noroeste"
+            }
           ]
         }
       ]
