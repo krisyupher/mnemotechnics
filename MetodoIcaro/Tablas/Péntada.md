@@ -16,11 +16,8 @@ En el orden del círculo: la primera y las demás en sentido horario.
 
 | # | Símbolo | Sombra | Orientación | Significado |
 |---|---|---|---|---|
-| 1 | 土 | [[Tierra]] | [[Noreste]] | Tierra (Noreste) |
-| 2 | 金 | [[Metal]] | [[Sureste]] | Metal (Sureste) |
-| 3 | 水 | [[Agua]] | [[Sur]] | Agua (Sur) |
-| 4 | 木 | [[Madera]] | [[Suroeste]] | Madera (Suroeste) |
-| 5 | 火 | [[Fuego]] | [[Noroeste]] | Fuego (Noroeste) |
-
-## En los círculos combinados
-- [[Tríada, Péntada, Hebdómada y Enéada]]
+| 1 | 土 | [[Tierra]] | Noreste | Tierra (Noreste) |
+| 2 | 金 | [[Metal]] | Sureste | Metal (Sureste) |
+| 3 | 水 | [[Agua]] | Sur | Agua (Sur) |
+| 4 | 木 | [[Madera]] | Suroeste | Madera (Suroeste) |
+| 5 | 火 | [[Fuego]] | Noroeste | Fuego (Noroeste) |

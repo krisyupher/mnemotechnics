@@ -16,9 +16,6 @@ En el orden del círculo: la primera y las demás en sentido horario.
 
 | # | Símbolo | Sombra | Orientación | Significado |
 |---|---|---|---|---|
-| 1 | ☿ | [[Alma racional]] | [[Noreste]] | Mercurio · Alma racional (Noreste) |
-| 2 | 🜍 | [[Alma sensitiva]] | [[Sur]] | Azufre · Alma sensitiva (Sur) |
-| 3 | 🜔 | [[Alma pasional]] | [[Noroeste]] | Sal · Alma pasional (Noroeste) |
-
-## En los círculos combinados
-- [[Tríada, Péntada, Hebdómada y Enéada]]
+| 1 | ☿ | [[Alma racional]] | Noreste | Mercurio · Alma racional (Noreste) |
+| 2 | 🜍 | [[Alma sensitiva]] | Sur | Azufre · Alma sensitiva (Sur) |
+| 3 | 🜔 | [[Alma pasional]] | Noroeste | Sal · Alma pasional (Noroeste) |

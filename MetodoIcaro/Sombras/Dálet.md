@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Sombra 4 de 22 de la [[Icosíada]] · ד · al [[Suroeste]] · Dálet
+- Sombra 4 de 22 de la [[Icosíada]] · ד · hacia el suroeste · Dálet
 %% auto-fin %%

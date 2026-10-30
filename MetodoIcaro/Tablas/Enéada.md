@@ -16,15 +16,12 @@ En el orden del círculo: la primera y las demás en sentido horario.
 
 | # | Símbolo | Sombra | Orientación | Significado |
 |---|---|---|---|---|
-| 1 | Euterpe | [[Euterpe]] | [[Norte]] | Norte |
-| 2 | Terpsícore | [[Terpsícore]] | [[Norte]] | Norte |
-| 3 | Erató | [[Erató]] | [[Este]] | Este |
-| 4 | Talía | [[Talía]] | [[Este]] | Este |
-| 5 | Calíope | [[Calíope]] | [[Sur]] | Sur |
-| 6 | Klío | [[Klío]] | [[Sur]] | Sur |
-| 7 | Melpómene | [[Melpómene]] | [[Oeste]] | Oeste |
-| 8 | Polimnia | [[Polimnia]] | [[Oeste]] | Oeste |
-| 9 | Urania | [[Urania]] | [[Norte]] | Norte |
-
-## En los círculos combinados
-- [[Tríada, Péntada, Hebdómada y Enéada]]
+| 1 | Euterpe | [[Euterpe]] | Norte | Norte |
+| 2 | Terpsícore | [[Terpsícore]] | Norte | Norte |
+| 3 | Erató | [[Erató]] | Este | Este |
+| 4 | Talía | [[Talía]] | Este | Este |
+| 5 | Calíope | [[Calíope]] | Sur | Sur |
+| 6 | Klío | [[Klío]] | Sur | Sur |
+| 7 | Melpómene | [[Melpómene]] | Oeste | Oeste |
+| 8 | Polimnia | [[Polimnia]] | Oeste | Oeste |
+| 9 | Urania | [[Urania]] | Norte | Norte |

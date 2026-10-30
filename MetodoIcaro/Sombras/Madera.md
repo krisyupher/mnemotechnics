@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Sombra 4 de 5 de la [[Péntada]] · 木 · al [[Suroeste]] · Madera (Suroeste)
+- Sombra 4 de 5 de la [[Péntada]] · 木 · hacia el suroeste · Madera (Suroeste)
 %% auto-fin %%

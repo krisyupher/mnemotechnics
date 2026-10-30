@@ -16,13 +16,10 @@ En el orden del círculo: la primera y las demás en sentido horario.
 
 | # | Símbolo | Sombra | Orientación | Significado |
 |---|---|---|---|---|
-| 1 | ☉ | [[Sol]] | [[Norte]] | Sol (Norte) |
-| 2 | ♂︎ | [[Marte]] | [[Noreste]] | Marte (Noreste) |
-| 3 | ♃ | [[Júpiter]] | [[Este]] | Júpiter (Este) |
-| 4 | ♄ | [[Saturno]] | [[Sur]] | Saturno (Sur) |
-| 5 | ☽ | [[Luna]] | [[Sur]] | Luna (Sur) |
-| 6 | ☿ | [[Mercurio]] | [[Oeste]] | Mercurio (Oeste) |
-| 7 | ♀︎ | [[Venus]] | [[Noroeste]] | Venus (Noroeste) |
-
-## En los círculos combinados
-- [[Tríada, Péntada, Hebdómada y Enéada]]
+| 1 | ☉ | [[Sol]] | Norte | Sol (Norte) |
+| 2 | ♂︎ | [[Marte]] | Noreste | Marte (Noreste) |
+| 3 | ♃ | [[Júpiter]] | Este | Júpiter (Este) |
+| 4 | ♄ | [[Saturno]] | Sur | Saturno (Sur) |
+| 5 | ☽ | [[Luna]] | Sur | Luna (Sur) |
+| 6 | ☿ | [[Mercurio]] | Oeste | Mercurio (Oeste) |
+| 7 | ♀︎ | [[Venus]] | Noroeste | Venus (Noroeste) |

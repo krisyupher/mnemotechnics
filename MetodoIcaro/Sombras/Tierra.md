@@ -7,6 +7,6 @@ Elemento de lo sólido y estable. En la [[Tétrada]] (🜃) se une a la **tradic
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Sombra 1 de 4 de la [[Tétrada]] · 🜃 · al [[Norte]] · Tierra · Tradición (Norte)
-- Sombra 1 de 5 de la [[Péntada]] · 土 · al [[Noreste]] · Tierra (Noreste)
+- Sombra 1 de 4 de la [[Tétrada]] · 🜃 · hacia el norte · Tierra · Tradición (Norte)
+- Sombra 1 de 5 de la [[Péntada]] · 土 · hacia el noreste · Tierra (Noreste)
 %% auto-fin %%

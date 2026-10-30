@@ -16,16 +16,13 @@ En el orden del círculo: la primera y las demás en sentido horario.
 
 | # | Símbolo | Sombra | Orientación | Significado |
 |---|---|---|---|---|
-| 1 | Tiféret | [[Tiféret]] | [[Norte]] | Norte |
-| 2 | Netsaj | [[Netsaj]] | [[Este]] | Este |
-| 3 | Hod | [[Hod]] | [[Este]] | Este |
-| 4 | Yesod | [[Yesod]] | [[Este]] | Este |
-| 5 | Maljut | [[Maljut]] | [[Sur]] | Sur |
-| 6 | Kéter | [[Kéter]] | [[Sur]] | Sur |
-| 7 | Jojmá | [[Jojmá]] | [[Oeste]] | Oeste |
-| 8 | Biná | [[Biná]] | [[Oeste]] | Oeste |
-| 9 | Jésed | [[Jésed]] | [[Oeste]] | Oeste |
-| 10 | Gevurá | [[Gevurá]] | [[Norte]] | Norte |
-
-## En los círculos combinados
-- [[Tétrada, Década, Dodécada e Icosióctada]]
+| 1 | Tiféret | [[Tiféret]] | Norte | Norte |
+| 2 | Netsaj | [[Netsaj]] | Este | Este |
+| 3 | Hod | [[Hod]] | Este | Este |
+| 4 | Yesod | [[Yesod]] | Este | Este |
+| 5 | Maljut | [[Maljut]] | Sur | Sur |
+| 6 | Kéter | [[Kéter]] | Sur | Sur |
+| 7 | Jojmá | [[Jojmá]] | Oeste | Oeste |
+| 8 | Biná | [[Biná]] | Oeste | Oeste |
+| 9 | Jésed | [[Jésed]] | Oeste | Oeste |
+| 10 | Gevurá | [[Gevurá]] | Norte | Norte |

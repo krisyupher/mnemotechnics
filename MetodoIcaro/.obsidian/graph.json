@@ -6,43 +6,7 @@
   "hideUnresolved": false,
   "showOrphans": true,
   "collapse-color-groups": true,
-  "colorGroups": [
-    {
-      "query": "path:Tablas",
-      "color": {
-        "a": 1,
-        "rgb": 13934615
-      }
-    },
-    {
-      "query": "path:Combinados",
-      "color": {
-        "a": 1,
-        "rgb": 10181046
-      }
-    },
-    {
-      "query": "path:Orientaciones",
-      "color": {
-        "a": 1,
-        "rgb": 3066993
-      }
-    },
-    {
-      "query": "path:Sombras",
-      "color": {
-        "a": 1,
-        "rgb": 4886745
-      }
-    },
-    {
-      "query": "file:\"Libro - El Método Ícaro\"",
-      "color": {
-        "a": 1,
-        "rgb": 15158332
-      }
-    }
-  ],
+  "colorGroups": [],
   "collapse-display": true,
   "showArrow": false,
   "textFadeMultiplier": 0,
@@ -53,6 +17,6 @@
   "repelStrength": 10,
   "linkStrength": 1,
   "linkDistance": 250,
-  "scale": 1.401982897776096,
+  "scale": 0.36288736930120785,
   "close": true
 }

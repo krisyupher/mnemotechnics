@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Sombra 5 de 12 de la [[Dodécada]] · ♎︎ · al [[Este]] · Libra (Este)
+- Sombra 5 de 12 de la [[Dodécada]] · ♎︎ · hacia el este · Libra (Este)
 %% auto-fin %%

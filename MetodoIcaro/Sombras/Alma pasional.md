@@ -9,5 +9,5 @@ Tus notas a lápiz: **Ello**.
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Sombra 3 de 3 de la [[Tríada]] · 🜔 · al [[Noroeste]] · Sal · Alma pasional (Noroeste)
+- Sombra 3 de 3 de la [[Tríada]] · 🜔 · hacia el noroeste · Sal · Alma pasional (Noroeste)
 %% auto-fin %%

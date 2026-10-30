@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Sombra 9 de 12 de la [[Dodécada]] · ♒︎ · al [[Oeste]] · Acuario (Oeste)
+- Sombra 9 de 12 de la [[Dodécada]] · ♒︎ · hacia el oeste · Acuario (Oeste)
 %% auto-fin %%

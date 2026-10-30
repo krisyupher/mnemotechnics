@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Sombra 6 de 12 de la [[Dodécada]] · ♏︎ · al [[Sur]] · Escorpio (Sur)
+- Sombra 6 de 12 de la [[Dodécada]] · ♏︎ · hacia el sur · Escorpio (Sur)
 %% auto-fin %%

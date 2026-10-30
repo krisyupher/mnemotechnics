@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Sombra 10 de 12 de la [[Dodécada]] · ♓︎ · al [[Oeste]] · Piscis (Oeste)
+- Sombra 10 de 12 de la [[Dodécada]] · ♓︎ · hacia el oeste · Piscis (Oeste)
 %% auto-fin %%

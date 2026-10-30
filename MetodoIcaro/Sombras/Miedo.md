@@ -7,5 +7,5 @@ Emoción ante el peligro. En el círculo aparece como «Pav» (del latín *pavor
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Sombra 4 de 6 de la [[Héxada]] · Pav · al [[Sur]] · Miedo
+- Sombra 4 de 6 de la [[Héxada]] · Pav · hacia el sur · Miedo
 %% auto-fin %%

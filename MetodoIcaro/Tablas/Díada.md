@@ -16,8 +16,5 @@ En el orden del círculo: la primera y las demás en sentido horario.
 
 | # | Símbolo | Sombra | Orientación | Significado |
 |---|---|---|---|---|
-| 1 | ⇑ | [[Lo verdadero e inmutable]] | [[Norte]] | Lo verdadero e inmutable (Norte) |
-| 2 | ⇓ | [[Lo falso y variable]] | [[Sur]] | Lo falso y variable (Sur) |
-
-## En los círculos combinados
-- [[Díada, Tétrada, Héxada y Ogdóada]]
+| 1 | ⇑ | [[Lo verdadero e inmutable]] | Norte | Lo verdadero e inmutable (Norte) |
+| 2 | ⇓ | [[Lo falso y variable]] | Sur | Lo falso y variable (Sur) |

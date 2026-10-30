@@ -16,18 +16,15 @@ En el orden del círculo: la primera y las demás en sentido horario.
 
 | # | Símbolo | Sombra | Orientación | Significado |
 |---|---|---|---|---|
-| 1 | ♊︎ | [[Géminis]] | [[Norte]] | Géminis (Norte) |
-| 2 | ♋︎ | [[Cáncer]] | [[Este]] | Cáncer (Este) |
-| 3 | ♌︎ | [[Leo]] | [[Este]] | Leo (Este) |
-| 4 | ♍︎ | [[Virgo]] | [[Este]] | Virgo (Este) |
-| 5 | ♎︎ | [[Libra]] | [[Este]] | Libra (Este) |
-| 6 | ♏︎ | [[Escorpio]] | [[Sur]] | Escorpio (Sur) |
-| 7 | ♐︎ | [[Sagitario]] | [[Sur]] | Sagitario (Sur) |
-| 8 | ♑︎ | [[Capricornio]] | [[Oeste]] | Capricornio (Oeste) |
-| 9 | ♒︎ | [[Acuario]] | [[Oeste]] | Acuario (Oeste) |
-| 10 | ♓︎ | [[Piscis]] | [[Oeste]] | Piscis (Oeste) |
-| 11 | ♈︎ | [[Aries]] | [[Oeste]] | Aries (Oeste) |
-| 12 | ♉︎ | [[Tauro]] | [[Norte]] | Tauro (Norte) |
-
-## En los círculos combinados
-- [[Tétrada, Década, Dodécada e Icosióctada]]
+| 1 | ♊︎ | [[Géminis]] | Norte | Géminis (Norte) |
+| 2 | ♋︎ | [[Cáncer]] | Este | Cáncer (Este) |
+| 3 | ♌︎ | [[Leo]] | Este | Leo (Este) |
+| 4 | ♍︎ | [[Virgo]] | Este | Virgo (Este) |
+| 5 | ♎︎ | [[Libra]] | Este | Libra (Este) |
+| 6 | ♏︎ | [[Escorpio]] | Sur | Escorpio (Sur) |
+| 7 | ♐︎ | [[Sagitario]] | Sur | Sagitario (Sur) |
+| 8 | ♑︎ | [[Capricornio]] | Oeste | Capricornio (Oeste) |
+| 9 | ♒︎ | [[Acuario]] | Oeste | Acuario (Oeste) |
+| 10 | ♓︎ | [[Piscis]] | Oeste | Piscis (Oeste) |
+| 11 | ♈︎ | [[Aries]] | Oeste | Aries (Oeste) |
+| 12 | ♉︎ | [[Tauro]] | Norte | Tauro (Norte) |

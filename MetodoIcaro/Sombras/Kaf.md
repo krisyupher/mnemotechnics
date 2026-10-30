@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Sombra 11 de 22 de la [[Icosíada]] · כ · al [[Norte]] · Kaf
+- Sombra 11 de 22 de la [[Icosíada]] · כ · hacia el norte · Kaf
 %% auto-fin %%

@@ -16,11 +16,7 @@ En el orden del círculo: la primera y las demás en sentido horario.
 
 | # | Símbolo | Sombra | Orientación | Significado |
 |---|---|---|---|---|
-| 1 | 🜃 | [[Tierra]] | [[Norte]] | Tierra · Tradición (Norte) |
-| 2 | 🜂 | [[Fuego]] | [[Este]] | Fuego · Belleza (Este) |
-| 3 | 🜄 | [[Agua]] | [[Sur]] | Agua · Creatividad (Sur) |
-| 4 | 🜁 | [[Aire]] | [[Oeste]] | Aire · Practicidad (Oeste) |
-
-## En los círculos combinados
-- [[Díada, Tétrada, Héxada y Ogdóada]]
-- [[Tétrada, Década, Dodécada e Icosióctada]]
+| 1 | 🜃 | [[Tierra]] | Norte | Tierra · Tradición (Norte) |
+| 2 | 🜂 | [[Fuego]] | Este | Fuego · Belleza (Este) |
+| 3 | 🜄 | [[Agua]] | Sur | Agua · Creatividad (Sur) |
+| 4 | 🜁 | [[Aire]] | Oeste | Aire · Practicidad (Oeste) |

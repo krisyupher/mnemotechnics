@@ -7,5 +7,5 @@ Emoción de rechazo ante lo que contamina. En el círculo aparece como «Asc». 
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Sombra 6 de 6 de la [[Héxada]] · Asc · al [[Norte]] · Asco
+- Sombra 6 de 6 de la [[Héxada]] · Asc · hacia el norte · Asco
 %% auto-fin %%

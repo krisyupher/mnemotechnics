@@ -5,10 +5,10 @@
 //    para que el selector «Círculos del Libro» funcione sin servidor en cualquier navegador.
 // 2. Crea junto a cada .json una copia .html de Atanor que se abre con ese círculo ya centrado,
 //    y borra las copias .html que ya no tienen su .json.
-// 3. Genera una imagen SVG de cada círculo en la bóveda de Obsidian (MetodoIcaro/Círculos/)
-//    y borra las imágenes que ya no corresponden a ningún círculo.
-// 4. Genera las notas de Obsidian: Tablas/, Combinados/ y Orientaciones/ (se reescriben siempre) y,
-//    en cada nota de Sombras/, solo la parte entre %% auto-inicio %% y %% auto-fin %%.
+// 3. Genera una imagen SVG de cada tabla en la bóveda de Obsidian (MetodoIcaro/Círculos/)
+//    y borra las imágenes que ya no corresponden a ninguna tabla.
+// 4. Genera las notas de Obsidian: Tablas/ (se reescriben siempre) y, en cada nota de Sombras/,
+//    solo la parte entre %% auto-inicio %% y %% auto-fin %%. Obsidian no lleva combinados.
 //    La descripción de cada sombra es tuya: si falta la nota, se crea con «Descripción pendiente».
 //    Cada sombra se define en el .json de su tabla: anillos[0].items = [{ nota, orientacion }].
 // Uso (desde la carpeta MetodoIcaro):  node herramientas/sincronizar-circulos.js
@@ -125,25 +125,23 @@ function circuloASVG(circulo) {
 
 fs.mkdirSync(DESTINO_SVG, { recursive: true });
 const svgCreados = new Set();
-circulos.forEach(circulo => {
+const tablasSueltas = circulos.filter(c => c.grupo === 'Tablas');
+tablasSueltas.forEach(circulo => {
     const nombre = nombreBase(circulo) + '.svg';
     fs.writeFileSync(path.join(DESTINO_SVG, nombre), circuloASVG(circulo), 'utf8');
     svgCreados.add(nombre);
     console.log('SVG:', path.join('MetodoIcaro', 'Círculos', nombre));
 });
-// Borrar imágenes que ya no corresponden a ningún círculo
+// Borrar imágenes que ya no corresponden a ninguna tabla
 fs.readdirSync(DESTINO_SVG).filter(f => f.toLowerCase().endsWith('.svg') && !svgCreados.has(f)).forEach(f => {
     fs.unlinkSync(path.join(DESTINO_SVG, f));
-    console.log('Borrada imagen sin círculo:', f);
+    console.log('Borrada imagen sin tabla:', f);
 });
 
-// ---------- 4. Notas de Obsidian ----------
+// ---------- 4. Notas de Obsidian: solo tablas y sus sombras ----------
 const BOVEDA = path.join(RAIZ, 'MetodoIcaro');
 const DIR_TABLAS = path.join(BOVEDA, 'Tablas');
-const DIR_COMBINADOS = path.join(BOVEDA, 'Combinados');
-const DIR_ORIENTACIONES = path.join(BOVEDA, 'Orientaciones');
 const DIR_SOMBRAS = path.join(BOVEDA, 'Sombras');
-const ORIENTACIONES = ['Norte', 'Noreste', 'Este', 'Sureste', 'Sur', 'Suroeste', 'Oeste', 'Noroeste'];
 const LIBRO = 'Libro - El Método Ícaro';
 const AVISO = '%% Nota generada por herramientas/sincronizar-circulos.js: los cambios aquí se pierden al sincronizar. %%';
 
@@ -154,95 +152,47 @@ function enlaceAtanor(circulo) {
     const ruta = path.join(salida.carpeta, nombreBase(circulo) + '.html').replace(/\\/g, '/');
     return `[🌀 Abrir en Atanor para girarlo](${encodeURI('file:///' + ruta).replace(/\(/g, '%28').replace(/\)/g, '%29')})`;
 }
-function escribirGenerada(carpeta, nombre, contenido) {
-    fs.mkdirSync(carpeta, { recursive: true });
-    fs.writeFileSync(path.join(carpeta, nombre + '.md'), contenido, 'utf8');
-}
-function limpiarCarpeta(carpeta, validos) {
-    if (!fs.existsSync(carpeta)) return;
-    fs.readdirSync(carpeta).filter(f => f.endsWith('.md') && !validos.has(f.slice(0, -3))).forEach(f => {
-        fs.unlinkSync(path.join(carpeta, f));
-        console.log('Borrada nota sin círculo:', f);
-    });
-}
 
-// Tablas sueltas (las que traen items) y sus sombras
-const tablas = circulos.filter(c => c.grupo === 'Tablas' && c.anillos.length === 1 && c.anillos[0].items);
-const tablaDeAnillo = anillo => tablas.find(t => JSON.stringify(t.anillos[0].sombras) === JSON.stringify(anillo.sombras));
+// Sombras de cada tabla
 const apariciones = new Map();   // nota → [{ tabla, posicion, total, simbolo, significado, orientacion }]
-const porOrientacion = new Map(ORIENTACIONES.map(o => [o, []]));   // orientación → [{ tabla, nota }]
-tablas.forEach(t => {
+tablasSueltas.forEach(t => {
     const anillo = t.anillos[0];
-    anillo.items.forEach((item, i) => {
+    (anillo.items || []).forEach((item, i) => {
         const partes = anillo.sombras[i].split(':');
-        const dato = {
+        if (!apariciones.has(item.nota)) apariciones.set(item.nota, []);
+        apariciones.get(item.nota).push({
             tabla: t.nombre, posicion: i + 1, total: anillo.sombras.length, orientacion: item.orientacion,
             simbolo: partes[0].trim(), significado: partes.length > 1 ? partes.slice(1).join(':').trim() : ''
-        };
-        if (!apariciones.has(item.nota)) apariciones.set(item.nota, []);
-        apariciones.get(item.nota).push(dato);
-        porOrientacion.get(item.orientacion).push({ tabla: t.nombre, nota: item.nota });
+        });
     });
 });
 
-// 4a. Tablas/
-tablas.forEach(t => {
+// 4a. Tablas/ (se reescriben siempre)
+fs.mkdirSync(DIR_TABLAS, { recursive: true });
+const notasTablas = new Set();
+tablasSueltas.filter(t => t.anillos[0].items).forEach(t => {
     const anillo = t.anillos[0];
-    const combinados = circulos.filter(c => c.grupo === 'Combinados' && c.anillos.some(a => tablaDeAnillo(a) === t));
     const filas = anillo.items.map((item, i) => {
         const partes = anillo.sombras[i].split(':');
         const significado = partes.length > 1 ? partes.slice(1).join(':').trim() : '';
-        return `| ${i + 1} | ${celda(partes[0].trim())} | ${enlace(item.nota)} | ${enlace(item.orientacion)} | ${celda(significado)} |`;
+        return `| ${i + 1} | ${celda(partes[0].trim())} | ${enlace(item.nota)} | ${item.orientacion} | ${celda(significado)} |`;
     });
-    escribirGenerada(DIR_TABLAS, t.nombre, [
+    fs.writeFileSync(path.join(DIR_TABLAS, t.nombre + '.md'), [
         '---', 'tags: [tabla]', `sombras: ${anillo.sombras.length}`, '---', AVISO, `# ${t.nombre}`, '',
         `Tabla de **${anillo.sombras.length} sombras** del libro ${enlace(LIBRO)}.` + (t.fuente ? ` Fuente: ${t.fuente}.` : ''), '',
         enlaceAtanor(t), '',
         `![[${nombreBase(t)}.svg|360]]`, '',
         '## Sombras', 'En el orden del círculo: la primera y las demás en sentido horario.', '',
-        '| # | Símbolo | Sombra | Orientación | Significado |', '|---|---|---|---|---|', ...filas, '',
-        ...(combinados.length ? ['## En los círculos combinados', ...combinados.map(c => `- ${enlace(c.nombre)}`), ''] : [])
-    ].join('\n'));
+        '| # | Símbolo | Sombra | Orientación | Significado |', '|---|---|---|---|---|', ...filas, ''
+    ].join('\n'), 'utf8');
+    notasTablas.add(t.nombre + '.md');
 });
-limpiarCarpeta(DIR_TABLAS, new Set(tablas.map(t => t.nombre)));
-
-// 4b. Combinados/: anillos y correspondencias por orientación
-const combinadosConTablas = circulos.filter(c => c.grupo === 'Combinados');
-combinadosConTablas.forEach(c => {
-    const suyas = c.anillos.map(tablaDeAnillo);
-    const conocidas = suyas.filter(Boolean);
-    const filas = ORIENTACIONES.map(o => {
-        const celdas = conocidas.map(t => t.anillos[0].items.filter(it => it.orientacion === o).map(it => enlace(it.nota)).join(', '));
-        return celdas.some(Boolean) ? `| ${enlace(o)} | ${celdas.join(' | ')} |` : null;
-    }).filter(Boolean);
-    escribirGenerada(DIR_COMBINADOS, c.nombre, [
-        '---', 'tags: [combinado]', '---', AVISO, `# ${c.nombre}`, '',
-        `Círculo combinado del libro ${enlace(LIBRO)}.` + (c.fuente ? ` Fuente: ${c.fuente}.` : ''), '',
-        enlaceAtanor(c), '',
-        `![[${nombreBase(c)}.svg|560]]`, '',
-        '## Anillos', 'Del centro hacia afuera: ' + suyas.map((t, i) => t ? enlace(t.nombre) : `anillo ${i + 1}`).join(' → '), '',
-        '## Correspondencias por orientación',
-        'Las sombras que comparten orientación quedan alineadas cuando los anillos están en su posición del libro.', '',
-        `| Orientación | ${conocidas.map(t => t.nombre).join(' | ')} |`, `|---|${conocidas.map(() => '---').join('|')}|`, ...filas, ''
-    ].join('\n'));
-});
-limpiarCarpeta(DIR_COMBINADOS, new Set(combinadosConTablas.map(c => c.nombre)));
-
-// 4c. Orientaciones/
-ORIENTACIONES.forEach(o => {
-    const lista = porOrientacion.get(o);
-    const filas = tablas.map(t => {
-        const notas = lista.filter(x => x.tabla === t.nombre).map(x => enlace(x.nota));
-        return notas.length ? `| ${enlace(t.nombre)} | ${notas.join(', ')} |` : null;
-    }).filter(Boolean);
-    escribirGenerada(DIR_ORIENTACIONES, o, [
-        '---', 'tags: [orientación]', '---', AVISO, `# ${o}`, '',
-        `Sombras del ${enlace(LIBRO)} orientadas al **${o.toLowerCase()}**.`, '',
-        '| Tabla | Sombras |', '|---|---|', ...filas, ''
-    ].join('\n'));
+fs.readdirSync(DIR_TABLAS).filter(f => f.endsWith('.md') && !notasTablas.has(f)).forEach(f => {
+    fs.unlinkSync(path.join(DIR_TABLAS, f));
+    console.log('Borrada nota de tabla sin círculo:', f);
 });
 
-// 4d. Sombras/: solo la parte automática (la descripción es del usuario)
+// 4b. Sombras/: solo la parte automática (la descripción es del usuario)
 fs.mkdirSync(DIR_SOMBRAS, { recursive: true });
 const AUTO = /%% auto-inicio[^%]*%%[\s\S]*?%% auto-fin %%/;
 for (const [nota, datos] of apariciones) {
@@ -250,7 +200,7 @@ for (const [nota, datos] of apariciones) {
     const auto = [
         '%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%',
         '## En el Método Ícaro',
-        ...datos.map(d => `- Sombra ${d.posicion} de ${d.total} de la ${enlace(d.tabla)} · ${d.simbolo} · al ${enlace(d.orientacion)}` + (d.significado ? ` · ${d.significado}` : '')),
+        ...datos.map(d => `- Sombra ${d.posicion} de ${d.total} de la ${enlace(d.tabla)} · ${d.simbolo} · hacia el ${d.orientacion.toLowerCase()}` + (d.significado ? ` · ${d.significado}` : '')),
         '%% auto-fin %%'
     ].join('\n');
     let texto = fs.existsSync(archivo) ? fs.readFileSync(archivo, 'utf8')
@@ -258,4 +208,4 @@ for (const [nota, datos] of apariciones) {
     texto = AUTO.test(texto) ? texto.replace(AUTO, () => auto) : texto.trimEnd() + '\n\n' + auto + '\n';
     fs.writeFileSync(archivo, texto, 'utf8');
 }
-console.log(`Obsidian: ${tablas.length} tablas, ${combinadosConTablas.length} combinados, ${ORIENTACIONES.length} orientaciones, ${apariciones.size} sombras`);
+console.log(`Obsidian: ${notasTablas.size} tablas, ${apariciones.size} sombras`);

@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Sombra 17 de 22 de la [[Icosíada]] · פ · al [[Este]] · Pe
+- Sombra 17 de 22 de la [[Icosíada]] · פ · hacia el este · Pe
 %% auto-fin %%

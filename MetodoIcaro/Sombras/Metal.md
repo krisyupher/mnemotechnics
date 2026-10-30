@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Sombra 2 de 5 de la [[Péntada]] · 金 · al [[Sureste]] · Metal (Sureste)
+- Sombra 2 de 5 de la [[Péntada]] · 金 · hacia el sureste · Metal (Sureste)
 %% auto-fin %%

@@ -7,5 +7,5 @@ Polo de la Díada que reúne lo verdadero y lo que no cambia. El libro lo orient
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Sombra 1 de 2 de la [[Díada]] · ⇑ · al [[Norte]] · Lo verdadero e inmutable (Norte)
+- Sombra 1 de 2 de la [[Díada]] · ⇑ · hacia el norte · Lo verdadero e inmutable (Norte)
 %% auto-fin %%
