@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atanor Numérico - Método Ícaro</title>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <style>
+        :root {
+            /* Paleta Oscura/Gris (Por defecto) */
+            --bg-body: #111111; 
+            --bg-panel: #1a1a1a; 
+            --text-color: #eeeeee; 
+            --line-color: #dddddd; 
+            --accent: #ffffff; 
+            --table-border: #444444; 
+            --font-magical: 'Palatino Linotype', 'Book Antiqua', Palatino, 'Times New Roman', serif;
+        }
+
+        body.printing-mode {
+            /* Paleta de Impresión (Blanco y Negro puro) */
+            --bg-body: #ffffff !important;
+            --bg-panel: #ffffff !important;
+            --text-color: #000000 !important;
+            --line-color: #000000 !important; 
+            --accent: #000000 !important;
+            --table-border: #888888 !important;
+        }
+
+        body {
+            margin: 0; background: var(--bg-body); color: var(--text-color);
+            font-family: var(--font-magical); display: flex; height: 100vh; overflow: hidden;
+        }
+
+        #panel-izquierdo {
+            width: 30%; min-width: 320px; background: var(--bg-panel);
+            display: flex; flex-direction: column; 
+            border-right: 2px solid var(--line-color);
+            box-shadow: 5px 0 20px rgba(0,0,0,0.9); z-index: 20; box-sizing: border-box;
+            height: 100vh;
+        }
+
+        .seccion-fija { flex-shrink: 0; padding: 15px; background: var(--bg-panel); }
+
+        #info-scroll-area {
+            flex-grow: 1; overflow-y: auto; padding: 0 15px;
+            border-top: 1px solid var(--table-border);
+            border-bottom: 1px solid var(--table-border);
+            background: rgba(0,0,0,0.2);
+        }
+
+        h1 { font-family: var(--font-magical); text-transform: uppercase; letter-spacing: 3px; text-shadow: 0 0 8px rgba(255, 255, 255, 0.3); text-align:center; margin:0 0 5px 0; font-size: 1.6em; color: var(--line-color); }
+        .subtitle { text-align:center; margin:0 0 15px 0; font-size: 0.85em; opacity: 0.7; font-style: italic; }
+
+        .mode-container { display: flex; border: 1px solid var(--line-color); border-radius: 4px; overflow: hidden; margin-bottom: 10px; }
+        .mode-btn { 
+            flex: 1; padding: 10px; background: #222222; color: var(--text-color); 
+            border: none; cursor: pointer; font-family: var(--font-magical); 
+            text-transform: uppercase; font-size: 0.8em; letter-spacing: 1px; transition: 0.3s;
+        }
+        .mode-btn.active { background: var(--line-color); color: #000; font-weight: bold; }
+        
+        #modo-trazos-config {
+            display: none; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--accent);
+            padding: 10px; border-radius: 4px; margin-bottom: 10px; text-align: center;
+        }
+
+        .control-row { display: flex; gap: 6px; margin-bottom: 5px; }
+        
+        select, input[type="number"], input[type="text"] {
+            width: 100%; padding: 8px; background: #222222; color: var(--accent);
+            border: 1px solid var(--table-border); margin-bottom: 5px; box-sizing: border-box;
+            font-family: var(--font-magical); font-size: 0.95em; outline: none; border-radius: 3px;
+        }
+
+        #line-controls { display: none; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--accent); padding: 10px; border-radius: 4px; margin-bottom: 10px; text-align: center; }
+
+        #panel-personalizado {
+            display: none; background: #111; border: 1px dashed var(--accent);
+            padding: 10px; border-radius: 4px; margin-top: 5px; text-align: left;
+        }
+        .custom-label { font-size: 0.75em; color: var(--accent); margin-bottom: 2px; display: block; text-transform: uppercase;}
+
+        #resizer { width: 5px; background: #333333; cursor: col-resize; z-index: 20; border-left: 1px solid #000; border-right: 1px solid #000; }
+        #resizer:hover { background: var(--accent); }
+
+        #contenedor-atanor {
+            flex-grow: 1; position: relative; background: var(--bg-body);
+            display: flex; justify-content: center; align-items: center; overflow: hidden;
+            background-image: radial-gradient(circle at center, #2a2a2a 0%, #111111 70%);
+        }
+
+        .flecha-guia { position: absolute; bottom: 20px; font-size: 32px; color: var(--accent); pointer-events: none; z-index: 10; }
+
+        .info-card { margin: 15px 0; border: 1px solid var(--table-border); border-radius: 3px; padding: 12px; background: rgba(0, 0, 0, 0.4); }
+        .editable-title { font-size: 1.1em; color: var(--accent); font-weight: bold; margin-bottom: 5px; border-bottom: 1px solid var(--table-border); text-transform: uppercase; }
+        .desc-table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+        .desc-table td { padding: 4px; border-bottom: 1px dotted var(--table-border); }
+        .desc-key { font-weight: bold; color: var(--line-color); font-style: italic; width: 30%; }
+
+        button { background: #222222; color: var(--text-color); border: 1px solid var(--table-border); padding: 8px; cursor: pointer; font-family: var(--font-magical); text-transform: uppercase; font-size: 0.75em; transition: 0.2s; border-radius: 3px;}
+        button:hover { background: var(--table-border); color: var(--accent); }
+        .btn-action { font-weight: bold; width: 100%; margin-top: 5px; padding: 10px; border: 1px solid; }
+        .btn-save-mem { border-color: #5b8da6; color: #a4cbe0; }
+        .btn-download { border-color: #5ba672; color: #a4e0b9; }
+        .btn-capture { border-color: var(--line-color); color: var(--line-color); }
+        .btn-danger { border-color: #a65b5b; color: #e0a4a4; }
+
+        canvas { cursor: grab; }
+        canvas:active { cursor: grabbing; }
+
+        body.printing-mode #resizer, body.printing-mode #panel-izquierdo { display: none !important; }
+        body.printing-mode #contenedor-atanor { width: 100% !important; background: #ffffff !important; background-image: none !important; }
+    </style>
+</head>
+<body>
+
+<div id="panel-izquierdo">
+    <div class="seccion-fija">
+        <h1>ARS MAGNA</h1>
+        <p class="subtitle">Teatro de la Memoria</p>
+        
+        <div class="mode-container">
+            <button id="btnGirar" class="mode-btn active" onclick="setMode('GIRAR')">⚙️ Girar</button>
+            <button id="btnTrazar" class="mode-btn" onclick="setMode('TRAZAR')">✒️ Trazar</button>
+        </div>
+
+        <div id="modo-trazos-config">
+            <div class="custom-label" style="text-align: center;">Comportamiento del Trazo</div>
+            <select id="selLineMode" style="margin-bottom: 0;">
+                <option value="GIRA">Anclado a los Números (Gira)</option>
+                <option value="FIJO">Anclado al Espacio (Fijo)</option>
+            </select>
+        </div>
+
+        <div id="line-controls">
+            <div class="custom-label" style="text-align: center;">Ajustar Vínculo</div>
+            <div class="control-row">
+                <button style="flex:1;" onclick="adjustLineWidth(-1)">➖ Grosor</button>
+                <button style="flex:1;" onclick="adjustLineWidth(1)">➕ Grosor</button>
+                <button style="flex:1;" class="btn-danger" onclick="deleteSelectedLine()">🗑️ Romper</button>
+            </div>
+            <div class="custom-label" style="text-align: center; margin-top: 10px;">Estilo del Trazo</div>
+            <div class="control-row">
+                <input type="color" id="lineColorPicker" value="#ffffff" onchange="changeLineColor(this.value)" style="flex:1; padding:0; border:none; height:32px; cursor:pointer; background: transparent; border-radius: 4px;" title="Color de Línea">
+                <select id="selArrowType" onchange="changeArrowType(this.value)" style="flex:2; margin-bottom:0;">
+                    <option value="NONE">Sin Flecha</option>
+                    <option value="END">Al Final ➔</option>
+                    <option value="START">Al Inicio ⬅</option>
+                    <option value="BOTH">Doble ⬌</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="panel-controles">
+            <select id="selRing" style="margin-bottom: 5px;">
+                <option value="2">Círculo de 2</option>
+                <option value="3">Círculo de 3</option>
+                <option value="4">Círculo de 4</option>
+                <option value="5">Círculo de 5</option>
+                <option value="6">Círculo de 6</option>
+                <option value="7">Círculo de 7</option>
+                <option value="8">Círculo de 8</option>
+                <option value="9">Círculo de 9</option>
+                <option value="10" selected>Década (10)</option>
+                <option value="12">Dodecágono (12)</option>
+                <option value="22">Alfabeto (22)</option>
+                <option value="28">Mansiones (28)</option>
+            </select>
+            <div class="control-row">
+                <button style="flex:1;" onclick="addRing()">➕ Estándar</button>
+                <button style="flex:1;" onclick="removeLastRing()">➖ Anillo</button>
+                <button style="flex:1;" onclick="toggleCustomPanel()">✨ Especial</button>
+            </div>
+
+            <div id="panel-personalizado">
+                <label class="custom-label">Tipo de Sucesión:</label>
+                <select id="selCustomType" onchange="changeCustomType()">
+                    <option value="MULTIPLES">Múltiplos (Calculado)</option>
+                    <option value="MANUAL">Manual (Texto Libre)</option>
+                </select>
+                
+                <div id="divMultiples">
+                    <div class="control-row">
+                        <div style="flex:1">
+                            <label class="custom-label">Nº Sombras:</label>
+                            <input type="number" id="inpCustomDiv" value="4" min="1" max="100">
+                        </div>
+                        <div style="flex:1">
+                            <label class="custom-label">Múltiplo de:</label>
+                            <input type="number" id="inpCustomBase" value="4">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="divManual" style="display:none;">
+                    <label class="custom-label">Valores (separados por coma):</label>
+                    <input type="text" id="inpCustomManual" placeholder="Ej: A, B, C, D">
+                </div>
+
+                <div class="control-row" style="margin-top:5px;">
+                    <button style="flex:2; border-color:var(--accent); color:var(--accent);" onclick="addCustomRing()">Aplicar Anillo</button>
+                    <button style="flex:1;" class="btn-danger" onclick="toggleCustomPanel()">X</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="info-scroll-area">
+        <div id="info-container"></div>
+    </div>
+
+    <div class="seccion-fija">
+        <button class="btn-action btn-save-mem" onclick="guardarCambiosEnMemoria(true)">💾 Grabar</button>
+        <button class="btn-action btn-capture" onclick="tomarCaptura()">📷 Imprimir</button>
+        <button class="btn-action btn-download" onclick="descargarHTML()">⬇️ Exportar</button>
+        <button class="btn-danger btn-action" style="font-size: 0.7em;" onclick="clearRings()">🗑️ Disolver Todo</button>
+    </div>
+</div>
+
+<div id="resizer"></div>
+
+<div id="contenedor-atanor">
+    <canvas id="canvas" width="800" height="800"></canvas>
+    <div class="flecha-guia">▲</div>
+</div>
+
+<script>
+    // Variables con marcadores de comentario para facilitar la re-exportación serializada
+    let DICCIONARIO = {}; /*_DICCIONARIO_*/
+    let anillos = [10]; /*_ANILLOS_*/
+    let anillosLabels = [null]; /*_LABELS_*/
+    let rotaciones = [0]; /*_ROTACIONES_*/
+    let lineas = []; /*_LINEAS_*/
+    
+    let modoActual = 'GIRAR';
+    let nodoInicioTrazo = null;
+    let lineaSeleccionada = -1;
+    let draggingRing = -1;
+    let dragStartAngle = 0;
+    let dragStartRot = 0;
+    let targetRotations = [];
+
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+
+    function getRingGeometry() {
+        const minDim = Math.min(canvas.width, canvas.height);
+        const maxRadius = (minDim / 2) - 80; 
+        const base = 50; 
+        let step = anillos.length > 0 ? (maxRadius - base) / anillos.length : 0;
+        if (step > 120) step = 120; 
+        if (step < 40) step = 40;
+        return { base, step, cx: canvas.width / 2, cy: canvas.height / 2 };
+    }
+
+    function init() {
+        window.addEventListener('resize', resize);
+        canvas.addEventListener('mousedown', onMouseDown);
+        window.addEventListener('mousemove', onMouseMove);
+        window.addEventListener('mouseup', onMouseUp);
+        canvas.addEventListener('dblclick', onDoubleClick);
+        
+        const resizer = document.getElementById('resizer');
+        const leftPanel = document.getElementById('panel-izquierdo');
+        let isResizing = false;
+        resizer.addEventListener('mousedown', (e) => { isResizing = true; e.preventDefault(); });
+        window.addEventListener('mousemove', (e) => {
+            if (!isResizing) return;
+            const newWidth = (e.clientX / window.innerWidth) * 100;
+            if (newWidth > 15 && newWidth < 60) leftPanel.style.width = newWidth + "%";
+            resize();
+        });
+        window.addEventListener('mouseup', () => isResizing = false);
+        
+        resize();
+        requestAnimationFrame(animateLoop);
+        updateInfoPanel();
+    }
+
+    function toggleCustomPanel() {
+        const p = document.getElementById('panel-personalizado');
+        p.style.display = p.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function changeCustomType() {
+        const t = document.getElementById('selCustomType').value;
+        document.getElementById('divMultiples').style.display = t === 'MULTIPLES' ? 'block' : 'none';
+        document.getElementById('divManual').style.display = t === 'MANUAL' ? 'block' : 'none';
+    }
+
+    function setMode(modo) {
+        modoActual = modo;
+        document.getElementById('btnGirar').classList.toggle('active', modo === 'GIRAR');
+        document.getElementById('btnTrazar').classList.toggle('active', modo === 'TRAZAR');
+        document.getElementById('modo-trazos-config').style.display = (modo === 'TRAZAR') ? 'block' : 'none';
+        
+        if(modo === 'GIRAR') { 
+            canvas.style.cursor = 'grab'; 
+            nodoInicioTrazo = null; 
+            lineaSeleccionada = -1; 
+            document.getElementById('line-controls').style.display = 'none'; 
+        } else { 
+            canvas.style.cursor = 'crosshair'; 
+        }
+    }
+
+    function resize() {
+        const container = document.getElementById('contenedor-atanor');
+        canvas.width = container.clientWidth;
+        canvas.height = container.clientHeight;
+    }
+
+    // Calcula el valor nominal de cada segmento
+    function getGlobalNumber(ringIndex, segmentIndex) {
+        if (anillosLabels && anillosLabels[ringIndex]) {
+            return anillosLabels[ringIndex][segmentIndex];
+        }
+        let div = anillos[ringIndex];
+        let level = 0;
+        for(let k = 0; k < ringIndex; k++) {
+            if(anillos[k] === div && (!anillosLabels || !anillosLabels[k])) level++;
+        }
+        return (level * div) + segmentIndex + 1;
+    }
+
+    // Obtiene coordenadas basado en UID, con soporte para los nuevos anillos personalizados
+    function getNumCoordsByUid(uid) {
+        if (!uid) return null;
+        
+        let targetDiv, targetNum, isCustom = false;
+        let uidStr = uid.toString();
+
+        if (uidStr.includes('_C_')) {
+            let parts = uidStr.split('_C_');
+            targetDiv = parseInt(parts[0]);
+            targetNum = parts[1];
+            isCustom = true;
+        } else if (uidStr.includes('_')) {
+            let parts = uidStr.split('_');
+            targetDiv = parseInt(parts[0]);
+            targetNum = parts[1];
+        } else {
+            // Compatibilidad con archivos antiguos sin prefijo
+            targetNum = parseInt(uidStr);
+            for(let i=0; i<anillos.length; i++) {
+                if (anillosLabels && anillosLabels[i]) continue;
+                let div = anillos[i];
+                let level = 0;
+                for(let k=0; k<i; k++) if(anillos[k] === div && (!anillosLabels || !anillosLabels[k])) level++;
+                let startNum = (level * div) + 1;
+                let endNum = startNum + div - 1;
+                if(targetNum >= startNum && targetNum <= endNum) { targetDiv = div; break; }
+            }
+            if(!targetDiv) return null;
+        }
+
+        const geo = getRingGeometry();
+        
+        for(let i=0; i<anillos.length; i++) {
+            let div = anillos[i];
+            let ringIsCustom = anillosLabels && anillosLabels[i] !== null;
+
+            if (div !== targetDiv) continue;
+            if (isCustom !== ringIsCustom) continue;
+
+            for (let j = 0; j < div; j++) {
+                let num = getGlobalNumber(i, j).toString();
+                if (num === targetNum.toString()) {
+                    const r = geo.base + ((i+1) * geo.step);
+                    const angStep = (Math.PI * 2) / div;
+                    const currentAngle = Math.PI/2 + (angStep * j) + rotaciones[i];
+                    
+                    ctx.font = `bold 12px Georgia`;
+                    const textWidth = ctx.measureText(num).width;
+                    return { 
+                        x: geo.cx + Math.cos(currentAngle) * r, 
+                        y: geo.cy + Math.sin(currentAngle) * r, 
+                        bgRadius: (textWidth/2) + 8,
+                        ring: i,
+                        absAngle: currentAngle
+                    };
+                }
+            }
+        }
+        return null;
+    }
+
+    function getFixedCoords(ringIndex, absoluteAngle, fallbackNum) {
+        if (ringIndex >= anillos.length) return null; 
+        const geo = getRingGeometry();
+        const r = geo.base + ((ringIndex + 1) * geo.step);
+        ctx.font = `bold 12px Georgia`;
+        const textWidth = ctx.measureText(fallbackNum.toString()).width;
+        return { x: geo.cx + Math.cos(absoluteAngle) * r, y: geo.cy + Math.sin(absoluteAngle) * r, bgRadius: (textWidth/2) + 8 };
+    }
+
+    function distToSegmentSquared(px, py, vx, vy, wx, wy) {
+        let l2 = (wx-vx)**2 + (wy-vy)**2;
+        if (l2 === 0) return (px-vx)**2 + (py-vy)**2;
+        let t = ((px-vx)*(wx-vx) + (py-vy)*(wy-vy)) / l2;
+        t = Math.max(0, Math.min(1, t));
+        return (px - (vx+t*(wx-vx)))**2 + (py - (vy+t*(wy-vy)))**2;
+    }
+
+    function drawArrowhead(ctx, x, y, angle, color, size) {
+        ctx.save(); ctx.translate(x, y); ctx.rotate(angle);
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-size, size / 2.5); ctx.lineTo(-size, -size / 2.5);
+        ctx.closePath(); ctx.fillStyle = color; ctx.fill(); ctx.restore();
+    }
+
+    function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const isPrinting = document.body.classList.contains('printing-mode');
+
+        const geo = getRingGeometry();
+        const lineCol = getComputedStyle(document.body).getPropertyValue('--line-color').trim();
+        const textCol = getComputedStyle(document.body).getPropertyValue('--text-color').trim();
+        const bgCol = getComputedStyle(document.body).getPropertyValue('--bg-body').trim();
+        const accentCol = getComputedStyle(document.body).getPropertyValue('--accent').trim();
+        
+        ctx.beginPath(); ctx.arc(geo.cx, geo.cy, geo.base - 10, 0, Math.PI * 2); ctx.fillStyle = bgCol; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = lineCol; ctx.stroke();
+
+        anillos.forEach((div, i) => {
+            const r = geo.base + ((i+1) * geo.step); 
+            ctx.beginPath(); ctx.arc(geo.cx, geo.cy, r, 0, Math.PI * 2); ctx.strokeStyle = lineCol; ctx.lineWidth = 1.5; ctx.stroke();
+            const angStep = (Math.PI * 2) / div;
+            for (let j = 0; j < div; j++) {
+                const angle = Math.PI/2 + (angStep * j) + rotaciones[i];
+                ctx.beginPath(); ctx.moveTo(geo.cx + Math.cos(angle)*(r-geo.step+10), geo.cy + Math.sin(angle)*(r-geo.step+10)); ctx.lineTo(geo.cx + Math.cos(angle)*(r-15), geo.cy + Math.sin(angle)*(r-15)); ctx.strokeStyle = lineCol; ctx.lineWidth = 0.5; ctx.stroke();
+            }
+        });
+
+        lineas.forEach((linea, index) => {
+            let p1, p2;
+            if (linea.isFixed) {
+                p1 = getFixedCoords(linea.fromRing, linea.fromAbsAngle, linea.fromNum);
+                p2 = getFixedCoords(linea.toRing, linea.toAbsAngle, linea.toNum);
+            } else {
+                p1 = getNumCoordsByUid(linea.from);
+                p2 = getNumCoordsByUid(linea.to);
+            }
+
+            if(p1 && p2) {
+                const drawColor = isPrinting ? '#000000' : ((index === lineaSeleccionada) ? accentCol : (linea.color || lineCol));
+                ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
+                ctx.strokeStyle = drawColor;
+                ctx.lineWidth = (index === lineaSeleccionada && !isPrinting) ? linea.width + 2 : linea.width; 
+                ctx.stroke();
+
+                const arrowType = linea.arrowType || 'NONE';
+                if (arrowType !== 'NONE') {
+                    const angle = Math.atan2(p2.y - p1.y, p2.x - p1.x);
+                    const arrowSize = 10 + linea.width * 1.5;
+                    
+                    if (arrowType === 'END' || arrowType === 'BOTH') {
+                        const ex = p2.x - Math.cos(angle) * (p2.bgRadius + 3);
+                        const ey = p2.y - Math.sin(angle) * (p2.bgRadius + 3);
+                        drawArrowhead(ctx, ex, ey, angle, drawColor, arrowSize);
+                    }
+                    if (arrowType === 'START' || arrowType === 'BOTH') {
+                        const sx = p1.x + Math.cos(angle) * (p1.bgRadius + 3);
+                        const sy = p1.y + Math.sin(angle) * (p1.bgRadius + 3);
+                        drawArrowhead(ctx, sx, sy, angle + Math.PI, drawColor, arrowSize);
+                    }
+                }
+            }
+        });
+
+        anillos.forEach((div, i) => {
+            const r = geo.base + ((i+1) * geo.step); const angStep = (Math.PI * 2) / div;
+            let fontSize = Math.min(geo.step * 0.35, 20); ctx.font = `bold ${fontSize}px Georgia, serif`;
+            for (let j = 0; j < div; j++) {
+                const angle = Math.PI/2 + (angStep * j) + rotaciones[i]; 
+                const x = geo.cx + Math.cos(angle) * r; const y = geo.cy + Math.sin(angle) * r;
+                let num = getGlobalNumber(i, j); 
+                let isCustom = anillosLabels && anillosLabels[i] !== null;
+                let uid = isCustom ? div + "_C_" + num : div + "_" + num;
+                let label = num.toString();
+                
+                const textWidth = ctx.measureText(label).width; const bgRadius = (textWidth/2) + 8;
+                ctx.beginPath(); ctx.arc(x, y, bgRadius, 0, Math.PI*2); ctx.fillStyle = bgCol; ctx.fill();
+                ctx.strokeStyle = (modoActual === 'TRAZAR' && uid === nodoInicioTrazo) ? accentCol : lineCol;
+                ctx.lineWidth = (modoActual === 'TRAZAR' && uid === nodoInicioTrazo && !isPrinting) ? 3 : 1; ctx.stroke();
+                
+                ctx.fillStyle = textCol; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(label, x, y + 2);
+            }
+        });
+    }
+
+    function onMouseDown(e) {
+        const rBounds = canvas.getBoundingClientRect();
+        const mx = e.clientX - rBounds.left; const my = e.clientY - rBounds.top;
+        
+        if (modoActual === 'TRAZAR') {
+            let clickedUid = null;
+            anillos.forEach((div, i) => { 
+                for (let j = 0; j < div; j++) { 
+                    let num = getGlobalNumber(i, j); 
+                    let isCustom = anillosLabels && anillosLabels[i] !== null;
+                    let uid = isCustom ? div + "_C_" + num : div + "_" + num;
+                    let c = getNumCoordsByUid(uid); 
+                    if (c && Math.sqrt((mx-c.x)**2 + (my-c.y)**2) <= c.bgRadius+2) clickedUid = uid; 
+                } 
+            });
+
+            if (clickedUid !== null) {
+                if (nodoInicioTrazo === null) {
+                    nodoInicioTrazo = clickedUid;
+                } else { 
+                    if (nodoInicioTrazo !== clickedUid) {
+                        let fromC = getNumCoordsByUid(nodoInicioTrazo);
+                        let toC = getNumCoordsByUid(clickedUid);
+                        if(fromC && toC) {
+                            let fromNum = nodoInicioTrazo.includes('_C_') ? nodoInicioTrazo.split('_C_')[1] : (nodoInicioTrazo.split('_')[1] || nodoInicioTrazo);
+                            let toNum = clickedUid.includes('_C_') ? clickedUid.split('_C_')[1] : (clickedUid.split('_')[1] || clickedUid);
+                            
+                            lineas.push({ 
+                                from: nodoInicioTrazo, to: clickedUid, 
+                                fromNum: fromNum, toNum: toNum, 
+                                fromRing: fromC.ring, fromAbsAngle: fromC.absAngle,
+                                toRing: toC.ring, toAbsAngle: toC.absAngle,
+                                width: 1.5,
+                                color: document.getElementById('lineColorPicker').value || '#ffffff',
+                                arrowType: document.getElementById('selArrowType').value || 'NONE',
+                                isFixed: document.getElementById('selLineMode').value === 'FIJO'
+                            }); 
+                        }
+                    }
+                    nodoInicioTrazo = null; 
+                }
+                lineaSeleccionada = -1; document.getElementById('line-controls').style.display = 'none'; return;
+            }
+
+            let closest = -1; let minDist = 40;
+            lineas.forEach((linea, index) => { 
+                let p1, p2;
+                if(linea.isFixed) { p1=getFixedCoords(linea.fromRing,linea.fromAbsAngle,linea.fromNum); p2=getFixedCoords(linea.toRing,linea.toAbsAngle,linea.toNum); }
+                else { p1=getNumCoordsByUid(linea.from); p2=getNumCoordsByUid(linea.to); }
+                if(p1 && p2 && distToSegmentSquared(mx,my,p1.x,p1.y,p2.x,p2.y) < minDist) closest = index; 
+            });
+            
+            lineaSeleccionada = closest; 
+            
+            if (closest !== -1) {
+                document.getElementById('line-controls').style.display = 'block';
+                document.getElementById('lineColorPicker').value = lineas[closest].color || '#ffffff';
+                document.getElementById('selArrowType').value = lineas[closest].arrowType || 'NONE';
+            } else {
+                document.getElementById('line-controls').style.display = 'none';
+            }
+        } else {
+            const geo = getRingGeometry();
+            const dist = Math.sqrt((mx-geo.cx)**2 + (my-geo.cy)**2); 
+            const ang = Math.atan2(my-geo.cy, mx-geo.cx);
+            
+            anillos.forEach((div, i) => { 
+                const innerRad = geo.base + (i * geo.step);
+                const outerRad = geo.base + ((i+1) * geo.step) + 10;
+                if (dist >= innerRad && dist <= outerRad) { 
+                    draggingRing = i; dragStartAngle = ang; dragStartRot = rotaciones[i]; targetRotations[i] = undefined; 
+                } 
+            });
+        }
+    }
+
+    function onMouseMove(e) { 
+        if (modoActual === 'GIRAR' && draggingRing !== -1) { 
+            const rB = canvas.getBoundingClientRect(); 
+            const geo = getRingGeometry();
+            const ang = Math.atan2(e.clientY - rB.top - geo.cy, e.clientX - rB.left - geo.cx); 
+            rotaciones[draggingRing] = dragStartRot + (ang - dragStartAngle); 
+        } 
+    }
+    
+    function onMouseUp() { 
+        if (draggingRing !== -1) { draggingRing = -1; updateInfoPanel(); } 
+    }
+    
+    function onDoubleClick(e) { 
+        if (modoActual !== 'GIRAR') return; 
+        const rB = canvas.getBoundingClientRect(); const geo = getRingGeometry();
+        const mx = e.clientX-rB.left-geo.cx; const my = e.clientY-rB.top-geo.cy; 
+        const dist = Math.sqrt(mx*mx+my*my); const clAng = Math.atan2(my, mx); 
+        
+        let cR = -1; 
+        for(let i=0; i<anillos.length; i++) {
+            const innerRad = geo.base + (i * geo.step);
+            const outerRad = geo.base + ((i+1) * geo.step) + 10;
+            if (dist >= innerRad && dist <= outerRad) cR = i;
+        }
+        
+        if (cR !== -1) { 
+            const div = anillos[cR]; const step = (Math.PI*2)/div; 
+            let relA = clAng-Math.PI/2-rotaciones[cR]; while(relA<0) relA+=Math.PI*2; while(relA>=Math.PI*2) relA-=Math.PI*2; 
+            let target = -(Math.round(relA/step)%div * step); 
+            while(target-rotaciones[cR]>Math.PI) target-=Math.PI*2; while(target-rotaciones[cR]<-Math.PI) target+=Math.PI*2; 
+            targetRotations[cR] = target; 
+        } 
+    }
+
+    function animateLoop() { 
+        let moving = false; 
+        for(let i=0; i<anillos.length; i++) {
+            if (targetRotations[i] !== undefined) { 
+                let diff = targetRotations[i]-rotaciones[i]; 
+                if (Math.abs(diff)>0.005) { rotaciones[i]+=diff*0.12; moving=true; } 
+                else { rotaciones[i]=targetRotations[i]; targetRotations[i]=undefined; updateInfoPanel(); } 
+            } 
+        } 
+        draw(); 
+        requestAnimationFrame(animateLoop); 
+    }
+
+    function adjustLineWidth(d) { if(lineaSeleccionada!==-1){ lineas[lineaSeleccionada].width=Math.max(0.5, lineas[lineaSeleccionada].width+d); } }
+    function deleteSelectedLine() { if(lineaSeleccionada!==-1){ lineas.splice(lineaSeleccionada,1); lineaSeleccionada=-1; document.getElementById('line-controls').style.display='none'; } }
+    function changeLineColor(color) { if (lineaSeleccionada !== -1) { lineas[lineaSeleccionada].color = color; } }
+    function changeArrowType(type) { if (lineaSeleccionada !== -1) { lineas[lineaSeleccionada].arrowType = type; } }
+
+    function addRing() { autoSavePanel(); anillos.push(parseInt(document.getElementById('selRing').value)); anillosLabels.push(null); rotaciones.push(0); updateInfoPanel(); }
+    
+    function addCustomRing() {
+        let type = document.getElementById('selCustomType').value;
+        let div, labels = [];
+        if (type === 'MULTIPLES') {
+            div = parseInt(document.getElementById('inpCustomDiv').value);
+            let base = parseFloat(document.getElementById('inpCustomBase').value);
+            if (isNaN(div) || isNaN(base) || div <= 0) return alert("Valores numéricos inválidos.");
+            for(let i=1; i<=div; i++) labels.push((base * i).toString());
+        } else {
+            let text = document.getElementById('inpCustomManual').value;
+            labels = text.split(',').map(s => s.trim()).filter(s => s !== "");
+            div = labels.length;
+            if (div === 0) return alert("Ingrese al menos un valor separado por comas.");
+        }
+        autoSavePanel();
+        anillos.push(div); anillosLabels.push(labels); rotaciones.push(0); updateInfoPanel();
+        toggleCustomPanel();
+    }
+
+    function removeLastRing() { if (anillos.length>0) { autoSavePanel(); anillos.pop(); anillosLabels.pop(); rotaciones.pop(); updateInfoPanel(); } }
+    function clearRings() { autoSavePanel(); anillos=[]; anillosLabels=[]; rotaciones=[]; lineas=[]; updateInfoPanel(); }
+
+    function updateInfoPanel() {
+        const container = document.getElementById('info-container'); container.innerHTML = ""; 
+        anillos.forEach((div, i) => {
+            const step = (Math.PI*2)/div; let idx = Math.round((-rotaciones[i])/step)%div; if(idx<0) idx+=div;
+            const globalNum = getGlobalNumber(i, idx); 
+            let isCustom = anillosLabels && anillosLabels[i] !== null;
+            const sysKey = "SISTEMA_" + div + (isCustom ? "_C" : "");
+            
+            const data = getData(sysKey, globalNum);
+            const card = document.createElement('div'); card.className = "info-card";
+            card.innerHTML = `<div class="editable-title" contentEditable="true" data-sys="${sysKey}" data-num="${globalNum}">${globalNum} - ${data.nom}</div>
+                              <table class="desc-table" data-sys="${sysKey}" data-num="${globalNum}"></table>`;
+            const tbl = card.querySelector('table');
+            if(data.desc) data.desc.split('|').forEach(p => { if(!p.trim()) return; let s = p.indexOf(':'); let r = tbl.insertRow(); r.insertCell(0).className="desc-key"; r.cells[0].contentEditable=true; r.cells[0].innerText=(s===-1?"Nota":p.substring(0,s).trim()); r.insertCell(1).contentEditable=true; r.cells[1].innerText=(s===-1?p.trim():p.substring(s+1).trim()); });
+            const btn = document.createElement('button'); btn.innerText="+"; btn.style.padding="2px 8px"; btn.onclick=()=>{ let r=tbl.insertRow(); r.insertCell(0).contentEditable=true; r.insertCell(1).contentEditable=true; };
+            card.appendChild(btn); container.appendChild(card);
+        });
+    }
+
+    function autoSavePanel() {
+        document.querySelectorAll('.editable-title').forEach(t => { 
+            const sys = t.dataset.sys; const num = t.dataset.num; if(!DICCIONARIO[sys]) DICCIONARIO[sys]={};
+            let parts = t.innerText.split(' - '); DICCIONARIO[sys][num].nom = parts.length>1 ? parts.slice(1).join(' - ') : t.innerText;
+        });
+        document.querySelectorAll('.desc-table').forEach(tbl => {
+            const sys = tbl.dataset.sys; const num = tbl.dataset.num; let d = [];
+            for(let r of tbl.rows) { let k=r.cells[0].innerText.trim(); let v=r.cells[1].innerText.trim(); if(k||v) d.push(k+": "+v); }
+            DICCIONARIO[sys][num].desc = d.join('|');
+        });
+    }
+
+    function getData(sysKey, num) { 
+        if(!DICCIONARIO[sysKey]) DICCIONARIO[sysKey]={}; 
+        if(!DICCIONARIO[sysKey][num]) DICCIONARIO[sysKey][num]={nom:"Sombra "+num, desc:""}; 
+        return DICCIONARIO[sysKey][num]; 
+    }
+
+    function guardarCambiosEnMemoria(a) { autoSavePanel(); if(a) alert("Grabado en memoria."); }
+    
+    function descargarHTML() { 
+        autoSavePanel(); 
+        let h = document.documentElement.outerHTML; 
+        h = h.replace(/let DICCIONARIO = .*?\/\*_DICCIONARIO_\*\//, `let DICCIONARIO = ${JSON.stringify(DICCIONARIO)}; /*_DICCIONARIO_*/`);
+        h = h.replace(/let anillos = .*?\/\*_ANILLOS_\*\//, `let anillos = ${JSON.stringify(anillos)}; /*_ANILLOS_*/`);
+        h = h.replace(/let anillosLabels = .*?\/\*_LABELS_\*\//, `let anillosLabels = ${JSON.stringify(anillosLabels)}; /*_LABELS_*/`);
+        h = h.replace(/let rotaciones = .*?\/\*_ROTACIONES_\*\//, `let rotaciones = ${JSON.stringify(rotaciones)}; /*_ROTACIONES_*/`);
+        h = h.replace(/let lineas = .*?\/\*_LINEAS_\*\//, `let lineas = ${JSON.stringify(lineas)}; /*_LINEAS_*/`);
+
+        const b = new Blob([h], {type:'text/html'}); 
+        const l = document.createElement('a'); l.href = URL.createObjectURL(b); 
+        l.download = "Atanor_Sistema_Expandido.html"; l.click(); 
+    }
+    
+    function tomarCaptura() { 
+        document.body.classList.add('printing-mode'); 
+        draw(); 
+        setTimeout(() => { 
+            html2canvas(document.body).then(c => { 
+                const l = document.createElement('a'); l.download = `Memoria_${Date.now()}.png`; 
+                l.href = c.toDataURL(); l.click(); 
+                document.body.classList.remove('printing-mode'); 
+            }); 
+        }, 300); 
+    }
+
+    init();
+</script>
+</body>
+</html>

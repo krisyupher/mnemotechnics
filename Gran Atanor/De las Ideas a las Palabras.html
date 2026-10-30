@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atanor Lingüístico e Interactivo - Traducción de Significado Oculto</title>
+    <style>
+        :root {
+            --bg-body: #050508; 
+            --bg-panel: #111116; 
+            --text-color: #e0e0e0; 
+            --accent: #4a90e2; 
+            --accent-correct: #4ae27a;
+            --accent-wrong: #e24a4a;
+            --table-border: #222233; 
+            --font-magical: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+            --panel-width: 380px;
+            --panel-font-size: 16px;
+        }
+
+        body {
+            margin: 0; background: var(--bg-body); color: var(--text-color);
+            font-family: var(--font-magical); display: flex; height: 100vh; overflow: hidden;
+            user-select: none;
+        }
+
+        #panel-izquierdo {
+            width: 350px; min-width: 350px; background: var(--bg-panel);
+            display: flex; flex-direction: column; border-right: 2px solid var(--table-border);
+            box-shadow: 5px 0 20px rgba(0,0,0,0.9); z-index: 20; padding: 15px; overflow-y: auto; box-sizing: border-box;
+        }
+
+        h1 { font-size: 1.3em; color: var(--accent); border-bottom: 1px solid var(--table-border); padding-bottom: 10px; text-align: center; letter-spacing: 2px;}
+        h2 { font-size: 1.1em; margin-bottom: 10px; color: #aaa; margin-top: 15px;}
+        h3 { font-size: 0.9em; color: #ccc; margin-top: 10px; margin-bottom: 5px;}
+
+        label { display: block; font-size: 0.85em; color: #888; margin-bottom: 5px; text-transform: uppercase; }
+        select, input[type="text"], input[type="number"], input[type="color"], input[type="range"], button {
+            width: 100%; padding: 8px; background: #222; color: #fff;
+            border: 1px solid #444; margin-bottom: 10px; box-sizing: border-box;
+            font-family: var(--font-magical); font-size: 0.95em; outline: none; border-radius: 3px;
+        }
+        button { cursor: pointer; text-transform: uppercase; font-weight: bold; background: #333; transition: 0.2s;}
+        button:hover { background: #555; }
+        .btn-activo { background: #eeeeee; color: #000; box-shadow: 0 0 10px rgba(255,255,255,0.5); }
+        .btn-small { padding: 4px; font-size: 0.8em; width: auto; display: inline-block; margin-bottom: 0;}
+
+        .seccion {
+            background: rgba(255,255,255,0.03); border: 1px solid var(--table-border);
+            padding: 12px; border-radius: 5px; margin-bottom: 15px;
+        }
+
+        #contenedor-atanor {
+            flex-grow: 1; position: relative; cursor: default;
+            background-image: radial-gradient(circle at center, #1a1a24 0%, #050508 100%);
+        }
+        canvas { display: block; }
+
+        /* Panel Flotante Dinámico */
+        #panel-flotante {
+            position: absolute; top: 20px; right: 20px; width: var(--panel-width);
+            font-size: var(--panel-font-size);
+            background: rgba(15, 15, 20, 0.96); border: 2px solid var(--accent);
+            border-radius: 8px; padding: 15px; box-shadow: 0 0 30px rgba(0,0,0,0.8);
+            display: flex; flex-direction: column; align-items: center; z-index: 30;
+            backdrop-filter: blur(5px); cursor: move;
+        }
+
+        .gran-letra {
+            font-size: 3.5em; margin: 5px 0; color: #fff; text-shadow: 0 0 15px var(--accent);
+            display: flex; gap: 15px; align-items: baseline; text-align: center;
+        }
+        .letra-min { font-size: 0.6em; color: #aaa; }
+        .info-texto { font-size: 1.1em; text-align: center; margin-bottom: 10px; color: #ccc; min-height: 30px;}
+        
+        .input-juego {
+            font-size: 1.2em; text-align: center; padding: 8px; background: #000; border: 1px solid var(--accent);
+            color: #fff; border-radius: 5px; font-family: sans-serif; width: 100%; box-sizing: border-box;
+        }
+
+        .traduccion-box {
+            width: 100%; background: #000; border: 1px solid #444; padding: 12px; border-radius: 5px;
+            margin-bottom: 10px; box-sizing: border-box; text-align: center;
+        }
+        .trad-original { font-size: 0.9em; color: #888; margin-bottom: 4px;}
+        .trad-resultado { font-size: 1.8em; color: #fff; margin-bottom: 2px; font-weight: bold; }
+        .trad-fonetica { font-size: 1.1em; color: var(--accent); font-style: italic; letter-spacing: 1px;}
+        
+        #teclado-virtual {
+            width: 100%; background: #0a0a0f; border: 1px solid #333; border-radius: 5px;
+            padding: 8px; margin-top: 10px; display: none; box-sizing: border-box;
+        }
+        .teclado-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+        .tecla-btn { background: #222; border: 1px solid #444; color: #fff; padding: 6px 0; text-align: center; cursor: pointer; font-size: 0.9em; border-radius: 3px; }
+        .tecla-btn:hover { background: #444; }
+
+        .feedback-resultado { font-size: 1.2em; margin-top: 8px; font-family: monospace; letter-spacing: 2px; text-align: center; }
+        .fila-anillo { background: #1a1a24; padding: 8px; margin-bottom: 8px; border: 1px solid #334; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+    <div id="panel-izquierdo">
+        <h1>Atanor Lingüístico</h1>
+
+        <div class="seccion">
+            <h2>Modo de Operación</h2>
+            <label>Seleccionar Propósito</label>
+            <select id="sel-modo" onchange="cambiarModo()">
+                <option value="alfabeto">1. Práctica de Alfabeto (Simple)</option>
+                <option value="vocabulario">2. Traducción Concéntrica (Lienzo)</option>
+                <option value="transliteracion">3. Transliteración Fonética</option>
+                <option value="trad_extranjero">4. Traducir al Idioma Extranjero</option>
+                <option value="trad_espanol">5. Traducir al Español (Inverso)</option>
+            </select>
+
+            <label>Doble Clic en Símbolos</label>
+            <select id="sel-giro">
+                <option value="dinamico">Dinámico (Gira hacia arriba y traduce)</option>
+                <option value="estatico">Estático (Traduce sin girar)</option>
+            </select>
+            
+            <label>Orientación de las Letras</label>
+            <select id="sel-orientacion-global" onchange="dibujar()">
+                <option value="radial">Radial (Apuntan al centro)</option>
+                <option value="normal">Normal / Horizontal (Hacia abajo)</option>
+            </select>
+        </div>
+
+        <div class="seccion">
+            <h2>Idioma Objetivo</h2>
+            <select id="sel-idioma" onchange="actualizarTecladoVirtual()">
+                <option value="la">Latín (Glosbe)</option>
+                <option value="he">Hebreo (Glosbe / Reverso)</option>
+                <option value="el">Griego (Glosbe)</option>
+                <option value="ru">Ruso (Reverso Context)</option>
+                <option value="ja">Japonés (Glosbe)</option>
+                <option value="tr">Turco (Reverso Context)</option>
+                <option value="ar">Árabe (Reverso Context)</option>
+                <option value="fr">Francés (Reverso Context)</option>
+                <option value="en">Inglés (Reverso Context)</option>
+            </select>
+        </div>
+
+        <div class="seccion">
+            <h2>Apariencia del Panel Flotante</h2>
+            <label>Ancho: <span id="lbl-ancho">380</span>px</label>
+            <input type="range" min="280" max="650" value="380" oninput="cambiarAnchoPanel(this.value)">
+            
+            <label>Tamaño Letra: <span id="lbl-letra">16</span>px</label>
+            <input type="range" min="12" max="26" value="16" oninput="cambiarLetraPanel(this.value)">
+        </div>
+
+        <div class="seccion">
+            <h2>Creación de Elementos</h2>
+            <label>Insertar Círculo Nuevo</label>
+            <div style="display: flex; gap: 5px;">
+                <select id="sel-db-tamanos"></select>
+                <button onclick="insertarCirculo()">Crear</button>
+            </div>
+            <label>Insertar Geometría</label>
+            <div style="display: flex; gap: 5px;">
+                <select id="sel-geo-crear">
+                    <option value="3">Triángulo (3)</option><option value="4">Cuadrado (4)</option>
+                    <option value="5">Pentágono (5)</option><option value="6">Hexágono (6)</option>
+                </select>
+                <button onclick="insertarForma()">Insertar</button>
+            </div>
+        </div>
+
+        <div class="seccion">
+            <h2>Trazos y Enlaces</h2>
+            <label>Tipo de Anclaje</label>
+            <select id="trazo-anclaje">
+                <option value="dinamico">Gira con el símbolo (Dinámico)</option>
+                <option value="estatico">No gira (Anclado al centro)</option>
+            </select>
+            <label>Extremos</label>
+            <select id="trazo-flecha">
+                <option value="ninguna">Sin flecha</option>
+                <option value="fin">Flecha al final</option>
+                <option value="ambas">Flechas en ambos lados</option>
+            </select>
+            <label>Grosor</label>
+            <input type="number" id="trazo-grosor" value="2" min="1" max="10">
+            <button id="btn-iniciar-trazo" onclick="toggleModoTrazo()">Iniciar Trazo Continuo</button>
+        </div>
+
+        <div id="panel-propiedades" class="seccion" style="display: none;"></div>
+    </div>
+
+    <div id="contenedor-atanor">
+        <canvas id="lienzo"></canvas>
+
+        <!-- PANEL FLOTANTE MOVIBLE -->
+        <div id="panel-flotante">
+            <!-- VISTA 1: ALFABETO SIMPLE -->
+            <div id="vista-alfabeto" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+                <h3 style="margin: 0; color: #888; text-transform: uppercase;">Práctica de Alfabeto</h3>
+                <div class="info-texto" id="juego-descripcion">Selecciona un círculo y pulsa Iniciar.</div>
+                <div class="gran-letra" id="juego-letra">
+                    <span id="letra-mayus">?</span>
+                    <span class="letra-min" id="letra-minus">?</span>
+                </div>
+                <input type="text" id="input-respuesta" class="input-juego" placeholder="Escribe aquí..." autocomplete="off">
+                <button onclick="iniciarJuegoAlfabeto()" style="margin-top: 10px; background: #3a7a3a;">Iniciar / Siguiente</button>
+            </div>
+
+            <!-- VISTA 2: VOCABULARIO / TRADUCCIÓN DIRECTA -->
+            <div id="vista-vocabulario" style="width: 100%; display: none; flex-direction: column; align-items: center;">
+                <h3 style="margin: 0 0 10px 0; color: #888; text-transform: uppercase;">Traductor Directo</h3>
+                <div class="traduccion-box">
+                    <div class="trad-original" id="trad-orig">Haz doble clic en una sombra...</div>
+                    <div class="trad-resultado" id="trad-res">---</div>
+                    <div class="trad-fonetica" id="trad-fon"></div>
+                </div>
+                <div style="display: flex; gap: 5px; width: 100%;">
+                    <button onclick="traducirConjunto()" style="background: #2a4a6a; flex: 1;">Traducir Alineación Superior</button>
+                    <button onclick="abrirDiccionarioActual()" style="background: #5a4a2a; flex: 1;">📖 Diccionario (Español ➔)</button>
+                </div>
+            </div>
+
+            <!-- VISTA 3: TRANSLITERACIÓN FONÉTICA (BASE LATINA) -->
+            <div id="vista-transliteracion" style="width: 100%; display: none; flex-direction: column; align-items: center;">
+                <h3 style="margin: 0; color: #888; text-transform: uppercase;">Transliteración Fonética</h3>
+                <div class="info-texto" id="trans-palabra-es">Pulsa iniciar para comenzar.</div>
+                <input type="text" id="trans-input" class="input-juego" placeholder="Escribe y presiona Enter..." autocomplete="off">
+                <div id="trans-feedback" class="feedback-resultado"></div>
+                <div style="display: flex; gap: 5px; width: 100%; margin-top: 10px;">
+                    <button onclick="toggleTecladoVirtual()" style="background: #3a4a6a; flex: 1;">⌨️ Teclado Virtual</button>
+                    <button onclick="siguienteTransliteracion()" style="background: #3a7a3a; flex: 1;">Iniciar / Siguiente</button>
+                </div>
+                <div id="teclado-virtual">
+                    <div style="font-size:0.75em; color:#aaa; margin-bottom:4px; text-align:center;">Haz clic para insertar carácter:</div>
+                    <div class="teclado-grid" id="teclado-grid-container"></div>
+                </div>
+            </div>
+
+            <!-- VISTA 4 & 5: JUEGOS DE TRADUCCIÓN -->
+            <div id="vista-juego-traduccion" style="width: 100%; display: none; flex-direction: column; align-items: center;">
+                <h3 id="juego-trad-titulo" style="margin: 0; color: #888; text-transform: uppercase;">Traducción de Categorías</h3>
+                <div class="info-texto" id="juego-trad-pregunta" style="margin-top:10px;">Selecciona categorías y presiona Iniciar.</div>
+                <input type="text" id="juego-trad-input" class="input-juego" placeholder="Escribe y presiona Enter..." autocomplete="off">
+                <div id="juego-trad-feedback" class="feedback-resultado"></div>
+                <div style="display: flex; gap: 5px; width: 100%; margin-top: 10px;">
+                    <button onclick="mostrarAyudaPista()" style="background: #6a5a2a; flex: 1;">💡 Pista / Solución</button>
+                    <button onclick="siguienteJuegoTraduccion()" style="background: #3a7a3a; flex: 1;">Iniciar / Siguiente</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script>
+// ==========================================
+// 1. MOTOR DE AUDIO
+// ==========================================
+let audioCtx = null;
+function initAudio() { if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+
+function emitirSonido(tipo) {
+    initAudio();
+    if(audioCtx.state === 'suspended') audioCtx.resume();
+    let osc = audioCtx.createOscillator();
+    let gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    
+    if(tipo === 'correcto') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(1046.50, audioCtx.currentTime + 0.1);
+        gain.gain.setValueAtTime(0, audioCtx.currentTime);
+        gain.gain.linearRampToValueAtTime(0.4, audioCtx.currentTime + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.4);
+        osc.start(); osc.stop(audioCtx.currentTime + 0.4);
+    } else {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(140, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0, audioCtx.currentTime);
+        gain.gain.linearRampToValueAtTime(0.3, audioCtx.currentTime + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
+        osc.start(); osc.stop(audioCtx.currentTime + 0.3);
+    }
+}
+
+// ==========================================
+// 2. BASE DE DATOS GLOBAL Y PANEL
+// ==========================================
+let db = {};
+function inicializarDB() {
+    let stored = localStorage.getItem('atanor_db');
+    if(stored) {
+        try { db = JSON.parse(stored); } catch(e) { console.error("Error DB", e); }
+    } else {
+        db = { 
+            22: [{ nombre: "Hebreo", sombras: ["א: Alef", "ב: Bet", "ג: Gimel", "ד: Dalet", "ה: He"] }],
+            12: [{ nombre: "Zodiaco", sombras: ["Aries", "Tauro", "Géminis", "Cáncer", "Leo", "Virgo", "Libra", "Escorpio", "Sagitario", "Capricornio", "Acuario", "Piscis"] }],
+            7: [{ nombre: "Astro", sombras: ["Luna", "Mercurio", "Venus", "Sol", "Marte", "Júpiter", "Saturno"] }],
+            3: [{ nombre: "Tria Prima", sombras: ["Azufre", "Sal", "Mercurio"] }]
+        };
+    }
+    actualizarSelectoresTamano();
+    actualizarTecladoVirtual();
+}
+
+function obtenerTamanosDisponibles() {
+    return Object.keys(db).map(Number).sort((a,b) => a - b);
+}
+
+function actualizarSelectoresTamano() {
+    let tamanos = obtenerTamanosDisponibles();
+    let selCrear = document.getElementById('sel-db-tamanos');
+    if(selCrear) selCrear.innerHTML = tamanos.map(s => `<option value="${s}">Círculo de ${s}</option>`).join('');
+}
+
+function cambiarAnchoPanel(val) {
+    document.documentElement.style.setProperty('--panel-width', val + 'px');
+    document.getElementById('lbl-ancho').innerText = val;
+}
+
+function cambiarLetraPanel(val) {
+    document.documentElement.style.setProperty('--panel-font-size', val + 'px');
+    document.getElementById('lbl-letra').innerText = val;
+}
+
+let panelFlotante = document.getElementById('panel-flotante');
+let isDraggingPanel = false, dragOffsetX = 0, dragOffsetY = 0;
+
+panelFlotante.addEventListener('mousedown', (e) => {
+    if(e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON' || e.target.tagName === 'SELECT') return;
+    isDraggingPanel = true;
+    dragOffsetX = e.clientX - panelFlotante.offsetLeft;
+    dragOffsetY = e.clientY - panelFlotante.offsetTop;
+    e.stopPropagation();
+});
+window.addEventListener('mousemove', (e) => {
+    if(isDraggingPanel) {
+        panelFlotante.style.left = (e.clientX - dragOffsetX) + 'px';
+        panelFlotante.style.top = (e.clientY - dragOffsetY) + 'px';
+        panelFlotante.style.right = 'auto';
+    }
+});
+window.addEventListener('mouseup', () => { isDraggingPanel = false; });
+
+// ==========================================
+// FUNCIÓN CLAVE PARA EXTRAER EL TEXTO OCULTO
+// ==========================================
+function obtenerTextoATraducir(textoCompleto) {
+    let partes = textoCompleto.split(':');
+    if (partes.length > 1 && partes[1].trim() !== "") {
+        return partes[1].trim(); // Extrae el "Nombre completo" u oculto
+    } else {
+        return partes[0].trim(); // Si no hay ":", extrae el símbolo original
+    }
+}
+
+// ==========================================
+// 3. SISTEMA DE TRADUCCIÓN FORZADA (ESPAÑOL)
+// ==========================================
+let ultimaPalabraConsultada = "";
+
+function abrirDiccionarioEspecializado(texto, lang) {
+    if(!texto) return;
+    let q = encodeURIComponent(texto);
+    let url = "";
+    switch(lang) {
+        case 'la': url = `https://es.glosbe.com/es/la/${q}`; break;
+        case 'he': url = `https://es.glosbe.com/es/he/${q}`; break;
+        case 'el': url = `https://es.glosbe.com/es/el/${q}`; break;
+        case 'ru': url = `https://context.reverso.net/traduccion/espanol-ruso/${q}`; break;
+        case 'ja': url = `https://es.glosbe.com/es/ja/${q}`; break;
+        case 'tr': url = `https://context.reverso.net/traduccion/espanol-turco/${q}`; break;
+        case 'ar': url = `https://context.reverso.net/traduccion/espanol-arabe/${q}`; break;
+        case 'fr': url = `https://context.reverso.net/traduccion/espanol-frances/${q}`; break;
+        case 'en': url = `https://context.reverso.net/traduccion/espanol-ingles/${q}`; break;
+        default:   url = `https://es.glosbe.com/es/${lang}/${q}`; break;
+    }
+    window.open(url, '_blank');
+}
+
+function abrirDiccionarioActual() {
+    let lang = document.getElementById('sel-idioma').value;
+    abrirDiccionarioEspecializado(ultimaPalabraConsultada || "amor", lang);
+}
+
+// Extractor estricto de traducción y transliteración fonética desde el ESPAÑOL (sl=es)
+async function traducirTextoMotor(texto, lang) {
+    let q = encodeURIComponent(texto);
+    let tradResultado = "";
+    let fonetica = "";
+
+    try {
+        let url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=es&tl=${lang}&dt=t&dt=rm&q=${q}`;
+        let res = await fetch(url);
+        let data = await res.json();
+        
+        if (data && data[0]) {
+            data[0].forEach(seg => {
+                if (seg[0] && typeof seg[0] === 'string') {
+                    tradResultado += seg[0];
+                }
+                if (seg.length > 4 && typeof seg[4] === 'string') {
+                    fonetica += seg[4];
+                } else if (seg.length > 3 && typeof seg[3] === 'string' && seg[0] !== null) {
+                    fonetica += seg[3];
+                } else if (seg[0] === null && seg.length > 3 && typeof seg[3] === 'string') {
+                    fonetica += seg[3];
+                }
+            });
+        }
+    } catch(e) { 
+        console.error("Error en motor de traducción", e);
+        tradResultado = "Error de conexión";
+    }
+
+    return { textoTraducido: tradResultado || texto, fonetica };
+}
+
+async function traducirTexto(texto) {
+    let lang = document.getElementById('sel-idioma').value;
+    ultimaPalabraConsultada = texto;
+    document.getElementById('trad-orig').innerText = "Español: " + texto;
+    document.getElementById('trad-res').innerText = "Traduciendo...";
+    document.getElementById('trad-fon').innerText = "";
+
+    let res = await traducirTextoMotor(texto, lang);
+    document.getElementById('trad-res').innerText = res.textoTraducido;
+    
+    if (res.fonetica && res.fonetica.toLowerCase().trim() !== res.textoTraducido.toLowerCase().trim()) {
+        document.getElementById('trad-fon').innerText = `/${res.fonetica.toLowerCase()}/`;
+    }
+}
+
+function traducirConjunto() {
+    if(!seleccion.obj || seleccion.tipo !== 'circulo') return;
+    let c = seleccion.obj;
+    let frase = [];
+    c.anillos.forEach((anillo, aIdx) => {
+        let textos = obtenerTextosAnillo(c, aIdx);
+        let mejorDist = Infinity, mejorIdx = 0;
+        let objetivo = -Math.PI/2;
+        for(let i=0; i<anillo.size; i++) {
+            let angle = anillo.rotacion + (i * 2 * Math.PI / anillo.size) - Math.PI/2;
+            let normAngle = Math.atan2(Math.sin(angle), Math.cos(angle));
+            let dist = Math.abs(normAngle - objetivo);
+            if(dist > Math.PI) dist = (2*Math.PI) - dist;
+            if(dist < mejorDist) { mejorDist = dist; mejorIdx = i; }
+        }
+        
+        let txtCompleto = textos[mejorIdx];
+        let palabra = obtenerTextoATraducir(txtCompleto);
+        
+        if(palabra && palabra !== "?") frase.push(palabra);
+    });
+    if(frase.length > 0) traducirTexto(frase.join(' '));
+}
+
+// ==========================================
+// 4. ESTADO GLOBAL DE LIENZO Y JUEGOS
+// ==========================================
+let circulos = [];
+let formas = [];
+let trazos = [];
+let cam = { x: 0, y: 0, zoom: 1 };
+let canvas = document.getElementById('lienzo');
+let ctx = canvas.getContext('2d');
+
+let seleccion = { tipo: null, obj: null };
+let modoTrazo = false;
+let trazoInicio = null;
+let arrastrandoCamara = false;
+let moviendoObjeto = null;
+let girandoAnillo = null;
+let posRatonMundo = { x: 0, y: 0 };
+let animaciones = [];
+let juegoAlfabetoActual = null;
+let juegoTransliteracionActual = { palabraEs: "" };
+let juegoTraduccionActual = { origen: "", esperado: "", modoInverso: false };
+
+function ajustarCanvas() {
+    canvas.width = canvas.parentElement.clientWidth;
+    canvas.height = canvas.parentElement.clientHeight;
+    if(circulos.length === 0 && cam.x === 0) { cam.x = canvas.width/2; cam.y = canvas.height/2; }
+}
+window.addEventListener('resize', ajustarCanvas);
+window.addEventListener('keydown', e => { if(e.key === 'Escape' && modoTrazo) toggleModoTrazo(); });
+
+function cambiarModo() {
+    let modo = document.getElementById('sel-modo').value;
+    document.getElementById('vista-alfabeto').style.display = (modo === 'alfabeto') ? 'flex' : 'none';
+    document.getElementById('vista-vocabulario').style.display = (modo === 'vocabulario') ? 'flex' : 'none';
+    document.getElementById('vista-transliteracion').style.display = (modo === 'transliteracion') ? 'flex' : 'none';
+    document.getElementById('vista-juego-traduccion').style.display = (modo === 'trad_extranjero' || modo === 'trad_espanol') ? 'flex' : 'none';
+
+    if(modo === 'transliteracion') siguienteTransliteracion();
+    else if(modo === 'trad_extranjero' || modo === 'trad_espanol') siguienteJuegoTraduccion();
+}
+
+// JUEGO 1: ALFABETO SIMPLE
+function iniciarJuegoAlfabeto() {
+    if(!seleccion.obj || seleccion.tipo !== 'circulo') {
+        alert("Selecciona primero un círculo en el lienzo."); return;
+    }
+    let c = seleccion.obj;
+    if(c.anillos.length === 0) return;
+    let aIdx = Math.floor(Math.random() * c.anillos.length);
+    let eIdx = Math.floor(Math.random() * c.anillos[aIdx].size);
+    let textos = obtenerTextosAnillo(c, aIdx);
+    let textoCompleto = textos[eIdx] || "?: ?";
+    let partes = textoCompleto.split(':');
+    let simbolo = partes[0].trim();
+    let descripcion = partes.length > 1 ? partes[1].trim() : "Encuentra este símbolo";
+
+    juegoAlfabetoActual = { simbolo: simbolo, desc: descripcion };
+    document.getElementById('juego-descripcion').innerText = descripcion;
+    document.getElementById('letra-mayus').innerText = simbolo.toUpperCase();
+    document.getElementById('letra-minus').innerText = simbolo.toLowerCase();
+    let input = document.getElementById('input-respuesta');
+    input.value = ""; input.focus();
+}
+
+document.getElementById('input-respuesta').addEventListener('keydown', function(e) {
+    if(e.key === 'Enter') {
+        if(!juegoAlfabetoActual) return;
+        let inputEl = document.getElementById('input-respuesta');
+        if(inputEl.value.trim().toLowerCase() === juegoAlfabetoActual.simbolo.toLowerCase()) {
+            emitirSonido('correcto');
+            inputEl.style.background = "#0a2a0a";
+            setTimeout(() => { inputEl.style.background = "#000"; iniciarJuegoAlfabeto(); }, 700);
+        } else {
+            emitirSonido('incorrecto');
+            inputEl.style.background = "#2a0a0a";
+        }
+    }
+});
+
+// JUEGO 3: TRANSLITERACIÓN
+const palabrasPruebaEs = ["CASA", "SOL", "AGUA", "FUEGO", "TIERRA", "VIDA", "AMOR", "LUZ", "TIEMPO", "ALMA", "MAGIA", "ATANOR"];
+const translitMap = {
+    'A': { he: ['א', 'ה'], el: ['Α'], ru: ['А'], ar: ['ا'], tr: ['A'], la: ['A'], fr: ['A'], en: ['A'], ja: ['あ'] },
+    'B': { he: ['ב', 'ו'], el: ['Β'], ru: ['Б', 'В'], ar: ['ب'], tr: ['B'], la: ['B'], fr: ['B'], en: ['B'], ja: ['ぶ'] },
+    'C': { he: ['כ', 'ק', 'ס'], el: ['Κ', 'Σ'], ru: ['К', 'С'], ar: ['ك', 'س'], tr: ['K', 'S'], la: ['C'], fr: ['C'], en: ['C'], ja: ['く'] },
+    'D': { he: ['ד'], el: ['Δ'], ru: ['Д'], ar: ['د'], tr: ['D'], la: ['D'], fr: ['D'], en: ['D'], ja: ['ど'] },
+    'E': { he: ['ע', 'ה', 'א'], el: ['Ε', 'Η'], ru: ['Е', 'Э'], ar: ['ع', 'ه'], tr: ['E'], la: ['E'], fr: ['E'], en: ['E'], ja: ['え'] },
+    'F': { he: ['פ'], el: ['Φ'], ru: ['Ф'], ar: ['ف'], tr: ['F'], la: ['F'], fr: ['F'], en: ['F'], ja: ['ふ'] },
+    'G': { he: ['ג', 'ח'], el: ['Γ', 'Χ'], ru: ['Г', 'Х'], ar: ['ج', 'ح', 'غ'], tr: ['G', 'Ğ', 'H'], la: ['G'], fr: ['G'], en: ['G'], ja: ['が'] },
+    'H': { he: ['ה', 'ח'], el: ['Η'], ru: ['Х'], ar: ['ه', 'ح'], tr: ['H'], la: ['H'], fr: ['H'], en: ['H'], ja: ['は'] },
+    'I': { he: ['י', 'ו'], el: ['Ι', 'Υ'], ru: ['И', 'Ы', 'Й'], ar: ['ي'], tr: ['İ', 'I'], la: ['I'], fr: ['I'], en: ['I'], ja: ['い'] },
+    'J': { he: ['ח', 'ג'], el: ['Χ', 'Γ'], ru: ['Х', 'Ж'], ar: ['ج', 'ح'], tr: ['C', 'J', 'H'], la: ['J'], fr: ['J'], en: ['J'], ja: ['じ'] },
+    'K': { he: ['כ', 'ק'], el: ['Κ'], ru: ['К'], ar: ['ك', 'ق'], tr: ['K'], la: ['K'], fr: ['K'], en: ['K'], ja: ['く'] },
+    'L': { he: ['ל'], el: ['Λ'], ru: ['Л'], ar: ['ل'], tr: ['L'], la: ['L'], fr: ['L'], en: ['L'], ja: ['る'] },
+    'M': { he: ['מ'], el: ['Μ'], ru: ['М'], ar: ['م'], tr: ['M'], la: ['M'], fr: ['M'], en: ['M'], ja: ['ま'] },
+    'N': { he: ['נ'], el: ['Ν'], ru: ['Н'], ar: ['ن'], tr: ['N'], la: ['N'], fr: ['N'], en: ['N'], ja: ['ん'] },
+    'O': { he: ['ו', 'א'], el: ['Ο', 'Ω'], ru: ['О'], ar: ['و'], tr: ['O', 'Ö'], la: ['O'], fr: ['O'], en: ['O'], ja: ['お'] },
+    'P': { he: ['פ'], el: ['Π'], ru: ['П'], ar: ['پ', 'ف'], tr: ['P'], la: ['P'], fr: ['P'], en: ['P'], ja: ['ぷ'] },
+    'Q': { he: ['ק', 'כ'], el: ['Κ'], ru: ['К'], ar: ['ق', 'ك'], tr: ['K'], la: ['Q'], fr: ['Q'], en: ['Q'], ja: ['く'] },
+    'R': { he: ['ר'], el: ['Ρ'], ru: ['Р'], ar: ['ر'], tr: ['R'], la: ['R'], fr: ['R'], en: ['R'], ja: ['ら'] },
+    'S': { he: ['ס', 'ש', 'צ'], el: ['Σ', 'ς', 'Ζ'], ru: ['С', 'З'], ar: ['س', 'ص', 'ث'], tr: ['S', 'Ş'], la: ['S'], fr: ['S'], en: ['S'], ja: ['す'] },
+    'T': { he: ['ת', 'ט'], el: ['Τ', 'Θ'], ru: ['Т'], ar: ['ت', 'ط'], tr: ['T'], la: ['T'], fr: ['T'], en: ['T'], ja: ['と'] },
+    'U': { he: ['ו'], el: ['Ο', 'Υ'], ru: ['У'], ar: ['و'], tr: ['U', 'Ü'], la: ['U'], fr: ['U'], en: ['U'], ja: ['う'] },
+    'V': { he: ['ב', 'ו'], el: ['Β'], ru: ['В', 'Б'], ar: ['ب', 'و'], tr: ['V'], la: ['V'], fr: ['V'], en: ['V'], ja: ['ぶ'] },
+    'W': { he: ['ו', 'ב'], el: ['Β'], ru: ['В'], ar: ['و'], tr: ['W'], la: ['W'], fr: ['W'], en: ['W'], ja: ['う'] },
+    'X': { he: ['קס'], el: ['Ξ'], ru: ['КС'], ar: ['كس'], tr: ['X'], la: ['X'], fr: ['X'], en: ['X'], ja: ['くす'] },
+    'Y': { he: ['י', 'ו'], el: ['Ι', 'Υ'], ru: ['И', 'Й'], ar: ['ي', 'و'], tr: ['Y'], la: ['Y'], fr: ['Y'], en: ['Y'], ja: ['い'] },
+    'Z': { he: ['ז', 'ס', 'צ'], el: ['Ζ'], ru: ['З', 'С'], ar: ['ز', 'ظ'], tr: ['Z'], la: ['Z'], fr: ['Z'], en: ['Z'], ja: ['ず'] }
+};
+
+function toggleTecladoVirtual() {
+    let t = document.getElementById('teclado-virtual');
+    t.style.display = (t.style.display === 'block') ? 'none' : 'block';
+}
+
+function actualizarTecladoVirtual() {
+    let lang = document.getElementById('sel-idioma').value;
+    let setKeys = new Set();
+    Object.keys(translitMap).forEach(latKey => {
+        let arr = translitMap[latKey][lang] || [];
+        arr.forEach(char => { if(char) setKeys.add(char); });
+    });
+    let keys = Array.from(setKeys);
+    let container = document.getElementById('teclado-grid-container');
+    container.innerHTML = keys.map(k => `<div class="tecla-btn" onclick="insertarEnInputTrans('${k}')">${k}</div>`).join('');
+}
+
+function insertarEnInputTrans(char) {
+    let inp = document.getElementById('trans-input');
+    inp.value += char; inp.focus();
+}
+
+function siguienteTransliteracion() {
+    let palabraEs = palabrasPruebaEs[Math.floor(Math.random() * palabrasPruebaEs.length)];
+    let lang = document.getElementById('sel-idioma').value;
+    juegoTransliteracionActual = { palabraEs, lang };
+    document.getElementById('trans-palabra-es').innerText = `Transliterar: "${palabraEs}" (${lang.toUpperCase()})`;
+    document.getElementById('trans-input').value = "";
+    document.getElementById('trans-feedback').innerHTML = "";
+}
+
+document.getElementById('trans-input').addEventListener('keydown', function(e) {
+    if(e.key === 'Enter') {
+        let userInput = this.value.trim();
+        let palabraEs = juegoTransliteracionActual.palabraEs;
+        let lang = document.getElementById('sel-idioma').value;
+        let htmlFeedback = "";
+        let correctas = 0;
+
+        for(let i = 0; i < userInput.length; i++) {
+            let letraLatina = palabraEs[i] || "";
+            let opcionesValidas = (translitMap[letraLatina] && translitMap[letraLatina][lang]) ? translitMap[letraLatina][lang] : [letraLatina];
+            if(i < palabraEs.length && opcionesValidas.includes(userInput[i])) {
+                htmlFeedback += `<span style="color:#ffffff;">${userInput[i]}</span>`;
+                correctas++;
+            } else {
+                htmlFeedback += `<span style="color:#e24a4a;">${userInput[i]}</span>`;
+            }
+        }
+        document.getElementById('trans-feedback').innerHTML = htmlFeedback;
+
+        let porcentaje = (correctas / Math.max(palabraEs.length, 1)) * 100;
+        if(porcentaje >= 80 && userInput.length >= palabraEs.length) {
+            emitirSonido('correcto');
+            setTimeout(() => { siguienteTransliteracion(); }, 1200);
+        } else {
+            emitirSonido('incorrecto');
+        }
+    }
+});
+
+// JUEGOS DE TRADUCCIÓN DE CATEGORÍAS
+function obtenerTodasLasSombrasDB() {
+    let lista = [];
+    Object.keys(db).forEach(tam => {
+        db[tam].forEach(cat => {
+            cat.sombras.forEach(sombra => {
+                let limpia = obtenerTextoATraducir(sombra);
+                if(limpia && limpia !== "?") lista.push(limpia);
+            });
+        });
+    });
+    return lista.length > 0 ? lista : ["Casa", "Sol", "Agua"];
+}
+
+async function siguienteJuegoTraduccion() {
+    let modo = document.getElementById('sel-modo').value;
+    let sombras = obtenerTodasLasSombrasDB();
+    let palabraAzar = sombras[Math.floor(Math.random() * sombras.length)];
+    let lang = document.getElementById('sel-idioma').value;
+
+    document.getElementById('juego-trad-input').value = "";
+    document.getElementById('juego-trad-feedback').innerHTML = "";
+
+    if(modo === 'trad_extranjero') {
+        document.getElementById('juego-trad-titulo').innerText = "Español ➔ Extranjero";
+        document.getElementById('juego-trad-pregunta').innerText = `Traduce al idioma (${lang}): "${palabraAzar}"`;
+        let res = await traducirTextoMotor(palabraAzar, lang);
+        juegoTraduccionActual = { origen: palabraAzar, esperado: res.textoTraducido.trim(), modoInverso: false };
+    } else {
+        document.getElementById('juego-trad-titulo').innerText = "Extranjero ➔ Español";
+        let res = await traducirTextoMotor(palabraAzar, lang);
+        document.getElementById('juego-trad-pregunta').innerText = `Significado de: "${res.textoTraducido}" (${lang})`;
+        juegoTraduccionActual = { origen: res.textoTraducido, esperado: palabraAzar, modoInverso: true };
+    }
+}
+
+document.getElementById('juego-trad-input').addEventListener('keydown', function(e) {
+    if(e.key === 'Enter') {
+        let userInput = this.value.trim();
+        let esperado = juegoTraduccionActual.esperado;
+        let htmlFeedback = "";
+        let correctas = 0;
+
+        for(let i = 0; i < userInput.length; i++) {
+            if(i < esperado.length && userInput[i].toLowerCase() === esperado[i].toLowerCase()) {
+                htmlFeedback += `<span style="color:#ffffff;">${userInput[i]}</span>`;
+                correctas++;
+            } else {
+                htmlFeedback += `<span style="color:#e24a4a;">${userInput[i]}</span>`;
+            }
+        }
+        document.getElementById('juego-trad-feedback').innerHTML = htmlFeedback;
+
+        let porcentaje = (correctas / Math.max(esperado.length, 1)) * 100;
+        if(porcentaje >= 80 || userInput.toLowerCase() === esperado.toLowerCase()) {
+            emitirSonido('correcto');
+            setTimeout(() => { siguienteJuegoTraduccion(); }, 1200);
+        } else {
+            emitirSonido('incorrecto');
+        }
+    }
+});
+
+function mostrarAyudaPista() {
+    alert("Solución / Traducción esperada: " + juegoTraduccionActual.esperado);
+}
+
+// ==========================================
+// 5. CREACIÓN Y GESTIÓN COMPLETA DE ANILLOS / CÍRCULOS
+// ==========================================
+function insertarCirculo() {
+    let size = parseInt(document.getElementById('sel-db-tamanos').value);
+    let c = {
+        id: Date.now() + Math.random(),
+        x: (canvas.width/2 - cam.x)/cam.zoom,
+        y: (canvas.height/2 - cam.y)/cam.zoom,
+        tamanoFuente: 20,
+        proporcionFuente: 1.0,
+        anillos: []
+    };
+    circulos.push(c);
+    añadirAnillo(c, size, 'db', '');
+    seleccionar('circulo', c);
+}
+
+function ejecutarAñadirAnillo() {
+    let c = seleccion.obj;
+    if(!c || seleccion.tipo !== 'circulo') return;
+    let val = document.getElementById('prop-sel-tamano').value;
+    if(val === 'custom') {
+        let txt = document.getElementById('prop-custom-text').value || "1,2,3";
+        añadirAnillo(c, txt.split(',').length, 'custom', txt);
+    } else {
+        añadirAnillo(c, parseInt(val), 'db', '');
+    }
+}
+
+function añadirAnillo(circulo, size, tipo, customStr) {
+    let radioMax = 60;
+    let cuentaMismoTamano = 0;
+    circulo.anillos.forEach(a => { 
+        if(a.radio > radioMax) radioMax = a.radio; 
+        if(tipo === 'db' && a.tipo === 'db' && a.size === size) cuentaMismoTamano++;
+    });
+
+    let catIndex = 0;
+    if(tipo === 'db' && db[size] && db[size].length > 0) {
+        catIndex = cuentaMismoTamano % db[size].length;
+    }
+
+    circulo.anillos.push({
+        id: Date.now() + Math.random(),
+        size: size,
+        radio: circulo.anillos.length === 0 ? 90 : radioMax + 45,
+        rotacion: 0,
+        tipo: tipo || 'db', 
+        categoriaIndex: catIndex,
+        customArr: tipo === 'custom' ? customStr.split(',').map(s=>s.trim()) : []
+    });
+    actualizarPanelPropiedades();
+    dibujar();
+}
+
+function moverAnillo(idx, direccion) {
+    let c = seleccion.obj;
+    if(!c || seleccion.tipo !== 'circulo') return;
+    let nuevoIdx = idx + direccion;
+    if (nuevoIdx < 0 || nuevoIdx >= c.anillos.length) return;
+    
+    let tempAnillo = c.anillos[idx];
+    c.anillos[idx] = c.anillos[nuevoIdx];
+    c.anillos[nuevoIdx] = tempAnillo;
+    
+    let tempRadio = c.anillos[idx].radio;
+    c.anillos[idx].radio = c.anillos[nuevoIdx].radio;
+    c.anillos[nuevoIdx].radio = tempRadio;
+    
+    actualizarPanelPropiedades();
+    dibujar();
+}
+
+function borrarAnillo(idx) {
+    if(!seleccion.obj || seleccion.tipo !== 'circulo') return;
+    seleccion.obj.anillos.splice(idx, 1);
+    actualizarPanelPropiedades();
+    dibujar();
+}
+
+function insertarForma() {
+    let lados = parseInt(document.getElementById('sel-geo-crear').value);
+    let f = {
+        id: Date.now() + Math.random(),
+        lados: lados,
+        x: (canvas.width/2 - cam.x)/cam.zoom,
+        y: (canvas.height/2 - cam.y)/cam.zoom,
+        radio: 120, rotacion: 0, grosor: 2, color: '#ffffff'
+    };
+    formas.push(f);
+    seleccionar('forma', f);
+}
+
+function obtenerTextosAnillo(circulo, aIdx) {
+    let a = circulo.anillos[aIdx];
+    if(a.tipo === 'custom') {
+        let res = [...a.customArr];
+        while(res.length < a.size) res.push("?");
+        return res.slice(0, a.size);
+    } else {
+        let tabla = db[a.size] || [];
+        if(tabla.length === 0) return Array(a.size).fill("?");
+        let cat = tabla[a.categoriaIndex || 0];
+        return cat ? cat.sombras : Array(a.size).fill("?");
+    }
+}
+
+function loop() {
+    procesarAnimaciones(); dibujar(); requestAnimationFrame(loop);
+}
+
+function dibujar() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height); 
+    ctx.save(); ctx.translate(cam.x, cam.y); ctx.scale(cam.zoom, cam.zoom);
+
+    formas.forEach(f => {
+        ctx.beginPath();
+        for(let i=0; i<f.lados; i++) {
+            let angle = f.rotacion + (i * 2 * Math.PI / f.lados) - Math.PI/2;
+            let px = f.x + Math.cos(angle) * f.radio;
+            let py = f.y + Math.sin(angle) * f.radio;
+            if(i===0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.strokeStyle = f.color; ctx.lineWidth = f.grosor / cam.zoom; ctx.stroke();
+        ctx.fillStyle = (seleccion.obj === f) ? '#ffcc00' : 'rgba(255,255,255,0.4)';
+        ctx.beginPath(); ctx.arc(f.x, f.y, 6/cam.zoom, 0, Math.PI*2); ctx.fill();
+    });
+
+    trazos.forEach(t => {
+        let p1 = calcularPuntoTrazo(t.inicio);
+        let p2 = calcularPuntoTrazo(t.fin);
+        if(!p1 || !p2) return;
+        let strokeColor = (seleccion.obj === t) ? '#ffaa00' : t.color;
+        ctx.strokeStyle = strokeColor; ctx.lineWidth = t.grosor / cam.zoom;
+        ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+        let angulo = Math.atan2(p2.y - p1.y, p2.x - p1.x);
+        if(t.flechas === 'fin' || t.flechas === 'ambas') dibujarFlecha(p2.x, p2.y, angulo, strokeColor);
+        if(t.flechas === 'ambas') dibujarFlecha(p1.x, p1.y, angulo + Math.PI, strokeColor);
+    });
+
+    let orientacionGlobal = document.getElementById('sel-orientacion-global').value;
+
+    circulos.forEach(c => {
+        ctx.fillStyle = (seleccion.obj === c) ? '#ffcc00' : '#ffffff';
+        ctx.beginPath(); ctx.arc(c.x, c.y, 8/cam.zoom, 0, Math.PI*2); ctx.fill();
+
+        let prop = c.proporcionFuente !== undefined ? c.proporcionFuente : 1.0;
+
+        c.anillos.forEach((anillo, aIdx) => {
+            ctx.beginPath(); ctx.arc(c.x, c.y, anillo.radio, 0, Math.PI*2);
+            ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.lineWidth = 1 / cam.zoom; ctx.stroke();
+
+            let textos = obtenerTextosAnillo(c, aIdx);
+            let tamanoReal = (c.tamanoFuente * Math.pow(prop, aIdx)) / cam.zoom;
+            ctx.font = `bold ${tamanoReal}px 'Palatino Linotype', Palatino, serif`;
+            ctx.textAlign = "center"; ctx.textBaseline = "middle";
+
+            for(let i=0; i<anillo.size; i++) {
+                let txtCompleto = textos[i] || "?";
+                let simboloVisual = txtCompleto.split(':')[0].trim();
+                let angle = anillo.rotacion + (i * 2 * Math.PI / anillo.size) - Math.PI/2;
+                let px = c.x + Math.cos(angle) * anillo.radio; 
+                let py = c.y + Math.sin(angle) * anillo.radio;
+
+                ctx.save(); 
+                ctx.translate(px, py);
+                if (orientacionGlobal === 'radial') {
+                    ctx.rotate(angle + Math.PI/2);
+                }
+
+                if(modoTrazo && trazoInicio && trazoInicio.cIdx === circulos.indexOf(c) && trazoInicio.rIdx === aIdx && trazoInicio.eIdx === i) {
+                    ctx.fillStyle = '#ff5555'; ctx.beginPath(); ctx.arc(0,0, 15/cam.zoom, 0, Math.PI*2); ctx.fill();
+                }
+
+                ctx.fillStyle = 'rgba(10,10,15,0.85)';
+                let tw = ctx.measureText(simboloVisual).width;
+                let padding = 4 / cam.zoom;
+                ctx.fillRect(-tw/2 - padding, -tamanoReal/2 - padding, tw + (padding*2), tamanoReal + (padding*2));
+
+                ctx.fillStyle = '#ffffff';
+                ctx.fillText(simboloVisual, 0, 0);
+                ctx.restore();
+            }
+        });
+    });
+
+    if(modoTrazo && trazoInicio) {
+        let p1 = calcularPuntoTrazo(trazoInicio);
+        ctx.strokeStyle = "rgba(255, 50, 50, 0.9)"; ctx.lineWidth = 2 / cam.zoom;
+        ctx.setLineDash([5, 5]); ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(posRatonMundo.x, posRatonMundo.y); ctx.stroke();
+        ctx.setLineDash([]);
+    }
+
+    ctx.restore();
+}
+
+function calcularPuntoTrazo(ref) {
+    let c = circulos[ref.cIdx];
+    if(!c) return null;
+    if(ref.centro) return {x: c.x, y: c.y};
+    let anillo = c.anillos[ref.rIdx];
+    if(!anillo) return null;
+    let angle = anillo.rotacion + (ref.eIdx * 2 * Math.PI / anillo.size) - Math.PI/2;
+    return { x: c.x + Math.cos(angle) * anillo.radio, y: c.y + Math.sin(angle) * anillo.radio };
+}
+
+function dibujarFlecha(x, y, angulo, color) {
+    let size = 12 / cam.zoom;
+    ctx.fillStyle = color; ctx.save(); ctx.translate(x, y); ctx.rotate(angulo);
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-size, size/2); ctx.lineTo(-size, -size/2);
+    ctx.closePath(); ctx.fill(); ctx.restore();
+}
+
+// ==========================================
+// 6. PANEL DE PROPIEDADES DINÁMICO
+// ==========================================
+function seleccionar(tipo, obj) {
+    seleccion.tipo = tipo; seleccion.obj = obj;
+    actualizarPanelPropiedades();
+}
+
+function actualizarPanelPropiedades() {
+    let panel = document.getElementById('panel-propiedades');
+    if(!seleccion.tipo) { panel.style.display = 'none'; return; }
+    panel.style.display = 'block';
+    let html = '';
+
+    if(seleccion.tipo === 'circulo') {
+        let c = seleccion.obj;
+        let prop = c.proporcionFuente !== undefined ? c.proporcionFuente : 1.0;
+
+        html += `<h2>Propiedades del Círculo</h2>`;
+        html += `<label>Tamaño Letra Base</label>
+                 <input type="number" value="${c.tamanoFuente}" onchange="seleccion.obj.tamanoFuente=parseInt(this.value); dibujar()">`;
+        html += `<label>Proporción entre Anillos</label>
+                 <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+                    <input type="number" step="0.05" min="0.1" value="${prop}" onchange="seleccion.obj.proporcionFuente=parseFloat(this.value); dibujar()" style="margin:0;">
+                    <span style="font-size:0.7em; color:#aaa; line-height:1.2;">>1 Agranda afuera | <1 Reduce</span>
+                 </div>`;
+
+        html += `<h3>Añadir Nuevo Anillo</h3>
+                 <div style="display:flex; gap:5px; margin-bottom:5px;">
+                    <select id="prop-sel-tamano">
+                        ${obtenerTamanosDisponibles().map(s => `<option value="${s}">Círculo de ${s}</option>`).join('')}
+                        <option value="custom">Secuencia Libre</option>
+                    </select>
+                    <button onclick="ejecutarAñadirAnillo()">+ Añadir</button>
+                 </div>
+                 <input type="text" id="prop-custom-text" placeholder="Ej: A, B, C, D" style="display:none; font-size:0.8em;">`;
+
+        html += `<h3>Gestión de Anillos (${c.anillos.length})</h3>`;
+        c.anillos.forEach((a, i) => {
+            let dropdownHtml = '';
+            if(a.tipo === 'custom') {
+                dropdownHtml = `<span style="font-size:0.75em; color:#888;">(Personalizado)</span>`;
+            } else {
+                let tabla = db[a.size] || [];
+                dropdownHtml = `<select style="flex-grow:1; padding:2px; font-size:0.8em; background:#222; border:1px solid #444;" onchange="seleccion.obj.anillos[${i}].categoriaIndex=parseInt(this.value); dibujar()">`;
+                tabla.forEach((cat, catIdx) => {
+                    let sel = (a.categoriaIndex === catIdx) ? 'selected' : '';
+                    dropdownHtml += `<option value="${catIdx}" ${sel}>${cat.nombre}</option>`;
+                });
+                dropdownHtml += `</select>`;
+            }
+
+            html += `<div class="fila-anillo">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+                            <b style="font-size:0.85em;">Anillo ${i+1} (${a.size} pos.)</b>
+                            <div style="display:flex; gap: 3px;">
+                                <button class="btn-small" style="background:#444;" onclick="moverAnillo(${i}, -1)" title="Mover al centro (Subir)">▲</button>
+                                <button class="btn-small" style="background:#444;" onclick="moverAnillo(${i}, 1)" title="Mover afuera (Bajar)">▼</button>
+                                <button class="btn-small" style="background:#622; margin-left:4px;" onclick="borrarAnillo(${i})" title="Eliminar anillo">X</button>
+                            </div>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:5px;">
+                            <span style="font-size:0.7em; color:#aaa;">Radio:</span>
+                            <input type="number" value="${a.radio}" style="width:55px; padding:2px; margin:0; font-size:0.8em;" onchange="seleccion.obj.anillos[${i}].radio=parseInt(this.value); dibujar()">
+                            ${dropdownHtml}
+                        </div>
+                     </div>`;
+        });
+        html += `<button style="background:#822; margin-top: 10px;" onclick="destruirObjetoActual()">Destruir Círculo Completo</button>`;
+
+    } else if(seleccion.tipo === 'forma') {
+        let f = seleccion.obj;
+        html += `<h2>Propiedades Geométricas</h2>`;
+        html += `<label>Lados</label><input type="number" value="${f.lados}" min="3" onchange="seleccion.obj.lados=parseInt(this.value); dibujar()">`;
+        html += `<label>Radio</label><input type="number" value="${f.radio}" onchange="seleccion.obj.radio=parseInt(this.value); dibujar()">`;
+        html += `<label>Grosor</label><input type="number" value="${f.grosor}" onchange="seleccion.obj.grosor=parseInt(this.value); dibujar()">`;
+        html += `<label>Color</label><input type="color" value="${f.color}" onchange="seleccion.obj.color=this.value; dibujar()">`;
+        html += `<button style="background:#822; margin-top: 10px;" onclick="destruirObjetoActual()">Destruir Geometría</button>`;
+
+    } else if(seleccion.tipo === 'trazo') {
+        let t = seleccion.obj;
+        html += `<h2>Propiedades del Trazo</h2>`;
+        html += `<label>Grosor</label><input type="number" value="${t.grosor}" onchange="seleccion.obj.grosor=parseInt(this.value); dibujar()">`;
+        html += `<label>Color</label><input type="color" value="${t.color}" onchange="seleccion.obj.color=this.value; dibujar()">`;
+        html += `<label>Flechas</label>
+                 <select onchange="seleccion.obj.flechas=this.value; dibujar()">
+                    <option value="ninguna" ${t.flechas==='ninguna'?'selected':''}>Sin flecha</option>
+                    <option value="fin" ${t.flechas==='fin'?'selected':''}>Fin</option>
+                    <option value="ambas" ${t.flechas==='ambas'?'selected':''}>Ambas</option>
+                 </select>`;
+        html += `<button style="background:#822; margin-top: 10px;" onclick="destruirObjetoActual()">Destruir Trazo</button>`;
+    }
+    panel.innerHTML = html;
+    let sel = document.getElementById('prop-sel-tamano');
+    if(sel) sel.addEventListener('change', e => document.getElementById('prop-custom-text').style.display = e.target.value === 'custom' ? 'block' : 'none');
+}
+
+function destruirObjetoActual() {
+    if(seleccion.tipo === 'circulo') {
+        let idx = circulos.indexOf(seleccion.obj);
+        circulos.splice(idx, 1);
+        trazos = trazos.filter(t => t.inicio.cIdx !== idx && t.fin.cIdx !== idx);
+    } else if(seleccion.tipo === 'forma') {
+        formas.splice(formas.indexOf(seleccion.obj), 1);
+    } else if(seleccion.tipo === 'trazo') {
+        trazos.splice(trazos.indexOf(seleccion.obj), 1);
+    }
+    seleccionar(null, null);
+    dibujar();
+}
+
+// ==========================================
+// 7. TRAZOS CONTINUOS Y RATÓN
+// ==========================================
+function toggleModoTrazo() {
+    modoTrazo = !modoTrazo;
+    trazoInicio = null;
+    let btn = document.getElementById('btn-iniciar-trazo');
+    if(modoTrazo) { btn.classList.add('btn-activo'); btn.innerText = "Detener Trazo (Esc)"; }
+    else { btn.classList.remove('btn-activo'); btn.innerText = "Iniciar Trazo Continuo"; }
+}
+
+function manejarClicTrazo(toque) {
+    let anclajeDinamico = document.getElementById('trazo-anclaje').value === 'dinamico';
+    let ref = null;
+    if(!toque) return;
+    if(anclajeDinamico && toque.tipo === 'simbolo') ref = { cIdx: toque.cIdx, rIdx: toque.rIdx, eIdx: toque.eIdx, centro: false };
+    else if(!anclajeDinamico && toque.tipo === 'centro_circulo') ref = { cIdx: toque.cIdx, centro: true };
+    else return;
+
+    if(!trazoInicio) {
+        trazoInicio = ref;
+    } else {
+        trazos.push({
+            inicio: trazoInicio, fin: ref,
+            grosor: parseInt(document.getElementById('trazo-grosor').value),
+            flechas: document.getElementById('trazo-flecha').value,
+            color: '#ffffff'
+        });
+        trazoInicio = null;
+    }
+}
+
+canvas.addEventListener('contextmenu', e => e.preventDefault());
+
+function getWorldPos(e) {
+    let rect = canvas.getBoundingClientRect();
+    return { x: (e.clientX - rect.left - cam.x)/cam.zoom, y: (e.clientY - rect.top - cam.y)/cam.zoom };
+}
+
+canvas.addEventListener('mousedown', e => {
+    posRatonMundo = getWorldPos(e);
+    let toque = detectarToque(posRatonMundo.x, posRatonMundo.y);
+
+    if(e.button === 2) {
+        if(toque && (toque.tipo === 'centro_circulo' || toque.tipo === 'centro_forma')) moviendoObjeto = toque;
+        else arrastrandoCamara = { ox: e.clientX, oy: e.clientY, cx: cam.x, cy: cam.y };
+    } 
+    else if(e.button === 0) {
+        if(modoTrazo) { manejarClicTrazo(toque); return; }
+        if(toque) {
+            if(toque.tipo === 'simbolo') {
+                girandoAnillo = { c: toque.c, a: toque.a, 
+                                  startAngle: Math.atan2(posRatonMundo.y - toque.c.y, posRatonMundo.x - toque.c.x),
+                                  startRot: toque.a.rotacion };
+            } 
+            else if(toque.tipo === 'centro_circulo') seleccionar('circulo', toque.c);
+            else if(toque.tipo === 'centro_forma') seleccionar('forma', toque.f);
+            else if(toque.tipo === 'trazo') seleccionar('trazo', toque.t);
+        } else { seleccionar(null, null); }
+    }
+});
+
+canvas.addEventListener('mousemove', e => {
+    let pm = getWorldPos(e);
+    if(arrastrandoCamara) {
+        cam.x = arrastrandoCamara.cx + (e.clientX - arrastrandoCamara.ox);
+        cam.y = arrastrandoCamara.cy + (e.clientY - arrastrandoCamara.oy);
+    } 
+    else if(moviendoObjeto) {
+        if(moviendoObjeto.tipo === 'centro_circulo') { moviendoObjeto.c.x = pm.x; moviendoObjeto.c.y = pm.y; }
+        else if(moviendoObjeto.tipo === 'centro_forma') { moviendoObjeto.f.x = pm.x; moviendoObjeto.f.y = pm.y; }
+    }
+    else if(girandoAnillo) {
+        let curAngle = Math.atan2(pm.y - girandoAnillo.c.y, pm.x - girandoAnillo.c.x);
+        girandoAnillo.a.rotacion = girandoAnillo.startRot + (curAngle - girandoAnillo.startAngle);
+    }
+});
+
+window.addEventListener('mouseup', () => { arrastrandoCamara = false; moviendoObjeto = null; girandoAnillo = null; });
+
+canvas.addEventListener('wheel', e => {
+    e.preventDefault(); let oldZoom = cam.zoom;
+    cam.zoom += e.deltaY * -0.001; cam.zoom = Math.max(0.1, Math.min(cam.zoom, 5));
+    let s = cam.zoom - oldZoom; let pm = getWorldPos(e);
+    cam.x -= pm.x * s; cam.y -= pm.y * s;
+}, {passive: false});
+
+canvas.addEventListener('dblclick', e => {
+    if(e.button !== 0) return;
+    let pm = getWorldPos(e);
+    let toque = detectarToque(pm.x, pm.y);
+    if(toque && toque.tipo === 'simbolo') {
+        let modoGiro = document.getElementById('sel-giro').value;
+        let modoApp = document.getElementById('sel-modo').value;
+        
+        let simboloClickeado = toque.textoCompleto.split(':')[0].trim();
+        let textoTraducir = obtenerTextoATraducir(toque.textoCompleto);
+
+        if(modoApp === 'alfabeto') {
+            if(juegoAlfabetoActual && simboloClickeado.toLowerCase() === juegoAlfabetoActual.simbolo.toLowerCase()) {
+                emitirSonido('correcto');
+                iniciarJuegoAlfabeto();
+            } else {
+                emitirSonido('incorrecto');
+            }
+        } else if(modoApp === 'vocabulario') {
+            traducirTexto(textoTraducir);
+        }
+
+        if(modoGiro === 'dinamico') {
+            let anillo = toque.a;
+            let anguloBase = (toque.eIdx * 2 * Math.PI / anillo.size) - Math.PI/2;
+            let obj = (-Math.PI/2) - anguloBase;
+            let dist = (obj - anillo.rotacion) % (Math.PI*2);
+            if(dist > Math.PI) dist -= Math.PI*2;
+            if(dist < -Math.PI) dist += Math.PI*2;
+            animaciones.push({ anillo: anillo, origen: anillo.rotacion, destino: anillo.rotacion + dist, progreso: 0 });
+        }
+    }
+});
+
+function detectarToque(mx, my) {
+    let umbral = 15 / cam.zoom;
+    for(let i=circulos.length-1; i>=0; i--) {
+        let c = circulos[i];
+        if(Math.hypot(c.x - mx, c.y - my) < umbral) return { tipo: 'centro_circulo', c: c };
+        for(let j=c.anillos.length-1; j>=0; j--) {
+            let a = c.anillos[j];
+            let textos = obtenerTextosAnillo(c, j);
+            for(let k=0; k<a.size; k++) {
+                let angle = a.rotacion + (k * 2 * Math.PI / a.size) - Math.PI/2;
+                let px = c.x + Math.cos(angle) * a.radio; let py = c.y + Math.sin(angle) * a.radio;
+                if(Math.hypot(px - mx, py - my) < (c.tamanoFuente/cam.zoom)) {
+                    return { tipo: 'simbolo', c: c, a: a, cIdx: i, rIdx: j, eIdx: k, textoCompleto: textos[k] };
+                }
+            }
+        }
+    }
+    for(let i=formas.length-1; i>=0; i--) {
+        if(Math.hypot(formas[i].x - mx, formas[i].y - my) < umbral) return { tipo: 'centro_forma', f: formas[i] };
+    }
+    for(let i=0; i<trazos.length; i++) {
+        let p1 = calcularPuntoTrazo(trazos[i].inicio); let p2 = calcularPuntoTrazo(trazos[i].fin);
+        if(p1 && p2 && distanciaPuntoSegmento(mx, my, p1.x, p1.y, p2.x, p2.y) < umbral) return { tipo: 'trazo', t: trazos[i] };
+    }
+    return null;
+}
+
+function distanciaPuntoSegmento(px, py, x1, y1, x2, y2) {
+    let l2 = (x1-x2)*(x1-x2) + (y1-y2)*(y1-y2);
+    if(l2 === 0) return Math.hypot(px-x1, py-y1);
+    let t = ((px-x1)*(x2-x1) + (py-y1)*(y2-y1)) / l2;
+    t = Math.max(0, Math.min(1, t));
+    return Math.hypot(px - (x1 + t*(x2-x1)), py - (y1 + t*(y2-y1)));
+}
+
+function procesarAnimaciones() {
+    for(let i=animaciones.length-1; i>=0; i--) {
+        let anim = animaciones[i];
+        anim.progreso += 0.05;
+        if(anim.progreso >= 1) {
+            anim.anillo.rotacion = anim.destino; animaciones.splice(i, 1);
+        } else {
+            let t = anim.progreso;
+            let ease = t < .5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+            anim.anillo.rotacion = anim.origen + (anim.destino - anim.origen) * ease;
+        }
+    }
+}
+
+// Iniciar
+inicializarDB();
+ajustarCanvas();
+loop();
+</script>
+</body></html>

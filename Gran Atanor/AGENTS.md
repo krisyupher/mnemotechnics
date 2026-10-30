@@ -1,0 +1,73 @@
+# AGENTS.md
+
+This file gives Codex guidance when working in this folder.
+
+## Project overview
+
+**Gran Atanor** is part of the **Método Ícaro**: a set of standalone, interactive web tools
+for symbolic, numeric, linguistic and mnemonic study (gematria, Boolean logic geometry,
+"shadow" translation of ideas into words, a spatial memory world). All content and the user
+interface are in **Spanish**. Keep new text, comments and variable names in Spanish to match.
+
+There is no build system, no package manager, no tests and no version control here.
+Each tool is **one self-contained `.html` file** (HTML + CSS + JavaScript inline).
+To run a tool, open the file in a browser (double click). To "deploy", copy the file.
+
+## Files
+
+| File | Tool |
+|---|---|
+| `Atanor.html` | Main unified engine: free drawing, circles/rings, strokes and links, table database module, sound, image storage |
+| `Atanor Numérico.html` | Numeric version ("ARS MAGNA"): rings with numbers, strokes, screenshot and save-as-HTML |
+| `Clavis Universalis.html` | "Atanor Lógico": geometric simulator of the 16 Boolean functions (Valentinian and Sethian Ogdoad), rendered as SVG |
+| `De las Ideas a las Palabras.html` | "Atanor Lingüístico": translation of hidden meaning, alphabet and translation games, virtual keyboard, specialized dictionaries |
+| `Gematrías.html` | "Papiro Mágico & Atanor": gematria calculator plus a board and table database |
+| `Mundo de las Sombras.html` | "Motor Espacial y Mnemotécnico": canvas world with an avatar, entities, entourage, inventory, citations and floating windows |
+
+## Architecture notes
+
+- **Single file per tool.** Do not split into separate `.js` or `.css` files unless the user asks.
+  Every file must keep working when opened directly from disk (no server).
+- **Layout pattern:** a left control panel (`#panel-izquierdo`, resizable or collapsible) plus a
+  full-height `<canvas>` workspace. A `loop` / `dibujar` function redraws the canvas.
+- **Theming:** colors are CSS custom properties on `:root` (for example `--bg-body`, `--accent`,
+  `--font-magical`). Some tools switch themes through a body class (`printing-mode`, `light-theme`).
+  Change colors through the variables, not hard-coded values.
+- **Shared code pattern:** several files repeat the same functions (`inicializarDB`, `guardarDB`,
+  `renderizarTablaDB`, `crearCirculo`, `obtenerTextosAnillo`, `dibujarFlecha`, `getWorldPos`,
+  `ajustarCanvas`). There is no shared library, so **a fix in one file usually needs the same
+  fix in the other files** that contain the same function. Search all six files before editing.
+- **External dependencies (loaded from the internet):**
+  `html2canvas` (screenshots, in `Atanor.html` and `Atanor Numérico.html`) and Google Fonts.
+  Everything else is plain browser APIs.
+
+## Data storage (important)
+
+Data lives in the browser, not in the files:
+
+| Key / database | Used by | Content |
+|---|---|---|
+| `localStorage` → `atanor_db` | `Atanor.html`, `Gematrías.html`, `De las Ideas a las Palabras.html` | Shared table database (name → "shadows" lists). **Same key across tools: keep the data format identical.** |
+| IndexedDB → `AtanorImagenesDB` (v1) | `Atanor.html` | Images |
+| IndexedDB → `AtanorMultimediaDB` (v2) | `Mundo de las Sombras.html` | Multimedia files |
+| `localStorage` → `bd_*`, `cfg_*` | `Mundo de las Sombras.html` | Citations, entities, entourage, inventory, map objects, avatar stats, favorite colors |
+| `<script id="state-data" type="application/json">` | `Atanor.html` | Base64-encoded JSON snapshot embedded in the file itself (used when saving the page as HTML) |
+| `Círculos del Libro/*.json` (format `atanor-circulos`, one circle per file) | `Atanor.html` | Source of the book's circles. `node ../herramientas/sincronizar-circulos.js` embeds them in `CIRCULOS_LIBRO` between the `/*INICIO-CIRCULOS-LIBRO*/` markers (never hand-edit that copy). It also writes one `.html` copy of Atanor per circle next to each `.json`, whose `state-data` holds `{plantillas:[circle], encuadrar:true}`, and regenerates the Obsidian SVGs. The "Guardar/Abrir Círculos (JSON)" buttons use the same format. |
+
+Rules:
+- Never rename a storage key or change a stored data shape without a migration step. The user's
+  real data is saved under these keys; a silent change makes it look lost.
+- Opening a file from a different path or browser gives a different `localStorage`. This is normal.
+- "Download HTML" (`descargarHTML`) saves a copy of the page with its state; keep that feature working
+  when editing the related functions.
+
+## Working conventions
+
+- Edit with small, targeted changes. These files are large (35 to 100 kilobytes) and mostly dense,
+  so read the specific function before changing it.
+- Keep file names exactly as they are (they contain accents and spaces).
+- Preserve `<meta charset="UTF-8">` and the Spanish `lang="es"` attribute; text includes Hebrew,
+  Greek and other special symbols that must not be corrupted. Save files as UTF-8.
+- After a change, check by opening the file in a browser and testing the affected tool,
+  since there are no automated tests.
+- Prefer clear Spanish function names in the existing style (`crearCirculo`, `guardarDB`).

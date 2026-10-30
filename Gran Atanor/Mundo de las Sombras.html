@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Motor Espacial y Mnemotécnico</title>
+    <style>
+        body, html { margin: 0; padding: 0; overflow: hidden; background-color: #1a1a1a; color: white; font-family: sans-serif; }
+        #gameCanvas { display: block; }
+        
+        /* Panel Izquierdo Redimensionable con Manija */
+        #ui-layer { 
+            position: absolute; top: 10px; left: 10px; z-index: 10; max-height: 95vh; overflow-y: auto; 
+            width: 320px; min-width: 220px; max-width: 600px; resize: horizontal; 
+            background: rgba(0,0,0,0.85); padding: 15px; border: 1px solid #444; border-radius: 8px; 
+        }
+        .panel { background: rgba(20,20,20,0.6); padding: 10px; border: 1px solid #444; border-radius: 6px; margin-bottom: 10px; }
+        button { background: #4CAF50; color: white; border: none; padding: 8px 12px; cursor: pointer; border-radius: 4px; }
+        button:hover { background: #45a049; }
+
+        /* Modales Arrastrables y Redimensionables */
+        .ventana-flotante { 
+            position: absolute; background: #222; border: 2px solid #555; border-radius: 10px; z-index: 20; 
+            resize: both; overflow: auto; min-width: 380px; min-height: 350px; box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+        }
+        .cabecera-arrastrable { 
+            background: #333; padding: 10px; cursor: move; display: flex; justify-content: space-between; align-items: center; 
+            border-top-left-radius: 8px; border-top-right-radius: 8px; font-weight: bold; user-select: none;
+        }
+        .contenido-flotante { padding: 15px; max-height: calc(100% - 50px); overflow-y: auto; }
+
+        .botones-memoria { display: flex; justify-content: space-around; margin-top: 15px; }
+        .btn-rojo { background: #e74c3c; } .btn-verde { background: #2ecc71; }
+        
+        .item-lista-entidad, .item-sequito { display: flex; justify-content: space-between; align-items: center; background: #333; padding: 5px 8px; margin-top: 5px; border-radius: 4px; font-size: 0.85em; }
+        .item-lista-entidad button, .item-sequito button { padding: 3px 6px; font-size: 0.8em; background: #2980b9; }
+        .item-sequito .btn-despedir { background: #c0392b; }
+        .item-accion-especial { display: flex; gap: 5px; margin-bottom: 5px; background: #1a1a1a; padding: 5px; border-radius: 4px; }
+        .item-imagen-editor { display: flex; gap: 5px; margin-bottom: 5px; background: #1a1a1a; padding: 5px; border-radius: 4px; align-items: center; }
+
+        /* Estilos Estadísticas */
+        .grid-estadisticas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; font-size: 0.8em; margin-bottom: 10px; }
+        .grid-estadisticas div { display: flex; justify-content: space-between; background: #111; padding: 3px 5px; border-radius: 3px; }
+        .grid-estadisticas input { width: 40px; background: #333; color: white; border: 1px solid #555; text-align: right; }
+
+        /* Estilos Estadísticas */
+        .grid-estadisticas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; font-size: 0.8em; margin-bottom: 10px; }
+        .grid-estadisticas div { display: flex; justify-content: space-between; background: #111; padding: 3px 5px; border-radius: 3px; }
+        .grid-estadisticas input { width: 40px; background: #333; color: white; border: 1px solid #555; text-align: right; }
+
+        /* --- NUEVOS ESTILOS PARA ACCIONES ESPECIALES AMPLIABLES --- */
+        #media-accion-especial { 
+            margin: 0; 
+            width: 100%; 
+            height: calc(100% - 80px); /* Ocupa toda la altura disponible dejando espacio para texto y botones */
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            background: #000; 
+            overflow: hidden;
+        }
+
+        #media-accion-especial img, 
+        #media-accion-especial video, 
+        #media-accion-especial audio {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* Escala y expande el contenido manteniendo su proporción original */
+            border-radius: 5px;
+            outline: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Capa de Interfaz de Usuario Izquierda -->
+    <div id="ui-layer">
+        
+        <div class="panel">
+            <h3>Perfil del Navegante</h3>
+            <input type="text" id="cfg-avatar-img" placeholder="Ruta de imagen (ej. yo.png)" style="width: 100%; margin-bottom:5px;">
+            <button onclick="cambiarImagenAvatar()" style="width: 100%; margin-bottom: 10px;">Cambiar Imagen</button>
+            <button onclick="abrirEstadisticasAvatar()" style="width: 100%; background: #9b59b6;">Ver / Editar Mis Estadísticas</button>
+        </div>
+
+        <div class="panel">
+            <h3>Gestor de Citas</h3>
+            <label for="folderInput">Actualizar Bóveda (Carpeta):</label><br><br>
+            <input type="file" id="folderInput" webkitdirectory directory multiple style="width:100%;">
+            <p>Citas en memoria: <span id="contador-citas">0</span></p>
+        </div>
+        
+        <div class="panel">
+            <h3>Constructor de Mapa</h3>
+            
+            <label>Herramientas (Atajos teclado):</label><br>
+            <div style="display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px;">
+                <button onclick="cambiarHerramienta('cursor')" id="btn-tool-cursor" style="background:#f39c12;">Cursor (V)</button>
+                <button onclick="cambiarHerramienta('lapiz')" id="btn-tool-lapiz">Lápiz (P)</button>
+                <button onclick="cambiarHerramienta('linea')" id="btn-tool-linea">Línea (L)</button>
+                <button onclick="cambiarHerramienta('rectangulo')" id="btn-tool-rectangulo">Cuadrado (R)</button>
+                <button onclick="cambiarHerramienta('circulo')" id="btn-tool-circulo">Círculo (C)</button>
+                <button onclick="cambiarHerramienta('poligono')" id="btn-tool-poligono">Polígono (G)</button>
+                <button onclick="cambiarHerramienta('texto')" id="btn-tool-texto">Texto (T)</button>
+                <button onclick="cambiarHerramienta('imagen')" id="btn-tool-imagen">Imagen (I)</button>
+                <button onclick="cambiarHerramienta('borrador')" id="btn-tool-borrador" style="background:#c0392b;">Borrador (B)</button>
+            </div>
+            
+            <div id="contenedor-poligono" style="display:none; margin-bottom: 5px; background: #222; padding: 8px; border-radius: 5px;">
+                <label style="font-size: 0.85em; color: #f39c12;">Lados del Polígono: <input type="number" id="input-lados" value="3" min="3" max="12" style="width: 50px; background: #111; color: white; border: 1px solid #555; text-align: center;"></label>
+            </div>
+
+            <div id="contenedor-img-input" style="display:none; margin-bottom: 5px; background: #222; padding: 8px; border-radius: 5px; border: 1px dashed #555;">
+                <label style="font-size: 0.85em; color: #f39c12;">Subir al Lienzo:</label><br>
+                <input type="file" id="img-dibujo-file" accept="image/*" style="width: 100%; margin-bottom: 5px; font-size: 0.8em;" onchange="procesarArchivoLocalInput(event, 'img-dibujo-url', 'img-nombre-visible')">
+                <span id="img-nombre-visible" style="font-size:0.75em; color:#aaa;">Ningún archivo...</span>
+                <input type="hidden" id="img-dibujo-url">
+            </div>
+
+            
+
+            <div id="contenedor-img-input" style="display:none; margin-bottom: 5px; background: #222; padding: 8px; border-radius: 5px; border: 1px dashed #555;">
+                <label style="font-size: 0.85em; color: #f39c12;">Subir al Lienzo:</label><br>
+                <input type="file" id="img-dibujo-file" accept="image/*" style="width: 100%; margin-bottom: 5px; font-size: 0.8em;" onchange="procesarArchivoLocalInput(event, 'img-dibujo-url', 'img-nombre-visible')">
+                <span id="img-nombre-visible" style="font-size:0.75em; color:#aaa;">Ningún archivo...</span>
+                <input type="hidden" id="img-dibujo-url">
+            </div>
+
+            <label>Color: <input type="color" id="input-color" value="#e67e22" onchange="actualizarEstiloObjeto()"></label><br>
+            <label>Grosor / Escala: <input type="range" id="input-grosor" min="1" max="20" value="3" oninput="actualizarEstiloObjeto()"></label><br>
+            <label>Modo de Selección:</label><br>
+            <select id="modo-seleccion" style="width: 100%; margin-bottom: 8px;">
+                <option value="citas">Solo Citas</option>
+                <option value="todo">Ambos</option>
+                <option value="dibujos">Solo Dibujos</option>
+            </select><br>
+        </div>
+
+        <div class="panel">
+            <h3>Navegación del Palacio</h3>
+            <div style="margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center;">
+                <span>Sombra: <strong id="lbl-sombra">1 (A)</strong></span>
+                <div>
+                    <button onclick="cambiarSombra(-1)">-</button>
+                    <button onclick="cambiarSombra(1)">+</button>
+                </div>
+            </div>
+            <div style="margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center;">
+                <span>Nivel: <strong id="lbl-nivel">1</strong></span>
+                <div>
+                    <button onclick="cambiarNivel(-1)">-</button>
+                    <button onclick="cambiarNivel(1)">+</button>
+                </div>
+            </div>
+            <div style="margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;">
+                <span>Piso: <strong id="lbl-piso">0</strong></span>
+                <div>
+                    <button onclick="cambiarPiso(-1)">-</button>
+                    <button onclick="cambiarPiso(1)">+</button>
+                </div>
+            </div>
+            <button onclick="sincronizarMapaUI()" style="width: 100%; background: #2980b9; margin-bottom: 8px;">Actualizar Vista</button>
+            <label style="font-size: 0.85em;">Opacidad Pisos Inferiores: <input type="range" id="input-opacidad-inferior" min="0" max="1" step="0.05" value="0.2" style="width: 100%;"></label>
+        </div>
+
+        <div class="panel">
+            <h3>Motor de Encuentros</h3>
+            <label>Probabilidad Caminando: <input type="range" id="cfg-prob" min="1" max="10" value="5" style="width:100%;"></label><br><br>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <span style="font-size: 0.9em;">Buscar Objetos:</span>
+                <button id="btn-toggle-busqueda" onclick="toggleBusquedaObjetos()" style="background: #555;">Inactivo</button>
+            </div>
+
+            <label style="font-size:0.85em; color:#3498db;">Pesos de Aparición:</label><br>
+            <label style="font-size:0.8em;">% Citas: <input type="number" id="peso-citas" value="10" style="width:45px;" min="0" max="100"></label><br>
+            <label style="font-size:0.8em;">% Personajes: <input type="number" id="peso-personajes" value="70" style="width:45px;" min="0" max="100"></label><br>
+            <label style="font-size:0.8em;">% Eventos: <input type="number" id="peso-eventos" value="5" style="width:45px;" min="0" max="100"></label><br>
+            <label style="font-size:0.8em;">% Objetos: <input type="number" id="peso-objetos" value="5" style="width:45px;" min="0" max="100"></label>
+        </div>
+
+        <div class="panel">
+            <h3>Archivos Akáshicos</h3>
+            <button onclick="abrirCreador()" style="width: 100%; margin-bottom: 8px;">Forjar Entidad / Objeto</button>
+            <button onclick="toggleListaEntidades()" style="width: 100%; background: #2980b9; margin-bottom: 8px;">Editar Base de Datos</button>
+            <p>Registros Totales: <span id="contador-entidades">0</span></p>
+            <div id="lista-editar-entidades" style="display:none; max-height: 150px; overflow-y: auto; margin-top: 5px; border-top: 1px solid #444; padding-top: 5px;"></div>
+        </div>
+
+        <div class="panel">
+            <h3>Séquito Actual</h3>
+            <div id="lista-menu-sequito" style="max-height: 150px; overflow-y: auto; margin-top: 5px; padding-top: 5px;"></div>
+        </div>
+
+        <div class="panel">
+            <h3>Inventario</h3>
+            <div id="lista-inventario" style="max-height: 150px; overflow-y: auto; margin-top: 5px; padding-top: 5px;"></div>
+        </div>
+
+    </div>
+
+    <!-- Modal del Creador / Editor de Entidades -->
+    <div id="modal-creador" class="ventana-flotante" style="display: none; top: 5vh; right: 5vw; width: 400px; height: 85vh; border-color: #8e44ad;">
+        <div class="cabecera-arrastrable" style="background:#512861;" onmousedown="iniciarArrastreVentana(event, 'modal-creador')">
+            <span id="creador-titulo-modal">Forja de Entidades</span>
+            <button onclick="cerrarCreador()" style="background:#c0392b; padding:2px 6px;">X</button>
+        </div>
+        <div class="contenido-flotante">
+            <input type="hidden" id="creador-index-editando" value="-1">
+
+            <label>Nombre:</label><br>
+            <input type="text" id="creador-nombre" style="width: 100%; margin-bottom: 10px;"><br>
+            
+            <label>Tipo:</label><br>
+            <select id="creador-tipo" style="width: 100%; margin-bottom: 10px;" onchange="toggleCamposPorTipo()">
+                <option value="personaje">Personaje</option>
+                <option value="evento">Evento</option>
+                <option value="objeto">Objeto</option>
+            </select><br>
+
+            <div id="seccion-probabilidad-objeto" style="display:none; margin-bottom: 10px; background: #333; padding: 10px; border-radius: 5px;">
+                <label>Probabilidad Base de Aparición (1-100):</label><br>
+                <input type="number" id="creador-prob-obj" value="50" min="1" max="100" style="width: 100%;">
+            </div>
+
+            <fieldset style="border: 1px solid #555; border-radius: 5px; padding: 10px; margin-bottom: 10px;">
+                <legend style="font-size: 0.85em; color: #3498db;">Galería de Imágenes</legend>
+                <div id="lista-imagenes-editor"></div>
+                <input type="file" id="input-multiples-img" accept="image/*" multiple style="display:none;" onchange="agregarMultiplesImagenesDesdeInput(event)">
+                <button type="button" onclick="document.getElementById('input-multiples-img').click()" style="background: #2980b9; font-size: 0.85em; width: 100%; margin-top: 5px;">+ Subir Imágenes Locales</button>
+            </fieldset>
+            
+            <label>Tamaño Visual Imagen (px):</label><br>
+            <input type="number" id="creador-tamanio" value="800" min="50" max="800" style="width: 100%; margin-bottom: 10px;"><br>
+
+            <label>Descripción:</label><br>
+            <textarea id="creador-texto" style="width: 100%; height: 50px; margin-bottom: 10px;"></textarea><br>
+
+            <div id="seccion-estadisticas">
+                <h4 style="color:#f39c12; margin: 10px 0 5px 0;">Estadísticas Base (1-28)</h4>
+                
+                <div id="panel-generador-stats" style="background: #111; padding: 10px; border-radius: 5px; margin-bottom: 15px; border: 1px dashed #f39c12;">
+                    <label style="color:#f39c12; font-size:0.85em; font-weight:bold;">Generador de Distribución de Puntos</label><br>
+                    <div style="display: flex; gap: 5px; margin-top: 5px;">
+                        <button type="button" onclick="setPuntos(190)" style="background: #7f8c8d; flex: 1; padding: 5px; font-size:0.8em;">Nivel Bajo</button>
+                        <button type="button" onclick="setPuntos(266)" style="background: #3498db; flex: 1; padding: 5px; font-size:0.8em;">Nivel Medio</button>
+                        <button type="button" onclick="setPuntos(380)" style="background: #e74c3c; flex: 1; padding: 5px; font-size:0.8em;">Nivel Alto</button>
+                    </div>
+                    <div style="display: flex; gap: 5px; margin-top: 10px; align-items: center;">
+                        <label style="font-size: 0.8em; white-space: nowrap;">Total (19-532):</label>
+                        <input type="number" id="input-total-puntos" value="266" min="19" max="532" style="width: 60px;">
+                        <button type="button" onclick="distribuirPuntosAlAzar()" style="background: #2ecc71; flex: 1; padding: 5px; font-weight:bold;">Repartir al Azar</button>
+                    </div>
+                </div>
+                
+                <h5 style="margin: 5px 0; color:#3498db;">Los 7 Astros</h5>
+                <div class="grid-estadisticas">
+                    <div>Sol ☀️ <input type="number" id="stat-sol" min="1" max="28"></div>
+                    <div>Luna 🌙 <input type="number" id="stat-luna" min="1" max="28"></div>
+                    <div>Merc ☿️ <input type="number" id="stat-mercurio" min="1" max="28"></div>
+                    <div>Venus ♀️ <input type="number" id="stat-venus" min="1" max="28"></div>
+                    <div>Marte ♂️ <input type="number" id="stat-marte" min="1" max="28"></div>
+                    <div>Júpiter ♃ <input type="number" id="stat-jupiter" min="1" max="28"></div>
+                    <div>Saturno ♄ <input type="number" id="stat-saturno" min="1" max="28"></div>
+                </div>
+
+                <h5 style="margin: 5px 0; color:#9b59b6;">Los 12 Signos</h5>
+                <div class="grid-estadisticas">
+                    <div>Aries ♈ <input type="number" id="stat-aries" min="1" max="28"></div>
+                    <div>Tauro ♉ <input type="number" id="stat-tauro" min="1" max="28"></div>
+                    <div>Gém ♊ <input type="number" id="stat-geminis" min="1" max="28"></div>
+                    <div>Cáncer ♋ <input type="number" id="stat-cancer" min="1" max="28"></div>
+                    <div>Leo ♌ <input type="number" id="stat-leo" min="1" max="28"></div>
+                    <div>Virgo ♍ <input type="number" id="stat-virgo" min="1" max="28"></div>
+                    <div>Libra ♎ <input type="number" id="stat-libra" min="1" max="28"></div>
+                    <div>Escor ♏ <input type="number" id="stat-escorpio" min="1" max="28"></div>
+                    <div>Sagit ♐ <input type="number" id="stat-sagitario" min="1" max="28"></div>
+                    <div>Capri ♑ <input type="number" id="stat-capricornio" min="1" max="28"></div>
+                    <div>Acuar ♒ <input type="number" id="stat-acuario" min="1" max="28"></div>
+                    <div>Piscis ♓ <input type="number" id="stat-piscis" min="1" max="28"></div>
+                </div>
+            </div>
+
+            <fieldset id="seccion-acciones" style="border: 1px solid #555; border-radius: 5px; padding: 10px; margin-bottom: 10px;">
+                <legend style="font-size: 0.85em; color: #f39c12;">Acciones Especiales (Multimedia)</legend>
+                <div id="lista-acciones-editor"></div>
+                <button type="button" onclick="agregarCampoAccionLocal()" style="background: #2980b9; font-size: 0.8em; width: 100%; margin-top: 5px;">+ Añadir Acción</button>
+            </fieldset>
+            
+            <button onclick="guardarEntidad()" style="width: 100%; background: #8e44ad; margin: 15px 0 5px 0; padding: 10px;">Guardar en Base de Datos</button>
+        </div>
+    </div>
+
+    <!-- Modal Estadísticas del Avatar -->
+    <div id="modal-stats-avatar" class="ventana-flotante" style="display: none; top: 10vh; left: 10vw; width: 350px; height: 500px; border-color: #3498db;">
+        <div class="cabecera-arrastrable" style="background:#2980b9;" onmousedown="iniciarArrastreVentana(event, 'modal-stats-avatar')">
+            <span>Mis Estadísticas (Navegante)</span>
+            <button onclick="document.getElementById('modal-stats-avatar').style.display='none'" style="background:#c0392b; padding:2px 6px;">X</button>
+        </div>
+        <div class="contenido-flotante">
+            <p style="font-size: 0.85em; color: #aaa; margin-bottom: 10px;">Define tus propios valores (1-28) para competir contra los encuentros.</p>
+            
+            <h4 style="color:#f39c12; margin: 5px 0;">Los 7 Astros</h4>
+            <div class="grid-estadisticas">
+                <div>Sol ☀️ <input type="number" id="my-sol" min="1" max="28"></div>
+                <div>Luna 🌙 <input type="number" id="my-luna" min="1" max="28"></div>
+                <div>Merc ☿️ <input type="number" id="my-mercurio" min="1" max="28"></div>
+                <div>Venus ♀️ <input type="number" id="my-venus" min="1" max="28"></div>
+                <div>Marte ♂️ <input type="number" id="my-marte" min="1" max="28"></div>
+                <div>Júpiter ♃ <input type="number" id="my-jupiter" min="1" max="28"></div>
+                <div>Saturno ♄ <input type="number" id="my-saturno" min="1" max="28"></div>
+            </div>
+
+            <h4 style="color:#9b59b6; margin: 15px 0 5px 0;">Los 12 Signos</h4>
+            <div class="grid-estadisticas">
+                <div>Aries ♈ <input type="number" id="my-aries" min="1" max="28"></div>
+                <div>Tauro ♉ <input type="number" id="my-tauro" min="1" max="28"></div>
+                <div>Gém ♊ <input type="number" id="my-geminis" min="1" max="28"></div>
+                <div>Cáncer ♋ <input type="number" id="my-cancer" min="1" max="28"></div>
+                <div>Leo ♌ <input type="number" id="my-leo" min="1" max="28"></div>
+                <div>Virgo ♍ <input type="number" id="my-virgo" min="1" max="28"></div>
+                <div>Libra ♎ <input type="number" id="my-libra" min="1" max="28"></div>
+                <div>Escor ♏ <input type="number" id="my-escorpio" min="1" max="28"></div>
+                <div>Sagit ♐ <input type="number" id="my-sagitario" min="1" max="28"></div>
+                <div>Capri ♑ <input type="number" id="my-capricornio" min="1" max="28"></div>
+                <div>Acuar ♒ <input type="number" id="my-acuario" min="1" max="28"></div>
+                <div>Piscis ♓ <input type="number" id="my-piscis" min="1" max="28"></div>
+            </div>
+
+            <button onclick="guardarStatsAvatar()" style="width: 100%; background: #2ecc71; margin-top: 15px; padding: 10px;">Guardar Mis Estadísticas</button>
+        </div>
+    </div>
+
+    <!-- Modal de Cambio de Piso para Citas -->
+    <div id="modal-cambio-piso" class="ventana-flotante" style="display: none; top: 30vh; left: 40vw; width: 280px; height: 180px; border-color: #3498db; z-index: 30;">
+        <div class="cabecera-arrastrable" style="background:#2980b9;" onmousedown="iniciarArrastreVentana(event, 'modal-cambio-piso')">
+            <span id="titulo-cambio-piso">Mover Cita de Piso</span>
+            <button onclick="cerrarModalPiso()" style="background:#c0392b; padding:2px 6px;">X</button>
+        </div>
+        <div class="contenido-flotante" style="text-align: center;">
+            <p id="nombre-cita-piso" style="font-size: 0.85em; color: #f39c12; margin-bottom: 10px;"></p>
+            <label style="font-size: 0.9em;">Piso Destino:</label><br>
+            <input type="number" id="input-nuevo-piso" value="0" style="width: 80px; text-align: center; padding: 5px; margin: 10px 0; background: #111; color: white; border: 1px solid #555;"><br>
+            <button onclick="guardarNuevoPisoCita()" style="background: #2ecc71; width: 100%;">Asignar Piso</button>
+        </div>
+    </div>
+
+    <!-- Modal de Encuentro / Cita Dinámico -->
+    <div id="modal-encuentro" class="ventana-flotante" style="display: none; top: 15vh; left: 35vw; width: 520px; height: 600px;">
+        <div class="cabecera-arrastrable" onmousedown="iniciarArrastreVentana(event, 'modal-encuentro')">
+            <span id="encuentro-titulo">Encuentro</span>
+            <button onclick="cerrarEncuentroSimple()" style="background:#c0392b; padding:2px 6px;">X</button>
+        </div>
+        <div class="contenido-flotante" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+            
+            <div id="contenedor-imagen-carrusel" style="display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-bottom: 10px;">
+                <button onclick="cambiarImagenCarrusel(-1)" id="btn-img-prev" style="background:#444; padding: 10px 6px; font-weight:bold;">&lt;</button>
+                <img id="encuentro-imagen" src="" alt="Fondo" style="max-width: 75%; max-height: 350px; object-fit: contain; display: none; border-radius: 6px;">
+                <button onclick="cambiarImagenCarrusel(1)" id="btn-img-next" style="background:#444; padding: 10px 6px; font-weight:bold;">&gt;</button>
+            </div>
+            
+            <p id="encuentro-texto-general" style="font-size: 0.95em; margin-bottom: 10px; width: 100%;"></p>
+
+            <div id="bloque-cita" style="display:none; width: 100%;">
+                <p id="encuentro-texto-corto" style="font-style: italic;"></p>
+                <div id="reto-palabras" style="margin: 15px 0; background: #111; padding: 10px; border-radius: 5px;">
+                    <p style="font-size: 0.8em; margin: 0 0 5px 0; color: #3498db;">Escribe palabras clave para atinar al contenido:</p>
+                    <input type="text" id="input-reto" placeholder="Separadas por espacio..." style="width: 90%; padding: 5px;">
+                    <p id="resultado-reto" style="font-size: 0.9em; margin: 10px 0 0 0;"></p>
+                </div>
+                <div id="encuentro-texto-largo" style="display: none; text-align: left; background: #222; padding: 15px; border-radius: 5px; font-size: 0.9em; line-height: 1.5; border: 1px solid #444; width: 90%;"></div>
+                
+                <button id="btn-maximizar" onclick="maximizarCita()">Maximizar / Leer Completo</button>
+                <div class="botones-memoria" id="botones-evaluacion" style="display: none;">
+                    <button class="btn-rojo" onclick="evaluarRecuerdo(false)">Fallé</button>
+                    <button class="btn-verde" onclick="evaluarRecuerdo(true)">Acerté</button>
+                </div>
+            </div>
+
+            <div id="bloque-evento" style="display:none; margin-top: 15px; width: 100%;">
+                <button onclick="cerrarEncuentroSimple()" style="background: #2980b9; width: 100%; padding: 10px;">Aceptar y Continuar</button>
+            </div>
+
+            <div id="bloque-objeto" style="display:none; margin-top: 15px; width: 100%;">
+                <button onclick="recogerObjeto()" style="background: #f39c12; width: 100%; padding: 10px; color: black; font-weight: bold;">Recoger Objeto</button>
+            </div>
+            
+            <div id="panel-social" style="display:none; margin-top:15px; border-top:1px solid #555; padding-top:10px; width: 100%;">
+                
+                <div style="margin-bottom: 10px; display: flex; justify-content: center; gap: 5px;">
+                    <button onclick="gestionarSequito(true)" style="background: #2980b9;">Unir al Séquito</button>
+                    <button onclick="gestionarSequito(false)" style="background: #c0392b;">Despedir</button>
+                </div>
+
+                <div id="contenedor-acciones-especiales" style="margin-bottom: 10px; display: flex; flex-wrap: wrap; gap: 5px; justify-content: center;"></div>
+                
+                <div style="background: #111; padding: 10px; border-radius: 5px; margin-top: 10px;">
+                    <p style="margin: 0 0 5px 0; font-size: 0.9em; color: #f39c12;">Duelo de Astros (1-28)</p>
+                    <p style="font-size: 0.75em; color: #aaa; margin: 0 0 10px 0;">Tu estadística + Tirada (D28) vs Estadística del NPC</p>
+                    
+                    <div style="display:flex; flex-wrap:wrap; gap:5px; justify-content:center; font-size: 0.8em;">
+                        <button onclick="interactuarCompetitivo('sol')" style="background:#f1c40f; color:black;">☀️ Sol</button>
+                        <button onclick="interactuarCompetitivo('luna')" style="background:#bdc3c7; color:black;">🌙 Luna</button>
+                        <button onclick="interactuarCompetitivo('mercurio')" style="background:#e67e22; color:black;">☿️ Merc</button>
+                        <button onclick="interactuarCompetitivo('venus')" style="background:#2ecc71; color:black;">♀️ Venus</button>
+                        <button onclick="interactuarCompetitivo('marte')" style="background:#e74c3c; color:white;">♂️ Marte</button>
+                        <button onclick="interactuarCompetitivo('jupiter')" style="background:#3498db; color:white;">♃ Júpiter</button>
+                        <button onclick="interactuarCompetitivo('saturno')" style="background:#9b59b6; color:white;">♄ Saturno</button>
+                    </div>
+                    <div id="resultado-interaccion" style="margin-top:10px; font-size:0.9em; padding: 5px; background: #222; border-radius: 3px; border-left: 3px solid #f39c12; text-align: left;">
+                        <i>Selecciona un astro para competir...</i>
+                    </div>
+                </div>
+                
+                <div style="display: flex; gap: 5px; margin-top: 10px;">
+                    <button onclick="dejarPersonajeEnLugar()" style="background: #d35400; flex: 1;">Dejar aquí</button>
+                    <button onclick="cerrarEncuentroSimple()" style="background: #555; flex: 1;">Cerrar Interacción</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Acciones Especiales (Video/Imagen) -->
+    <div id="modal-accion-especial" class="ventana-flotante" style="display: none; top: 20vh; left: 60vw; width: 500px; height: 500px; border-color: #e67e22;">
+        <div class="cabecera-arrastrable" style="background:#82531a;" onmousedown="iniciarArrastreVentana(event, 'modal-accion-especial')">
+            <span id="titulo-accion-especial" style="color:#f39c12;">Acción Especial</span>
+            <button onclick="cerrarAccionEspecial()" style="background:#c0392b; padding:2px 6px;">X</button>
+        </div>
+        <div class="contenido-flotante" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+            <div id="media-accion-especial" style="margin: 10px 0; width: 100%; display: flex; justify-content: center; flex-grow: 1; align-items: center; background: #000;"></div>
+            <p id="descripcion-accion-especial" style="font-size: 0.9em; width: 100%; padding: 10px; background: #222; border-radius: 5px;"></p>
+            <button onclick="cerrarAccionEspecial()" style="background: #e67e22; width: 100%; margin-top: 10px;">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Lienzo Espacial -->
+    <canvas id="gameCanvas"></canvas>
+
+<script>
+    let db;
+    const dbRequest = indexedDB.open("AtanorMultimediaDB", 2); 
+    
+    dbRequest.onerror = function(event) { console.error("Error al abrir IndexedDB", event); };
+    dbRequest.onsuccess = function(event) { db = event.target.result; };
+    dbRequest.onupgradeneeded = function(event) {
+        let database = event.target.result;
+        if (!database.objectStoreNames.contains("archivos")) {
+            database.createObjectStore("archivos");
+        }
+    };
+
+    function guardarArchivoEnDB(idKey, file) {
+        return new Promise((resolve, reject) => {
+            if (!db) { resolve(idKey); return; }
+            let transaction = db.transaction(["archivos"], "readwrite");
+            let store = transaction.objectStore("archivos");
+            let archivoData = { blob: file, type: file.type || 'application/octet-stream' };
+            let request = store.put(archivoData, idKey);
+            request.onsuccess = () => resolve(idKey);
+            request.onerror = (e) => reject(e);
+        });
+    }
+
+    function obtenerUrlArchivoDesdeDB(idKey) {
+        return new Promise((resolve) => {
+            if (!idKey || !db) { resolve(null); return; }
+            let transaction = db.transaction(["archivos"], "readonly");
+            let store = transaction.objectStore("archivos");
+            let request = store.get(idKey);
+            
+            request.onsuccess = function(event) {
+                let data = event.target.result;
+                if (data && data.blob) {
+                    let typedBlob = new Blob([data.blob], { type: data.type });
+                    resolve({ url: URL.createObjectURL(typedBlob), type: data.type });
+                } else if (data instanceof Blob || data instanceof File) {
+                    resolve({ url: URL.createObjectURL(data), type: data.type || '' });
+                } else {
+                    resolve(null);
+                }
+            };
+            request.onerror = () => resolve(null);
+        });
+    }
+
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let camara = { x: 0, y: 0, zoom: 1 };
+    let arrastrando = false;
+    let inicioArrastre = { x: 0, y: 0 };
+
+    let ventanaActivaArrastre = null;
+    let offsetVentanaX = 0, offsetVentanaY = 0;
+
+    window.iniciarArrastreVentana = function(e, idVentana) {
+        if (e.target.tagName === 'BUTTON' || e.target.tagName === 'INPUT') return;
+        ventanaActivaArrastre = document.getElementById(idVentana);
+        const rect = ventanaActivaArrastre.getBoundingClientRect();
+        offsetVentanaX = e.clientX - rect.left;
+        offsetVentanaY = e.clientY - rect.top;
+        document.addEventListener('mousemove', moverVentanaFlotante);
+        document.addEventListener('mouseup', soltarVentanaFlotante);
+    }
+
+    function moverVentanaFlotante(e) {
+        if (!ventanaActivaArrastre) return;
+        ventanaActivaArrastre.style.left = (e.clientX - offsetVentanaX) + 'px';
+        ventanaActivaArrastre.style.top = (e.clientY - offsetVentanaY) + 'px';
+    }
+
+    function soltarVentanaFlotante() {
+        ventanaActivaArrastre = null;
+        document.removeEventListener('mousemove', moverVentanaFlotante);
+        document.removeEventListener('mouseup', soltarVentanaFlotante);
+    }
+
+    let statsPorDefecto = {
+        astros: { sol: 14, luna: 14, mercurio: 14, venus: 14, marte: 14, jupiter: 14, saturno: 14 },
+        zodiaco: { aries: 14, tauro: 14, geminis: 14, cancer: 14, leo: 14, virgo: 14, libra: 14, escorpio: 14, sagitario: 14, capricornio: 14, acuario: 14, piscis: 14 }
+    };
+    
+    let statsAvatarGuardadas = JSON.parse(localStorage.getItem('bd_stats_avatar')) || statsPorDefecto;
+
+    let avatar = { 
+        x: canvas.width / 2, y: canvas.height / 2, radio: 15, color: '#8e44ad', pasos: 0,
+        imgSrc: localStorage.getItem('cfg_avatar_img') || "", 
+        imagenObj: new Image(), 
+        sequito: JSON.parse(localStorage.getItem('bd_sequito')) || [], 
+        inventario: JSON.parse(localStorage.getItem('bd_inventario')) || [],
+        historialPos: [],
+        stats: statsAvatarGuardadas
+    };
+    
+    document.getElementById('cfg-avatar-img').value = avatar.imgSrc;
+    if(avatar.imgSrc) avatar.imagenObj.src = avatar.imgSrc;
+
+    let teclas = {};
+    let enEncuentro = false;
+    let buscandoObjetos = false;
+
+    window.cambiarImagenAvatar = function() {
+        let ruta = document.getElementById('cfg-avatar-img').value;
+        avatar.imgSrc = ruta;
+        localStorage.setItem('cfg_avatar_img', ruta);
+        if(ruta) avatar.imagenObj.src = ruta;
+    }
+
+    window.abrirEstadisticasAvatar = function() {
+        let astros = ["sol", "luna", "mercurio", "venus", "marte", "jupiter", "saturno"];
+        let signos = ["aries", "tauro", "geminis", "cancer", "leo", "virgo", "libra", "escorpio", "sagitario", "capricornio", "acuario", "piscis"];
+        astros.forEach(a => document.getElementById(`my-${a}`).value = avatar.stats.astros[a] || 14);
+        signos.forEach(s => document.getElementById(`my-${s}`).value = avatar.stats.zodiaco[s] || 14);
+        document.getElementById('modal-stats-avatar').style.display = 'block';
+    }
+
+    window.guardarStatsAvatar = function() {
+        let astros = ["sol", "luna", "mercurio", "venus", "marte", "jupiter", "saturno"];
+        let signos = ["aries", "tauro", "geminis", "cancer", "leo", "virgo", "libra", "escorpio", "sagitario", "capricornio", "acuario", "piscis"];
+        astros.forEach(a => avatar.stats.astros[a] = parseInt(document.getElementById(`my-${a}`).value) || 14);
+        signos.forEach(s => avatar.stats.zodiaco[s] = parseInt(document.getElementById(`my-${s}`).value) || 14);
+        localStorage.setItem('bd_stats_avatar', JSON.stringify(avatar.stats));
+        document.getElementById('modal-stats-avatar').style.display = 'none';
+        alert("Estadísticas del navegante guardadas.");
+    }
+
+    window.toggleBusquedaObjetos = function() {
+        buscandoObjetos = !buscandoObjetos;
+        let btn = document.getElementById('btn-toggle-busqueda');
+        if (buscandoObjetos) {
+            btn.innerText = "Activa (Rastreando...)";
+            btn.style.background = "#e67e22";
+        } else {
+            btn.innerText = "Inactiva";
+            btn.style.background = "#555";
+        }
+    }
+
+    const listaSombras = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "Θ", "Ψ"];
+    let mapaActual = { sombraIdx: 0, sombra: "A", nivel: 1, piso: 0, opacidad: 1 };
+    let imgFondo = new Image();
+    
+    function actualizarRutaFondo() { imgFondo.src = `../../Anexos/Sombras/${mapaActual.sombra} Nivel ${mapaActual.nivel}.png`; }
+    actualizarRutaFondo();
+
+    window.sincronizarMapaUI = function() {
+        document.getElementById('lbl-sombra').innerText = `${mapaActual.sombraIdx + 1} (${mapaActual.sombra})`;
+        document.getElementById('lbl-nivel').innerText = mapaActual.nivel;
+        document.getElementById('lbl-piso').innerText = mapaActual.piso;
+        actualizarRutaFondo();
+        camara.x = 0; camara.y = 0;
+    }
+    window.cambiarSombra = function(dir) {
+        mapaActual.sombraIdx = (mapaActual.sombraIdx + dir + listaSombras.length) % listaSombras.length;
+        mapaActual.sombra = listaSombras[mapaActual.sombraIdx]; mapaActual.piso = 0; sincronizarMapaUI();
+    }
+    window.cambiarNivel = function(dir) { mapaActual.nivel = Math.max(1, mapaActual.nivel + dir); mapaActual.piso = 0; sincronizarMapaUI(); }
+    window.cambiarPiso = function(dir) { mapaActual.piso += dir; sincronizarMapaUI(); }
+
+    let citasGuardadas = JSON.parse(localStorage.getItem('bd_citas')) || [];
+    document.getElementById('contador-citas').innerText = citasGuardadas.length;
+
+    let entidadesGuardadas = JSON.parse(localStorage.getItem('bd_entidades')) || [];
+    document.getElementById('contador-entidades').innerText = entidadesGuardadas.length;
+
+    class Entidad {
+        constructor(nombre) {
+            this.nombre = nombre;
+            this.tipo = "personaje"; 
+            this.planetas = { sol: 14, luna: 14, mercurio: 14, venus: 14, marte: 14, jupiter: 14, saturno: 14 };
+            this.zodiaco = { aries: 14, tauro: 14, geminis: 14, cancer: 14, leo: 14, virgo: 14, libra: 14, escorpio: 14, sagitario: 14, capricornio: 14, acuario: 14, piscis: 14 };
+            this.dbKeys = []; 
+            this.accionesEspeciales = [];
+            this.tamanioImg = 350;
+            this.texto = "";
+            this.probabilidadBase = 50; 
+        }
+    }
+
+    function generarStatsAleatorias() { return Math.floor(Math.random() * 28) + 1; }
+
+    window.procesarArchivoLocalInput = async function(event, hiddenInputId, spanId) {
+        let archivo = event.target.files[0];
+        if (archivo) {
+            let keyId = 'file_' + Date.now() + '_' + Math.random();
+            await guardarArchivoEnDB(keyId, archivo);
+            document.getElementById(hiddenInputId).value = keyId;
+            document.getElementById(spanId).innerText = archivo.name;
+        }
+    };
+
+    window.agregarMultiplesImagenesDesdeInput = async function(event) {
+        let archivos = event.target.files;
+        for (let archivo of archivos) {
+            let keyId = 'file_' + Date.now() + '_' + Math.random();
+            await guardarArchivoEnDB(keyId, archivo);
+            agregarCampoImagenDB(keyId, archivo.name);
+        }
+        event.target.value = ""; 
+    };
+
+    window.agregarCampoImagenDB = function(dbKey = "", nombreTexto = "Imagen guardada") {
+        let contenedor = document.getElementById('lista-imagenes-editor');
+        let div = document.createElement('div');
+        div.className = 'item-imagen-editor';
+        let idFileInput = 'file-img-' + Date.now() + Math.random();
+        let idHidden = 'db-key-' + Date.now() + Math.random();
+        let idSpan = 'span-img-' + Date.now() + Math.random();
+        
+        div.innerHTML = `
+            <input type="file" id="${idFileInput}" accept="image/*" style="display:none;" onchange="actualizarArchivoExistente(event, '${idHidden}', '${idSpan}')">
+            <button type="button" onclick="document.getElementById('${idFileInput}').click()" style="background:#2980b9; font-size:0.75em; padding:4px 8px;">Cambiar...</button>
+            <span id="${idSpan}" style="font-size:0.75em; color:#aaa; flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${nombreTexto}</span>
+            <input type="hidden" class="db-key-val" id="${idHidden}" value="${dbKey}">
+            <button type="button" onclick="this.parentElement.remove()" style="background:#c0392b; padding:2px 6px;">X</button>
+        `;
+        contenedor.appendChild(div);
+    };
+
+    window.actualizarArchivoExistente = async function(event, hiddenInputId, spanId) {
+        let archivo = event.target.files[0];
+        if (archivo) {
+            let keyId = 'file_' + Date.now() + '_' + Math.random();
+            await guardarArchivoEnDB(keyId, archivo);
+            document.getElementById(hiddenInputId).value = keyId;
+            document.getElementById(spanId).innerText = archivo.name;
+        }
+    };
+
+    window.agregarCampoAccionLocal = function(nombre = "", desc = "", dbKey = "") {
+        let contenedor = document.getElementById('lista-acciones-editor');
+        let div = document.createElement('div');
+        div.className = 'item-accion-especial';
+        let idFileInput = 'file-acc-' + Date.now() + Math.random();
+        let idHidden = 'acc-key-' + Date.now() + Math.random();
+        let idSpan = 'span-acc-' + Date.now() + Math.random();
+
+        div.innerHTML = `
+            <div style="flex:1;">
+                <input type="text" placeholder="Nombre Acción (Botón)" class="acc-nombre" value="${nombre}" style="width:100%; margin-bottom:3px; font-weight:bold; color:#f39c12;"><br>
+                <input type="text" placeholder="Descripción" class="acc-desc" value="${desc}" style="width:100%; margin-bottom:3px;"><br>
+                <div style="display:flex; align-items:center; gap:5px;">
+                    <input type="file" id="${idFileInput}" accept="image/*,video/*,audio/*" style="display:none;" onchange="actualizarArchivoExistente(event, '${idHidden}', '${idSpan}')">
+                    <button type="button" onclick="document.getElementById('${idFileInput}').click()" style="background:#2980b9; font-size:0.75em; padding:4px 8px;">Subir Video/Img/Audio...</button>
+                    <span id="${idSpan}" style="font-size:0.75em; color:#aaa; max-width: 150px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${dbKey ? 'Multimedia Lista' : 'Sin archivo'}</span>
+                </div>
+                <input type="hidden" class="acc-key" id="${idHidden}" value="${dbKey}">
+            </div>
+            <button type="button" onclick="this.parentElement.remove()" style="background:#c0392b; padding:2px 6px; height: fit-content;">X</button>
+        `;
+        contenedor.appendChild(div);
+    };
+
+    document.getElementById('folderInput').addEventListener('change', async function(e) {
+        const archivos = e.target.files;
+        let nuevasCitas = 0;
+        for (let archivo of archivos) {
+            if (archivo.name.endsWith('.md')) {
+                const texto = await archivo.text();
+                nuevasCitas += procesarMarkdown(texto, archivo.name);
+            }
+        }
+        localStorage.setItem('bd_citas', JSON.stringify(citasGuardadas));
+        document.getElementById('contador-citas').innerText = citasGuardadas.length;
+        alert(`Bóveda actualizada. Se procesaron ${nuevasCitas} nodos.`);
+    });
+
+    function limpiarCorchetesWiki(textoBruto) {
+        return textoBruto.replace(/\[\[(?:[^|\]]*\|)?([^\]]+)\]\]/g, '$1');
+    }
+
+    function procesarMarkdown(texto, nombreArchivo) {
+        let sombraMatch = nombreArchivo.match(/([A-ZΘΨ])-\d+/);
+        let sombraActual = sombraMatch ? sombraMatch[1] : "Desconocida";
+        let nivelActual = 1;
+        let lineas = texto.split('\n');
+        let contadorAñadidas = 0;
+        let citaEnProceso = null;
+
+        for (let i = 0; i < lineas.length; i++) {
+            let linea = lineas[i];
+            let matchNivel = linea.match(/^# Nivel (\d+)/);
+            if (matchNivel) { nivelActual = parseInt(matchNivel[1]); continue; }
+
+            if (linea.startsWith('### ')) {
+                if (citaEnProceso) guardarCita(citaEnProceso);
+                let tituloLimpio = limpiarCorchetesWiki(linea.substring(4).trim());
+                
+                citaEnProceso = {
+                    id: `${sombraActual}-${nivelActual}-${tituloLimpio}`,
+                    sombra: sombraActual,
+                    nivel: nivelActual,
+                    piso: 0,
+                    titulo: tituloLimpio,
+                    texto: "",
+                    reminiscencia: 0,
+                    x: Math.random() * 2000 - 1000,
+                    y: Math.random() * 2000 - 1000
+                };
+                contadorAñadidas++;
+            } else if (citaEnProceso && linea.trim() !== "" && !linea.startsWith('#')) {
+                if (!linea.startsWith('![')) {
+                    citaEnProceso.texto += limpiarCorchetesWiki(linea) + "\n";
+                }
+            }
+        }
+        if (citaEnProceso) guardarCita(citaEnProceso);
+        return contadorAñadidas;
+    }
+
+    function guardarCita(nuevaCita) {
+        let existe = citasGuardadas.findIndex(c => c.id === nuevaCita.id);
+        if (existe >= 0) citasGuardadas[existe].texto = nuevaCita.texto;
+        else citasGuardadas.push(nuevaCita);
+    }
+
+    let objetosMapa = JSON.parse(localStorage.getItem('bd_objetos_mapa')) || [];
+    let herramienta = 'cursor';
+    let dibujando = false;
+    let objSeleccionado = null;
+    let nodoSeleccionado = null;
+    let arrastrandoElemento = false;
+    let citaSeleccionadaPiso = null;
+
+    let coloresFavoritos = JSON.parse(localStorage.getItem('bd_colores_fav')) || ["#e67e22", "#3498db", "#e74c3c", "#2ecc71"];
+
+    window.cambiarHerramienta = function(nuevaHerramienta) {
+        herramienta = nuevaHerramienta || 'cursor';
+        
+        document.querySelectorAll('button[id^="btn-tool-"]').forEach(btn => btn.style.background = '#4CAF50');
+        let btnActivo = document.getElementById('btn-tool-' + herramienta);
+        if(btnActivo) {
+            btnActivo.style.background = (herramienta === 'borrador') ? '#c0392b' : '#f39c12';
+        }
+
+        let imgOpt = document.getElementById('contenedor-img-input');
+        if(imgOpt) imgOpt.style.display = (herramienta === 'imagen') ? 'block' : 'none';
+        
+        let textOpt = document.getElementById('opciones-texto');
+        if(textOpt) textOpt.style.display = (herramienta === 'texto') ? 'block' : 'none';
+        
+        let polOpt = document.getElementById('contenedor-poligono');
+        if(polOpt) polOpt.style.display = (herramienta === 'poligono') ? 'block' : 'none';
+        
+        objSeleccionado = null; nodoSeleccionado = null;
+    }
+
+    window.guardarColorFavorito = function() {
+        let colorActual = document.getElementById('input-color').value;
+        if (!coloresFavoritos.includes(colorActual)) {
+            coloresFavoritos.push(colorActual);
+            if(coloresFavoritos.length > 14) coloresFavoritos.shift(); // Máximo 14 colores
+            localStorage.setItem('bd_colores_fav', JSON.stringify(coloresFavoritos));
+            renderizarPaletaColores();
+        }
+    }
+
+    window.seleccionarColor = function(c) {
+        document.getElementById('input-color').value = c;
+        actualizarEstiloObjeto();
+    }
+
+    function renderizarPaletaColores() {
+        let paleta = document.getElementById('paleta-colores');
+        if(!paleta) return;
+        paleta.innerHTML = '';
+        coloresFavoritos.forEach(c => {
+            let div = document.createElement('div');
+            div.style.width = '20px'; div.style.height = '20px'; 
+            div.style.backgroundColor = c; div.style.cursor = 'pointer';
+            div.style.border = '1px solid #777'; div.style.borderRadius = '3px';
+            div.onclick = () => seleccionarColor(c);
+            paleta.appendChild(div);
+        });
+    }
+    // Inicializar paleta al cargar
+    setTimeout(renderizarPaletaColores, 200);
+
+    window.actualizarEstiloObjeto = function() {
+        if (objSeleccionado) {
+            objSeleccionado.color = document.getElementById('input-color').value;
+            objSeleccionado.grosor = parseInt(document.getElementById('input-grosor').value);
+            if(objSeleccionado.tipo === 'texto') objSeleccionado.fuente = document.getElementById('fuente-texto').value;
+            guardarObjetosMapa();
+        }
+    }
+
+    window.actualizarEstiloObjeto = function() {
+        if (objSeleccionado) {
+            objSeleccionado.color = document.getElementById('input-color').value;
+            objSeleccionado.grosor = parseInt(document.getElementById('input-grosor').value);
+            guardarObjetosMapa();
+        }
+    }
+    function guardarObjetosMapa() { localStorage.setItem('bd_objetos_mapa', JSON.stringify(objetosMapa)); }
+
+    window.addEventListener('keydown', e => {
+        // Ignorar atajos si el usuario está escribiendo en un input, textarea, etc.
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+            return;
+        }
+
+        teclas[e.key] = true;
+        
+        // Mapa de atajos de teclado para herramientas
+        const atajos = {
+            'v': 'cursor', 'V': 'cursor',
+            'p': 'lapiz', 'P': 'lapiz',
+            'l': 'linea', 'L': 'linea',
+            'r': 'rectangulo', 'R': 'rectangulo',
+            'c': 'circulo', 'C': 'circulo',
+            't': 'texto', 'T': 'texto',
+            'i': 'imagen', 'I': 'imagen'
+        };
+
+        if (atajos[e.key]) {
+            cambiarHerramienta(atajos[e.key]);
+        }
+
+        if (e.key === 'Delete' && objSeleccionado && herramienta === 'cursor') {
+            objetosMapa = objetosMapa.filter(o => o.id !== objSeleccionado.id);
+            objSeleccionado = null; guardarObjetosMapa();
+        }
+    });
+    window.addEventListener('keyup', e => teclas[e.key] = false);
+
+    canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        camara.zoom *= (e.deltaY > 0 ? 0.9 : 1.1);
+        camara.zoom = Math.max(0.1, Math.min(camara.zoom, 4));
+    }, { passive: false });
+
+    function obtenerCoordenadasMundo(e) {
+        const rect = canvas.getBoundingClientRect();
+        return { 
+            x: (e.clientX - rect.left - canvas.width/2) / camara.zoom + canvas.width/2 - camara.x,
+            y: (e.clientY - rect.top - canvas.height/2) / camara.zoom + canvas.height/2 - camara.y
+        };
+    }
+
+    canvas.addEventListener('dblclick', (e) => {
+        const coords = obtenerCoordenadasMundo(e);
+        let citasVisibles = citasGuardadas.filter(c => c.sombra == mapaActual.sombra && c.nivel == mapaActual.nivel && (c.piso||0) == mapaActual.piso);
+        for (let cita of citasVisibles) {
+            if (Math.hypot(coords.x - cita.x, coords.y - cita.y) <= 15) {
+                abrirCitaManual(cita);
+                return;
+            }
+        }
+    });
+
+    window.abrirCitaManual = function(cita) {
+        citaActual = cita;
+        document.getElementById('bloque-evento').style.display = 'none';
+        document.getElementById('bloque-objeto').style.display = 'none';
+        document.getElementById('panel-social').style.display = 'none';
+        document.getElementById('contenedor-imagen-carrusel').style.display = 'none';
+        
+        document.getElementById('encuentro-titulo').innerText = "Lectura Directa: " + citaActual.titulo;
+        document.getElementById('encuentro-texto-general').innerText = "Repaso del nodo de memoria:";
+        
+        let htmlTexto = citaActual.texto.replace(/\n/g, '<br>');
+        document.getElementById('encuentro-texto-largo').innerHTML = htmlTexto;
+        
+        document.getElementById('encuentro-texto-corto').style.display = 'none';
+        document.getElementById('encuentro-texto-largo').style.display = 'block';
+        document.getElementById('btn-maximizar').style.display = 'none';
+        document.getElementById('reto-palabras').style.display = 'none';
+        document.getElementById('botones-evaluacion').style.display = 'none'; 
+        
+        document.getElementById('bloque-cita').style.display = 'block';
+        document.getElementById('modal-encuentro').style.display = 'block';
+    }
+
+    function borrarEnPosicionMundo(mx, my) {
+        let umbral = 15 / camara.zoom;
+        for (let i = objetosMapa.length - 1; i >= 0; i--) {
+            let obj = objetosMapa[i];
+            if (obj.sombra != mapaActual.sombra || obj.nivel != mapaActual.nivel || (obj.piso||0) != mapaActual.piso) continue;
+            
+            let borrar = false;
+            if (obj.tipo === 'lapiz') {
+                for (let pt of obj.puntos) {
+                    if (Math.hypot(pt.x - mx, pt.y - my) < umbral + (obj.grosor/2)) { borrar = true; break; }
+                }
+            } else if (obj.tipo === 'circulo' || obj.tipo === 'poligono') {
+                if (Math.abs(Math.hypot(obj.x - mx, obj.y - my) - obj.radio) < umbral + (obj.grosor/2)) borrar = true;
+            } else if (obj.tipo === 'rectangulo' || obj.tipo === 'imagen') {
+                let minX = Math.min(obj.x, obj.x + obj.ancho), maxX = Math.max(obj.x, obj.x + obj.ancho);
+                let minY = Math.min(obj.y, obj.y + obj.alto), maxY = Math.max(obj.y, obj.y + obj.alto);
+                if (mx >= minX - umbral && mx <= maxX + umbral && my >= minY - umbral && my <= maxY + umbral) borrar = true;
+            } else if (obj.tipo === 'linea') {
+                borrar = (Math.hypot(obj.x - mx, obj.y - my) + Math.hypot((obj.x+obj.ancho) - mx, (obj.y+obj.alto) - my) < Math.hypot(obj.ancho, obj.alto) + umbral);
+            } else if (obj.tipo === 'texto') {
+                if (Math.hypot(obj.x - mx, obj.y - my) < umbral * 3) borrar = true;
+            }
+            
+            if (borrar) {
+                objetosMapa.splice(i, 1);
+                if (objSeleccionado === obj) objSeleccionado = null;
+            }
+        }
+    }
+
+    canvas.addEventListener('mousedown', (e) => {
+        const coords = obtenerCoordenadasMundo(e);
+        let modoSel = document.getElementById('modo-seleccion').value;
+
+        // Clic derecho mueve la cámara sin importar la herramienta seleccionada
+        if (e.button === 2) {
+            let citasMismoNivel = citasGuardadas.filter(c => c.sombra == mapaActual.sombra && c.nivel == mapaActual.nivel);
+            let citaClickeada = null;
+            for (let cita of citasMismoNivel) {
+                if (Math.hypot(coords.x - cita.x, coords.y - cita.y) <= 15) { citaClickeada = cita; break; }
+            }
+
+            if (citaClickeada && herramienta === 'cursor') {
+                e.preventDefault();
+                citaSeleccionadaPiso = citaClickeada;
+                document.getElementById('nombre-cita-piso').innerText = citaClickeada.titulo;
+                document.getElementById('input-nuevo-piso').value = citaClickeada.piso !== undefined ? citaClickeada.piso : 0;
+                document.getElementById('modal-cambio-piso').style.display = 'block';
+            } else {
+                arrastrando = true; inicioArrastre = { x: e.clientX, y: e.clientY };
+            }
+            return;
+        }
+
+        if (herramienta === 'cursor' && e.button === 0) {
+            nodoSeleccionado = null; objSeleccionado = null; arrastrandoElemento = false;
+            
+            if (modoSel === 'todo' || modoSel === 'citas') {
+                let citasVisibles = citasGuardadas.filter(c => c.sombra == mapaActual.sombra && c.nivel == mapaActual.nivel && (c.piso||0) == mapaActual.piso);
+                for (let cita of citasVisibles) {
+                    if (Math.hypot(coords.x - cita.x, coords.y - cita.y) <= 15) { nodoSeleccionado = cita; arrastrandoElemento = true; return; }
+                }
+            }
+            
+            if (modoSel === 'todo' || modoSel === 'dibujos') {
+                let dibujosLocal = objetosMapa.filter(o => o.sombra == mapaActual.sombra && o.nivel == mapaActual.nivel && (o.piso||0) == mapaActual.piso);
+                for (let i = dibujosLocal.length - 1; i >= 0; i--) {
+                    let obj = dibujosLocal[i];
+                    let seleccionado = false;
+                    if (obj.tipo === 'rectangulo' || obj.tipo === 'imagen') {
+                        let minX = Math.min(obj.x, obj.x + obj.ancho), maxX = Math.max(obj.x, obj.x + obj.ancho);
+                        let minY = Math.min(obj.y, obj.y + obj.alto), maxY = Math.max(obj.y, obj.y + obj.alto);
+                        if (coords.x >= minX && coords.x <= maxX && coords.y >= minY && coords.y <= maxY) seleccionado = true;
+                    } else if (obj.tipo === 'circulo' || obj.tipo === 'poligono') {
+                        if (Math.abs(Math.hypot(obj.x - coords.x, obj.y - coords.y) - obj.radio) < 15) seleccionado = true;
+                    }
+                    
+                    if (seleccionado) {
+                        objSeleccionado = obj; arrastrandoElemento = true;
+                        document.getElementById('input-color').value = obj.color || '#e67e22';
+                        document.getElementById('input-grosor').value = obj.grosor || 3;
+                        return;
+                    }
+                }
+            }
+        } 
+        else if (herramienta === 'borrador' && e.button === 0) {
+            borrarEnPosicionMundo(coords.x, coords.y);
+        }
+        else if (e.button === 0) { 
+            dibujando = true;
+            let urlGuardada = document.getElementById('img-dibujo-url') ? document.getElementById('img-dibujo-url').value : null;
+            let textoInput = document.getElementById('input-texto-dibujo') ? document.getElementById('input-texto-dibujo').value : '';
+            let fuenteSel = document.getElementById('fuente-texto') ? document.getElementById('fuente-texto').value : 'sans-serif';
+            let ladosInput = document.getElementById('input-lados') ? parseInt(document.getElementById('input-lados').value) : 3;
+
+            let nuevoObjeto = {
+                id: Date.now().toString(), sombra: mapaActual.sombra, nivel: mapaActual.nivel, piso: mapaActual.piso,
+                tipo: herramienta, x: coords.x, y: coords.y, ancho: 0, alto: 0, radio: 0, lados: ladosInput,
+                color: document.getElementById('input-color').value,
+                grosor: parseInt(document.getElementById('input-grosor').value) || 3,
+                puntos: herramienta === 'lapiz' ? [{x: coords.x, y: coords.y}] : [],
+                rutaImg: herramienta === 'imagen' ? urlGuardada : null,
+                texto: herramienta === 'texto' ? textoInput : null,
+                fuente: herramienta === 'texto' ? fuenteSel : null
+            };
+            
+            if (herramienta === 'texto') dibujando = false; 
+
+            objSeleccionado = nuevoObjeto;
+            objetosMapa.push(nuevoObjeto);
+        }
+    });
+
+    canvas.addEventListener('mousemove', (e) => {
+        const coords = obtenerCoordenadasMundo(e);
+        
+        if (arrastrando) {
+            camara.x += (e.clientX - inicioArrastre.x) / camara.zoom;
+            camara.y += (e.clientY - inicioArrastre.y) / camara.zoom;
+            inicioArrastre = { x: e.clientX, y: e.clientY };
+        } 
+        else if (herramienta === 'borrador' && e.buttons === 1) {
+            borrarEnPosicionMundo(coords.x, coords.y);
+        }
+        else if (dibujando && objSeleccionado) {
+            if (herramienta === 'lapiz') {
+                objSeleccionado.puntos.push({x: coords.x, y: coords.y});
+            } else if (herramienta === 'circulo' || herramienta === 'poligono') {
+                objSeleccionado.radio = Math.hypot(coords.x - objSeleccionado.x, coords.y - objSeleccionado.y);
+            } else if (herramienta !== 'texto') { 
+                objSeleccionado.ancho = coords.x - objSeleccionado.x; 
+                objSeleccionado.alto = coords.y - objSeleccionado.y; 
+            }
+        } else if (arrastrandoElemento) {
+            if (nodoSeleccionado) { nodoSeleccionado.x = coords.x; nodoSeleccionado.y = coords.y; }
+            if (objSeleccionado) { objSeleccionado.x = coords.x; objSeleccionado.y = coords.y; }
+        }
+    });
+
+    canvas.addEventListener('mouseup', () => {
+        arrastrando = false; arrastrandoElemento = false;
+        if (dibujando) { dibujando = false; guardarObjetosMapa(); }
+        localStorage.setItem('bd_citas', JSON.stringify(citasGuardadas));
+        guardarObjetosMapa();
+    });
+    canvas.addEventListener('contextmenu', e => e.preventDefault());
+
+    window.cerrarModalPiso = function() {
+        document.getElementById('modal-cambio-piso').style.display = 'none';
+        citaSeleccionadaPiso = null;
+    }
+
+    window.guardarNuevoPisoCita = function() {
+        if (!citaSeleccionadaPiso) return;
+        let nuevoPiso = parseInt(document.getElementById('input-nuevo-piso').value);
+        if (isNaN(nuevoPiso)) nuevoPiso = 0;
+
+        citaSeleccionadaPiso.piso = nuevoPiso;
+        localStorage.setItem('bd_citas', JSON.stringify(citasGuardadas));
+        
+        alert(`Cita "${citaSeleccionadaPiso.titulo}" movida al piso ${nuevoPiso}.`);
+        cerrarModalPiso();
+    }
+
+    function loop() {
+        if (!enEncuentro) actualizarMovimiento();
+        dibujar();
+        requestAnimationFrame(loop);
+    }
+
+    function actualizarMovimiento() {
+        const velocidad = 4;
+        let movio = false;
+        if (teclas['ArrowUp']) { avatar.y -= velocidad; movio = true; }
+        if (teclas['ArrowDown']) { avatar.y += velocidad; movio = true; }
+        if (teclas['ArrowLeft']) { avatar.x -= velocidad; movio = true; }
+        if (teclas['ArrowRight']) { avatar.x += velocidad; movio = true; }
+
+        if (movio) {
+            avatar.pasos++;
+            avatar.historialPos.unshift({x: avatar.x, y: avatar.y});
+            if (avatar.historialPos.length > 50) avatar.historialPos.pop();
+
+            let probabilidad = (document.getElementById('cfg-prob').value) / 1000;
+            if (avatar.pasos > 50 && Math.random() < probabilidad && citasGuardadas.length > 0) {
+                dispararEncuentro();
+            }
+        }
+    }
+
+    function dibujar() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.save();
+        
+        ctx.strokeStyle = "#333"; ctx.lineWidth = 1;
+        let espaciado = 100 * camara.zoom; 
+        let offsetX = (canvas.width / 2) + (camara.x * camara.zoom) % espaciado;
+        let offsetY = (canvas.height / 2) + (camara.y * camara.zoom) % espaciado;
+        
+        for (let x = offsetX; x < canvas.width; x += espaciado) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke(); }
+        for (let x = offsetX; x > 0; x -= espaciado) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke(); }
+        for (let y = offsetY; y < canvas.height; y += espaciado) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke(); }
+        // Se corrigió lineTo(0, y) por lineTo(canvas.width, y) para que la línea cruce toda la pantalla
+        for (let y = offsetY; y > 0; y -= espaciado) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke(); }
+
+        ctx.translate(canvas.width / 2, canvas.height / 2);
+        ctx.scale(camara.zoom, camara.zoom);
+        ctx.translate(-canvas.width / 2 + camara.x, -canvas.height / 2 + camara.y);
+
+        let opacidadInferiorConfig = parseFloat(document.getElementById('input-opacidad-inferior').value);
+        let pisoActual = mapaActual.piso;
+
+        for (let p = 0; p <= pisoActual; p++) {
+            let esPisoActual = (p === pisoActual);
+            let factorOpacidad = esPisoActual ? mapaActual.opacidad : (opacidadInferiorConfig * Math.pow(0.6, pisoActual - p));
+
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, factorOpacidad);
+
+            if (esPisoActual && imgFondo.complete && imgFondo.naturalWidth > 0) {
+                let ratio = imgFondo.naturalWidth / imgFondo.naturalHeight;
+                let anchoAncla = 500, altoAncla = 500 / ratio;
+                ctx.drawImage(imgFondo, -anchoAncla / 2, -altoAncla / 2, anchoAncla, altoAncla);
+                ctx.strokeStyle = "rgba(142, 68, 173, 0.5)"; ctx.lineWidth = 4;
+                ctx.strokeRect(-anchoAncla / 2, -altoAncla / 2, anchoAncla, altoAncla);
+            }
+
+            let dibujosLocal = objetosMapa.filter(o => o.sombra == mapaActual.sombra && o.nivel == mapaActual.nivel && (o.piso||0) == p);
+            dibujosLocal.forEach(obj => {
+                ctx.save();
+                ctx.strokeStyle = obj.color || '#e67e22'; 
+                ctx.fillStyle = obj.color || '#e67e22'; 
+                ctx.lineWidth = obj.grosor || 3;
+                
+                if (esPisoActual && objSeleccionado && objSeleccionado.id === obj.id) { ctx.shadowColor = "#f1c40f"; ctx.shadowBlur = 10; }
+
+                if (obj.tipo === 'rectangulo') { ctx.strokeRect(obj.x, obj.y, obj.ancho, obj.alto); }
+                else if (obj.tipo === 'circulo') { 
+                    ctx.beginPath(); 
+                    ctx.arc(obj.x, obj.y, obj.radio || 0, 0, Math.PI * 2); 
+                    ctx.stroke(); 
+                }
+                else if (obj.tipo === 'poligono') {
+                    ctx.beginPath();
+                    let lados = obj.lados || 3;
+                    for(let i = 0; i < lados; i++) {
+                        let angle = (i * 2 * Math.PI / lados) - Math.PI / 2;
+                        let px = obj.x + Math.cos(angle) * (obj.radio || 0);
+                        let py = obj.y + Math.sin(angle) * (obj.radio || 0);
+                        if(i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+                    }
+                    ctx.closePath();
+                    ctx.stroke();
+                }
+                else if (obj.tipo === 'linea') { ctx.beginPath(); ctx.moveTo(obj.x, obj.y); ctx.lineTo(obj.x + obj.ancho, obj.y + obj.alto); ctx.stroke(); }
+                else if (obj.tipo === 'texto' && obj.texto) {
+                    // Calculamos tamaño de letra basado en el input de grosor
+                    let size = (obj.grosor * 4) + 12; 
+                    ctx.font = `${size}px ${obj.fuente || 'sans-serif'}`;
+                    ctx.fillText(obj.texto, obj.x, obj.y);
+                }
+                else if (obj.tipo === 'lapiz' && obj.puntos && obj.puntos.length > 0) {
+                    ctx.beginPath(); ctx.moveTo(obj.puntos[0].x, obj.puntos[0].y);
+                    for(let pt of obj.puntos) ctx.lineTo(pt.x, pt.y);
+                    ctx.stroke();
+                } else if (obj.tipo === 'imagen' && obj.rutaImg) {
+                    if(!obj.imgElement && !obj.cargandoImg) { 
+                        obj.cargandoImg = true;
+                        obj.imgElement = new Image(); 
+                        obtenerUrlArchivoDesdeDB(obj.rutaImg).then(data => { 
+                            if(data && data.url) obj.imgElement.src = data.url; 
+                        });
+                    }
+                    if (obj.imgElement && obj.imgElement.complete && obj.imgElement.naturalWidth > 0) {
+                        let dw = obj.ancho, dh = obj.alto;
+                        if(dw === 0) dw = 100; if(dh === 0) dh = 100;
+                        ctx.drawImage(obj.imgElement, obj.x, obj.y, dw, dh);
+                    }
+                }
+                ctx.restore();
+            });
+
+            let citasVisibles = citasGuardadas.filter(c => c.sombra == mapaActual.sombra && c.nivel == mapaActual.nivel && (c.piso||0) == p);
+            citasVisibles.forEach(cita => {
+                ctx.beginPath(); ctx.arc(cita.x, cita.y, 10, 0, Math.PI * 2);
+                ctx.fillStyle = (esPisoActual && nodoSeleccionado && nodoSeleccionado.id === cita.id) ? "#f1c40f" : "#3498db"; 
+                ctx.fill();
+                ctx.fillStyle = `rgba(255, 255, 255, ${ctx.globalAlpha})`; 
+                ctx.fillText(cita.titulo, cita.x + 15, cita.y + 5);
+            });
+
+            ctx.restore();
+        }
+
+        ctx.fillStyle = "#2ecc71";
+        avatar.sequito.forEach((miembro, index) => {
+            let posSombra = avatar.historialPos[(index + 1) * 10];
+            if (posSombra) {
+                ctx.beginPath(); ctx.arc(posSombra.x, posSombra.y, 8, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = "white"; ctx.fillText(miembro.nombre, posSombra.x + 10, posSombra.y); ctx.fillStyle = "#2ecc71";
+            }
+        });
+
+        if (avatar.imgSrc && avatar.imagenObj.complete && avatar.imagenObj.naturalWidth > 0) {
+            ctx.drawImage(avatar.imagenObj, avatar.x - 20, avatar.y - 20, 40, 40);
+        } else {
+            ctx.fillStyle = avatar.color; ctx.beginPath(); ctx.arc(avatar.x, avatar.y, avatar.radio, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+    }
+
+    let citaActual = null;
+    let npcActual = null;
+    let objEncontrado = null;
+    let indiceImagenActual = 0;
+
+    window.toggleCamposPorTipo = function() {
+        let tipo = document.getElementById('creador-tipo').value;
+        let secStats = document.getElementById('seccion-estadisticas');
+        let secAcc = document.getElementById('seccion-acciones');
+        let secProb = document.getElementById('seccion-probabilidad-objeto');
+
+        if (tipo === 'objeto') {
+            secStats.style.display = 'none'; secAcc.style.display = 'none'; secProb.style.display = 'block';
+        } else {
+            secStats.style.display = 'block'; secAcc.style.display = 'block'; secProb.style.display = 'none';
+        }
+    }
+
+    window.setPuntos = function(pts) {
+        document.getElementById('input-total-puntos').value = pts;
+    };
+
+    window.distribuirPuntosAlAzar = function() {
+        let totalInput = parseInt(document.getElementById('input-total-puntos').value);
+        if (isNaN(totalInput) || totalInput < 19) totalInput = 19;
+        if (totalInput > 532) totalInput = 532;
+        document.getElementById('input-total-puntos').value = totalInput;
+
+        let astros = ["sol", "luna", "mercurio", "venus", "marte", "jupiter", "saturno"];
+        let signos = ["aries", "tauro", "geminis", "cancer", "leo", "virgo", "libra", "escorpio", "sagitario", "capricornio", "acuario", "piscis"];
+        let todasLasStats = astros.concat(signos);
+        
+        let valores = {};
+        todasLasStats.forEach(s => valores[s] = 1);
+        let puntosRestantes = totalInput - 19;
+
+        while (puntosRestantes > 0) {
+            let statAleatoria = todasLasStats[Math.floor(Math.random() * todasLasStats.length)];
+            if (valores[statAleatoria] < 28) {
+                valores[statAleatoria]++;
+                puntosRestantes--;
+            }
+        }
+
+        todasLasStats.forEach(s => {
+            document.getElementById(`stat-${s}`).value = valores[s];
+        });
+    };
+
+    window.abrirCreador = function(indexEdit = -1) {
+        document.getElementById('creador-index-editando').value = indexEdit;
+        let tituloModal = document.getElementById('creador-titulo-modal');
+        let contenedorAcciones = document.getElementById('lista-acciones-editor');
+        let contenedorImagenes = document.getElementById('lista-imagenes-editor');
+        contenedorAcciones.innerHTML = ''; contenedorImagenes.innerHTML = '';
+
+        if (indexEdit >= 0) {
+            let ent = entidadesGuardadas[indexEdit];
+            tituloModal.innerText = "Editar: " + ent.nombre;
+            document.getElementById('creador-nombre').value = ent.nombre;
+            document.getElementById('creador-tipo').value = ent.tipo || 'personaje';
+            document.getElementById('creador-tamanio').value = ent.tamanioImg || 350;
+            document.getElementById('creador-texto').value = ent.texto || '';
+
+            if(ent.tipo === 'objeto') {
+                document.getElementById('creador-prob-obj').value = ent.probabilidadBase || 50;
+            } else {
+                let astros = ["sol", "luna", "mercurio", "venus", "marte", "jupiter", "saturno"];
+                let signos = ["aries", "tauro", "geminis", "cancer", "leo", "virgo", "libra", "escorpio", "sagitario", "capricornio", "acuario", "piscis"];
+                astros.forEach(a => document.getElementById(`stat-${a}`).value = ent.planetas[a] || 14);
+                signos.forEach(s => document.getElementById(`stat-${s}`).value = ent.zodiaco[s] || 14);
+            }
+
+            let dbKeys = ent.dbKeys && ent.dbKeys.length > 0 ? ent.dbKeys : [];
+            dbKeys.forEach(k => agregarCampoImagenDB(k, "Imagen guardada en BD"));
+
+            if (ent.accionesEspeciales) {
+                ent.accionesEspeciales.forEach(acc => agregarCampoAccionLocal(acc.nombre, acc.desc, acc.dbKey));
+            }
+        } else {
+            tituloModal.innerText = "Forja de Entidades";
+            document.getElementById('creador-nombre').value = '';
+            document.getElementById('creador-tipo').value = 'personaje';
+            document.getElementById('creador-tamanio').value = 350;
+            document.getElementById('creador-texto').value = '';
+            setPuntos(266);
+            distribuirPuntosAlAzar();
+        }
+        toggleCamposPorTipo();
+        document.getElementById('modal-creador').style.display = 'block';
+    };
+
+    window.cerrarCreador = () => document.getElementById('modal-creador').style.display = 'none';
+
+    window.guardarEntidad = function() {
+        let nombreVal = document.getElementById('creador-nombre').value;
+        if (!nombreVal) { alert("Asigna un nombre."); return; }
+
+        let indexEdit = parseInt(document.getElementById('creador-index-editando').value);
+        let tipoVal = document.getElementById('creador-tipo').value;
+        let textoVal = document.getElementById('creador-texto').value;
+        let tamanioVal = parseInt(document.getElementById('creador-tamanio').value) || 350;
+
+        let dbKeysArr = [];
+        document.querySelectorAll('.db-key-val').forEach(input => { if (input.value) dbKeysArr.push(input.value); });
+
+        let acciones = [];
+        document.querySelectorAll('.item-accion-especial').forEach(div => {
+            let n = div.querySelector('.acc-nombre').value;
+            let d = div.querySelector('.acc-desc').value;
+            let k = div.querySelector('.acc-key').value;
+            if (n) acciones.push({ nombre: n, desc: d, dbKey: k });
+        });
+
+        let entFinal;
+        if (indexEdit >= 0) entFinal = entidadesGuardadas[indexEdit];
+        else entFinal = new Entidad(nombreVal);
+
+        entFinal.nombre = nombreVal;
+        entFinal.tipo = tipoVal;
+        entFinal.dbKeys = dbKeysArr;
+        entFinal.texto = textoVal;
+        entFinal.tamanioImg = tamanioVal;
+
+        if (tipoVal === 'objeto') {
+            entFinal.probabilidadBase = parseInt(document.getElementById('creador-prob-obj').value) || 50;
+        } else {
+            entFinal.accionesEspeciales = acciones;
+            let astros = ["sol", "luna", "mercurio", "venus", "marte", "jupiter", "saturno"];
+            let signos = ["aries", "tauro", "geminis", "cancer", "leo", "virgo", "libra", "escorpio", "sagitario", "capricornio", "acuario", "piscis"];
+            astros.forEach(a => entFinal.planetas[a] = parseInt(document.getElementById(`stat-${a}`).value) || 1);
+            signos.forEach(s => entFinal.zodiaco[s] = parseInt(document.getElementById(`stat-${s}`).value) || 1);
+        }
+
+        if (indexEdit < 0) entidadesGuardadas.push(entFinal);
+        
+        localStorage.setItem('bd_entidades', JSON.stringify(entidadesGuardadas));
+        document.getElementById('contador-entidades').innerText = entidadesGuardadas.length;
+        cerrarCreador();
+        if(document.getElementById('lista-editar-entidades').style.display === 'block') renderizarListaEntidades();
+        alert("Guardado correctamente.");
+    }
+
+    window.toggleListaEntidades = function() {
+        let c = document.getElementById('lista-editar-entidades');
+        c.style.display = c.style.display === 'none' ? 'block' : 'none';
+        if(c.style.display === 'block') renderizarListaEntidades();
+    };
+
+    function renderizarListaEntidades() {
+        let c = document.getElementById('lista-editar-entidades'); c.innerHTML = '';
+        entidadesGuardadas.forEach((ent, idx) => {
+            let div = document.createElement('div'); div.className = 'item-lista-entidad';
+            div.innerHTML = `<span>${ent.nombre} <small>(${ent.tipo})</small></span> <button onclick="abrirCreador(${idx})">Editar</button>`;
+            c.appendChild(div);
+        });
+    }
+
+    window.toggleListaSequito = function() { renderizarMenuSequito(); renderizarInventario(); };
+
+    function renderizarMenuSequito() {
+        let c = document.getElementById('lista-menu-sequito'); c.innerHTML = '';
+        if (avatar.sequito.length === 0) c.innerHTML = '<p style="font-size:0.8em; color:#888;">Vacío.</p>';
+        avatar.sequito.forEach(m => {
+            let div = document.createElement('div'); div.className = 'item-sequito';
+            div.innerHTML = `<span style="cursor:pointer; color:#3498db;" onclick="abrirMiembroSequito('${m.nombre}')">${m.nombre}</span> 
+                <div><button onclick="abrirMiembroSequito('${m.nombre}')">Ver</button> <button class="btn-despedir" onclick="despedirMiembroSequito('${m.nombre}')">X</button></div>`;
+            c.appendChild(div);
+        });
+    }
+
+    function renderizarInventario() {
+        let c = document.getElementById('lista-inventario'); c.innerHTML = '';
+        if (avatar.inventario.length === 0) c.innerHTML = '<p style="font-size:0.8em; color:#888;">Inventario Vacío.</p>';
+        avatar.inventario.forEach((obj, idx) => {
+            let div = document.createElement('div'); div.className = 'item-sequito';
+            div.innerHTML = `<span style="color:#f39c12;">${obj.nombre}</span> 
+                <div><button onclick="verObjetoInventario(${idx})">Ver</button> <button class="btn-despedir" onclick="tirarObjeto(${idx})">Tirar</button></div>`;
+            c.appendChild(div);
+        });
+    }
+
+    window.despedirMiembroSequito = function(nombre) {
+        avatar.sequito = avatar.sequito.filter(m => m.nombre !== nombre);
+        localStorage.setItem('bd_sequito', JSON.stringify(avatar.sequito));
+        renderizarMenuSequito();
+    };
+
+    window.tirarObjeto = function(idx) {
+        avatar.inventario.splice(idx, 1);
+        localStorage.setItem('bd_inventario', JSON.stringify(avatar.inventario));
+        renderizarInventario();
+    }
+
+    window.verObjetoInventario = async function(idx) {
+        objEncontrado = avatar.inventario[idx];
+        npcActual = objEncontrado; 
+        indiceImagenActual = 0;
+        await actualizarVistaEncuentroImagen();
+        document.getElementById('encuentro-titulo').innerText = objEncontrado.nombre;
+        document.getElementById('encuentro-texto-general').innerText = objEncontrado.texto || "Objeto guardado en tu inventario.";
+        document.getElementById('bloque-cita').style.display = 'none';
+        document.getElementById('bloque-evento').style.display = 'none';
+        document.getElementById('bloque-objeto').style.display = 'none';
+        document.getElementById('panel-social').style.display = 'none';
+        document.getElementById('modal-encuentro').style.display = 'block';
+    }
+
+    window.dispararEncuentro = async function() {
+        enEncuentro = true; avatar.pasos = 0; 
+
+        let pCitas = parseInt(document.getElementById('peso-citas').value) || 40;
+        let pPerso = parseInt(document.getElementById('peso-personajes').value) || 30;
+        let pEven  = parseInt(document.getElementById('peso-eventos').value) || 15;
+        let pObj   = buscandoObjetos ? (parseInt(document.getElementById('peso-objetos').value) || 15) : 0;
+        
+        let sumaTotal = pCitas + pPerso + pEven + pObj;
+        let tirada = Math.random() * sumaTotal;
+
+        document.getElementById('bloque-cita').style.display = 'none';
+        document.getElementById('bloque-evento').style.display = 'none';
+        document.getElementById('bloque-objeto').style.display = 'none';
+        document.getElementById('panel-social').style.display = 'none';
+        document.getElementById('contenedor-imagen-carrusel').style.display = 'none';
+
+        if (tirada < pCitas && citasGuardadas.length > 0) {
+            let citasLocales = citasGuardadas.filter(c => c.sombra == mapaActual.sombra && c.nivel == mapaActual.nivel && (c.piso||0) == mapaActual.piso);
+            let pool = citasLocales.length > 0 ? citasLocales : citasGuardadas;
+            pool.sort((a, b) => a.reminiscencia - b.reminiscencia);
+            citaActual = pool[Math.floor(Math.random() * Math.max(1, Math.ceil(pool.length * 0.3)))];
+
+            document.getElementById('encuentro-titulo').innerText = citaActual.titulo;
+            document.getElementById('encuentro-texto-general').innerText = "Verifica tu memoria:";
+            document.getElementById('input-reto').value = "";
+            
+            let htmlTexto = citaActual.texto.replace(/\n/g, '<br>');
+            document.getElementById('encuentro-texto-largo').innerHTML = htmlTexto;
+            
+            let lineas = citaActual.texto.split('\n').filter(l => l.trim() !== '');
+            document.getElementById('encuentro-texto-corto').innerText = lineas.slice(0, 2).join('\n') + "...";
+            document.getElementById('encuentro-texto-corto').style.display = 'block';
+            document.getElementById('encuentro-texto-largo').style.display = 'none';
+            document.getElementById('btn-maximizar').style.display = 'inline-block';
+            document.getElementById('botones-evaluacion').style.display = 'none';
+            document.getElementById('reto-palabras').style.display = 'block';
+            document.getElementById('resultado-reto').innerText = '';
+            
+            document.getElementById('bloque-cita').style.display = 'block';
+            document.getElementById('modal-encuentro').style.display = 'block';
+            
+        } else if (buscandoObjetos && tirada >= (pCitas + pPerso + pEven)) {
+            let objetosDb = entidadesGuardadas.filter(e => e.tipo === 'objeto');
+            if(objetosDb.length > 0) {
+                let objTirada = Math.random() * 100;
+                let posibles = objetosDb.filter(o => objTirada <= (o.probabilidadBase || 50));
+                
+                if (posibles.length > 0) objEncontrado = posibles[Math.floor(Math.random() * posibles.length)];
+                else objEncontrado = objetosDb[Math.floor(Math.random() * objetosDb.length)];
+
+                npcActual = objEncontrado; 
+                indiceImagenActual = 0;
+                await actualizarVistaEncuentroImagen();
+                document.getElementById('encuentro-titulo').innerText = "¡Encontraste: " + objEncontrado.nombre + "!";
+                document.getElementById('encuentro-texto-general').innerText = objEncontrado.texto || "";
+                document.getElementById('bloque-objeto').style.display = 'block';
+                document.getElementById('modal-encuentro').style.display = 'block';
+            } else {
+                alert("No hay objetos creados en la base de datos.");
+                enEncuentro = false;
+            }
+        } else {
+            let esPers = tirada >= pCitas && tirada < (pCitas + pPerso);
+            let tipoBuscado = esPers ? 'personaje' : 'evento';
+            let validas = entidadesGuardadas.filter(e => e.tipo === tipoBuscado);
+            if (validas.length === 0) validas = entidadesGuardadas.filter(e => e.tipo !== 'objeto');
+
+            npcActual = validas.length > 0 ? validas[Math.floor(Math.random() * validas.length)] : new Entidad("Presencia Genérica");
+            indiceImagenActual = 0;
+            await actualizarVistaEncuentroImagen();
+
+            document.getElementById('encuentro-titulo').innerText = npcActual.nombre;
+            document.getElementById('encuentro-texto-general').innerText = npcActual.texto || "";
+
+            if (npcActual.tipo === 'personaje') {
+                document.getElementById('resultado-interaccion').innerHTML = "<i>Selecciona un astro para competir...</i>";
+                
+                let contAcciones = document.getElementById('contenedor-acciones-especiales');
+                contAcciones.innerHTML = '';
+                if (npcActual.accionesEspeciales) {
+                    npcActual.accionesEspeciales.forEach(acc => {
+                        let btn = document.createElement('button');
+                        btn.style.background = '#d35400'; btn.innerText = acc.nombre;
+                        btn.onclick = () => ejecutarAccionEspecial(acc);
+                        contAcciones.appendChild(btn);
+                    });
+                }
+                document.getElementById('panel-social').style.display = 'block';
+            } else {
+                document.getElementById('bloque-evento').style.display = 'block';
+            }
+            document.getElementById('modal-encuentro').style.display = 'block';
+        }
+    }
+
+    window.recogerObjeto = function() {
+        if(objEncontrado) {
+            avatar.inventario.push(JSON.parse(JSON.stringify(objEncontrado)));
+            localStorage.setItem('bd_inventario', JSON.stringify(avatar.inventario));
+            alert(`Recogiste: ${objEncontrado.nombre}`);
+            renderizarInventario();
+            cerrarEncuentroSimple();
+        }
+    }
+
+    async function actualizarVistaEncuentroImagen() {
+        let imgEncuentro = document.getElementById('encuentro-imagen');
+        let cont = document.getElementById('contenedor-imagen-carrusel');
+        let keys = npcActual.dbKeys || [];
+
+        if (keys.length > 0) {
+            // Si es la primera vez que abrimos este encuentro y hay más de una imagen, elegimos una al azar
+            if (window._indiceAleatorioEncuentro !== npcActual) {
+                window._indiceAleatorioEncuentro = npcActual;
+                indiceImagenActual = Math.floor(Math.random() * keys.length);
+            }
+
+            let data = await obtenerUrlArchivoDesdeDB(keys[indiceImagenActual]);
+            if (data && data.url) {
+                imgEncuentro.src = data.url;
+                imgEncuentro.style.display = 'block';
+                imgEncuentro.style.maxHeight = (npcActual.tamanioImg || 350) + 'px';
+                cont.style.display = 'flex';
+                document.getElementById('btn-img-prev').style.display = keys.length > 1 ? 'inline-block' : 'none';
+                document.getElementById('btn-img-next').style.display = keys.length > 1 ? 'inline-block' : 'none';
+            } else {
+                imgEncuentro.style.display = 'none'; cont.style.display = 'none';
+            }
+        } else {
+            imgEncuentro.style.display = 'none'; cont.style.display = 'none';
+        }
+    }
+
+    window.cambiarImagenCarrusel = async function(dir) {
+        if (!npcActual) return;
+        let keys = npcActual.dbKeys || [];
+        if (keys.length <= 1) return;
+        indiceImagenActual = (indiceImagenActual + dir + keys.length) % keys.length;
+        await actualizarVistaEncuentroImagen();
+    };
+
+    window.ejecutarAccionEspecial = async function(acc) {
+        document.getElementById('titulo-accion-especial').innerText = acc.nombre;
+        document.getElementById('descripcion-accion-especial').innerText = acc.desc || "";
+        let mc = document.getElementById('media-accion-especial'); mc.innerHTML = 'Cargando multimedia...';
+        
+        if (acc.dbKey) {
+            let data = await obtenerUrlArchivoDesdeDB(acc.dbKey);
+            if (data && data.url) {
+                let tipoReal = data.type || '';
+                if (tipoReal.startsWith('video/')) {
+                    mc.innerHTML = `<video src="${data.url}" controls autoplay style="max-width:100%; max-height:400px; border-radius:5px; outline:none;"></video>`;
+                } else if (tipoReal.startsWith('audio/')) {
+                    mc.innerHTML = `<audio src="${data.url}" controls autoplay></audio>`;
+                } else {
+                    mc.innerHTML = `<img src="${data.url}" style="max-width:100%; max-height:400px; object-fit:contain; border-radius:5px;">`;
+                }
+            } else {
+                mc.innerHTML = '<span style="color:red;">Error al cargar archivo.</span>';
+            }
+        } else {
+            mc.innerHTML = '';
+        }
+        document.getElementById('modal-accion-especial').style.display = 'block';
+    };
+
+    window.cerrarAccionEspecial = function() { 
+        document.getElementById('media-accion-especial').innerHTML = ''; 
+        document.getElementById('modal-accion-especial').style.display = 'none'; 
+    };
+
+    window.cerrarEncuentroSimple = function() {
+        document.getElementById('modal-encuentro').style.display = 'none'; enEncuentro = false;
+    }
+
+    window.maximizarCita = function() {
+        let inputU = document.getElementById('input-reto').value.toLowerCase().match(/\b\w+\b/g) || [];
+        let textoOculto = citaActual.texto.toLowerCase().match(/\b\w+\b/g) || [];
+        let aciertos = 0, acertadas = [], filtro = ["el","la","los","las","un","una","y","o","de","en","a","que","se","por","para","con"];
+        
+        inputU.forEach(p => {
+            if (!filtro.includes(p) && textoOculto.includes(p) && !acertadas.includes(p)) { aciertos++; acertadas.push(p); }
+        });
+
+        let msj = document.getElementById('resultado-reto');
+        if (inputU.length > 0) {
+            msj.innerText = `Atinaste ${aciertos} palabras: ${acertadas.join(", ")}`;
+            msj.style.color = aciertos > 0 ? "#2ecc71" : "#e74c3c";
+        }
+
+        document.getElementById('encuentro-texto-corto').style.display = 'none';
+        document.getElementById('encuentro-texto-largo').style.display = 'block';
+        document.getElementById('btn-maximizar').style.display = 'none';
+        document.getElementById('botones-evaluacion').style.display = 'flex';
+        document.getElementById('reto-palabras').style.display = 'none';
+    }
+
+    window.evaluarRecuerdo = function(acerto) {
+        if (acerto) citaActual.reminiscencia++; else citaActual.reminiscencia--;
+        localStorage.setItem('bd_citas', JSON.stringify(citasGuardadas));
+        cerrarEncuentroSimple();
+    }
+
+    window.interactuarCompetitivo = function(astro) {
+        let miStat = avatar.stats.astros[astro] || 14;
+        let tiradaMia = Math.floor(Math.random() * 28) + 1;
+        let miTotal = miStat + tiradaMia;
+        let statNPC = npcActual.planetas[astro] || 14;
+        let exito = miTotal >= statNPC;
+        let diff = Math.abs(miTotal - statNPC);
+
+        let color = exito ? '#2ecc71' : '#e74c3c';
+        let msj = `
+            <strong style="color:${color};">Resultado: ${exito ? '¡VICTORIA!' : 'DERROTA'}</strong><br>
+            Astro usado: <b>${astro.toUpperCase()}</b><br><br>
+            <b>Tú:</b> Base (${miStat}) + Dado (${tiradaMia}) = <span style="font-size:1.2em; color:#3498db;">${miTotal}</span><br>
+            <b>${npcActual.nombre}:</b> Defensa Base = <span style="font-size:1.2em; color:#e74c3c;">${statNPC}</span><br>
+            <hr style="border-color:#444;">
+            <i>${exito ? 'Logras imponerte ante su presencia.' : 'Su fuerza en este astro te supera por ' + diff + ' puntos.'}</i>
+        `;
+        document.getElementById('resultado-interaccion').innerHTML = msj;
+    }
+
+    window.gestionarSequito = function(unir) {
+        if (!npcActual) return;
+        if (unir) {
+            if (!avatar.sequito.some(m => m.nombre === npcActual.nombre)) {
+                avatar.sequito.push(JSON.parse(JSON.stringify(npcActual)));
+                localStorage.setItem('bd_sequito', JSON.stringify(avatar.sequito));
+                alert(`${npcActual.nombre} se ha unido al séquito.`);
+                renderizarMenuSequito();
+            } else alert("Ya te acompaña.");
+        } else {
+            despedirMiembroSequito(npcActual.nombre);
+        }
+    }
+
+    window.abrirMiembroSequito = async function(nombre) {
+        let m = avatar.sequito.find(x => x.nombre === nombre);
+        if (!m) return;
+        npcActual = m;
+        indiceImagenActual = 0;
+        await actualizarVistaEncuentroImagen();
+        document.getElementById('encuentro-titulo').innerText = npcActual.nombre;
+        document.getElementById('encuentro-texto-general').innerText = npcActual.texto || "";
+        document.getElementById('bloque-cita').style.display = 'none';
+        document.getElementById('bloque-evento').style.display = 'none';
+        document.getElementById('bloque-objeto').style.display = 'none';
+        
+        document.getElementById('resultado-interaccion').innerHTML = "<i>Interactúa en paz.</i>";
+        let cont = document.getElementById('contenedor-acciones-especiales'); cont.innerHTML = '';
+        if (npcActual.accionesEspeciales) {
+            npcActual.accionesEspeciales.forEach(acc => {
+                let btn = document.createElement('button');
+                btn.style.background = '#d35400'; btn.innerText = acc.nombre;
+                btn.onclick = () => ejecutarAccionEspecial(acc);
+                cont.appendChild(btn);
+            });
+        }
+        document.getElementById('panel-social').style.display = 'block';
+        document.getElementById('modal-encuentro').style.display = 'block';
+    }
+
+    loop();
+    renderizarMenuSequito();
+    renderizarInventario();
+</script>
+</body>
+</html>

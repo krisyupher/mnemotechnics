@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atanor Lógico — Simulador Geométrico de las 16 Funciones Booleanas</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --panel: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 20px;
+      line-height: 1.45;
+    }
+
+    header {
+      max-width: 1400px;
+      margin: 0 auto 18px auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    header h1 {
+      font-family: 'Georgia', serif;
+      font-size: 1.55rem;
+      letter-spacing: 0.3px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .main-grid {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+
+    .wheel-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    svg#atanor-svg {
+      width: 100%;
+      max-width: 680px;
+      height: auto;
+      user-select: none;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.06));
+    }
+
+    .cell-group {
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .cell-group:hover path {
+      stroke-width: 2.2px;
+      filter: brightness(0.95);
+    }
+
+    .click-mode-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      font-size: 0.85rem;
+    }
+
+    .click-mode-btn {
+      padding: 5px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+
+    .click-mode-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .controls-Col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .selector-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .role-row {
+      display: grid;
+      grid-template-columns: 120px 1fr 48px;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+
+    .role-label {
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.8rem;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+    }
+
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.95rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    input[type="color"] {
+      width: 44px;
+      height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .result-banner {
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: background-color 0.25s, border-color 0.25s;
+    }
+
+    .formula-display {
+      font-size: 1.35rem;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 0.5px;
+      padding: 6px 0;
+      font-family: 'Cambria Math', 'Times New Roman', serif;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button.action-btn {
+      flex: 1 1 auto;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.05s;
+    }
+
+    button.action-btn.secondary {
+      background: #f1f5f9;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    button.action-btn:hover {
+      opacity: 0.92;
+    }
+
+    button.action-btn:active {
+      transform: scale(0.98);
+    }
+
+    table.truth-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    table.truth-table th,
+    table.truth-table td {
+      border: 1px solid var(--border);
+      padding: 7px 6px;
+    }
+
+    table.truth-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+    }
+
+    .val-1 {
+      font-weight: 700;
+      color: #047857;
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .val-0 {
+      color: #b91c1c;
+      background: rgba(239, 68, 68, 0.05);
+    }
+
+    .law-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+
+    .law-box h3 {
+      font-size: 0.96rem;
+      margin-bottom: 4px;
+      color: var(--accent);
+    }
+
+    .mix-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.82rem;
+    }
+
+    .mix-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(0,0,0,0.18);
+      font-weight: 600;
+    }
+
+    .mix-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.25);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Atanor Lógico — Ogdóada Valentiniana y Setiana</h1>
+    <p>Calculadora geométrica e intuitiva de los 16 conectores booleanos (4,096 combinaciones)</p>
+  </div>
+  <div class="btn-row">
+    <button class="action-btn" onclick="randomizeAll()">🎲 Combinación al Azar</button>
+    <button class="action-btn secondary" onclick="randomizeDiagonals()">🎲 Azar Diagonales</button>
+    <button class="action-btn secondary" onclick="randomizeMirror()">🎲 Azar Espejos</button>
+  </div>
+</header>
+
+<div class="main-grid">
+  <!-- COLUMNA IZQUIERDA: CÍRCULO ATANOR SVG -->
+  <div class="card wheel-container">
+    <div class="click-mode-bar">
+      <span>Al hacer clic en la rueda, asignar a:</span>
+      <button class="click-mode-btn active" id="mode-A" onclick="setClickMode('A')">Conector A</button>
+      <button class="click-mode-btn" id="mode-M" onclick="setClickMode('M')">Conector Central (*)</button>
+      <button class="click-mode-btn" id="mode-B" onclick="setClickMode('B')">Conector B</button>
+      <label style="margin-left:8px; display:inline-flex; align-items:center; gap:4px; cursor:pointer;">
+        <input type="checkbox" id="toggle-vectors" checked onchange="updateSimulation()"> Trazar vectores
+      </label>
+    </div>
+
+    <svg id="atanor-svg" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg"></svg>
+
+    <div id="mix-legend" class="mix-legend"></div>
+  </div>
+
+  <!-- COLUMNA DERECHA: CONTROLES, RESULTADO, TABLA DE VERDAD Y LEYES -->
+  <div class="controls-Col">
+    <div class="card">
+      <div class="selector-grid">
+        <!-- Conector A -->
+        <div class="role-row">
+          <div class="role-label">
+            <span class="role-badge" id="badge-A">A</span>
+            <span>Argumento A</span>
+          </div>
+          <select id="select-A" onchange="updateSimulation()"></select>
+          <input type="color" id="color-A" value="#3b82f6" onchange="updateSimulation()" title="Color de A">
+        </div>
+
+        <!-- Conector Central (*) -->
+        <div class="role-row">
+          <div class="role-label">
+            <span class="role-badge" id="badge-M">*</span>
+            <span>Unión (*)</span>
+          </div>
+          <select id="select-M" onchange="updateSimulation()"></select>
+          <input type="color" id="color-M" value="#f59e0b" onchange="updateSimulation()" title="Color del Conector Central">
+        </div>
+
+        <!-- Conector B -->
+        <div class="role-row">
+          <div class="role-label">
+            <span class="role-badge" id="badge-B">B</span>
+            <span>Argumento B</span>
+          </div>
+          <select id="select-B" onchange="updateSimulation()"></select>
+          <input type="color" id="color-B" value="#10b981" onchange="updateSimulation()" title="Color de B">
+        </div>
+
+        <!-- Resultado R -->
+        <div class="role-row" id="result-row">
+          <div class="role-label">
+            <span class="role-badge" id="badge-R">R</span>
+            <span>Resultado (R)</span>
+          </div>
+          <div id="result-name-box" style="font-weight:700; font-size:0.95rem;">—</div>
+          <input type="color" id="color-R" value="#ec4899" onchange="updateSimulation()" title="Color del Resultado">
+        </div>
+      </div>
+
+      <div class="result-banner" id="result-banner" style="margin-top: 14px;">
+        <div class="formula-display" id="formula-output"></div>
+        <div id="polynomial-output" style="text-align:center; font-size:0.86rem; color:var(--muted);"></div>
+      </div>
+    </div>
+
+    <!-- ANÁLISIS DE LEY GEOMÉTRICA -->
+    <div class="card">
+      <div class="law-box" id="law-analysis"></div>
+    </div>
+
+    <!-- TABLA DE VERDAD AUTOMÁTICA -->
+    <div class="card">
+      <h3 style="font-size:1rem; margin-bottom:6px;">Tabla de Valores de Verdad Paso a Paso</h3>
+      <table class="truth-table" id="truth-table">
+        <thead>
+          <tr>
+            <th>x</th>
+            <th>y</th>
+            <th id="th-A">A(x,y)</th>
+            <th id="th-M">*</th>
+            <th id="th-B">B(x,y)</th>
+            <th id="th-R">Resultado R(x,y)</th>
+          </tr>
+        </thead>
+        <tbody id="truth-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+/**
+ * DEFINICIÓN EXACTA DE LOS 16 CONECTORES DEL ATANOR
+ * Filas de verdad ordenadas para (x,y) = [(1,1), (1,0), (0,1), (0,0)]
+ * sector: 0=12:00(N), 1=1:30(NE), 2=3:00(E), 3=4:30(SE), 4=6:00(S), 5=7:30(SO), 6=9:00(O), 7=10:30(NO)
+ * ring: 'ext' (Valentiniano) | 'int' (Setiano)
+ */
+const CONNECTORS = [
+  // Sector 0: 12:00 (Norte - Tradición)
+  {
+    id: 'TOP', sector: 0, ring: 'ext', clock: '12:00 ext.',
+    symbol: '⊤', greek: 'Ἔννοια', esName: 'Tautologizador (Ennoia)',
+    expr: '⊤', poly: 'f(x,y) = 1', truth: [1, 1, 1, 1], zone: 'pole'
+  },
+  {
+    id: 'IFF', sector: 0, ring: 'int', clock: '12:00 int.',
+    symbol: '↔', greek: 'Χάρις', esName: 'Bicondicional (Charis)',
+    expr: 'x ↔ y', poly: 'f(x,y) = 1 - x - y + 2xy', truth: [1, 0, 0, 1], zone: 'cross_v'
+  },
+
+  // Sector 1: 1:30 (Nor-Este)
+  {
+    id: 'REP', sector: 1, ring: 'ext', clock: '1:30 ext.',
+    symbol: '←', greek: 'Ἀλήθεια', esName: 'Replicador (Aletheia)',
+    expr: 'x ← y', poly: 'f(x,y) = 1 - y + xy', truth: [1, 1, 0, 1], zone: 'diag_n'
+  },
+  {
+    id: 'NAND', sector: 1, ring: 'int', clock: '1:30 int.',
+    symbol: '↑', greek: 'Αἴσθησις', esName: 'Flecha de Quine / NAND (Aísthesis)',
+    expr: 'x ↑ y', poly: 'f(x,y) = 1 - xy', truth: [0, 1, 1, 1], zone: 'diag_n'
+  },
+
+  // Sector 2: 3:00 (Este - Belleza)
+  {
+    id: 'NOT_Y', sector: 2, ring: 'ext', clock: '3:00 ext.',
+    symbol: '¬y', greek: 'Ζωή', esName: 'Negador de y (Zoe)',
+    expr: '¬y', poly: 'f(x,y) = 1 - y', truth: [0, 1, 0, 1], zone: 'cross_h'
+  },
+  {
+    id: 'NOT_X', sector: 2, ring: 'int', clock: '3:00 int.',
+    symbol: '¬x', greek: 'Σύνεσις', esName: 'Negador de x (Synesis)',
+    expr: '¬x', poly: 'f(x,y) = 1 - x', truth: [0, 0, 1, 1], zone: 'cross_h'
+  },
+
+  // Sector 3: 4:30 (Sur-Este)
+  {
+    id: 'NIMP', sector: 3, ring: 'ext', clock: '4:30 ext.',
+    symbol: '↛', greek: 'Ἐκκλησία', esName: 'No-implicador (Ecclesia)',
+    expr: 'x ↛ y', poly: 'f(x,y) = x - xy', truth: [0, 1, 0, 0], zone: 'diag_s'
+  },
+  {
+    id: 'NOR', sector: 3, ring: 'int', clock: '4:30 int.',
+    symbol: '↓', greek: 'Σοφία', esName: 'Daga de Quine / NOR (Sophia)',
+    expr: 'x ↓ y', poly: 'f(x,y) = 1 - x - y + xy', truth: [0, 0, 0, 1], zone: 'diag_s'
+  },
+
+  // Sector 4: 6:00 (Sur - Creatividad)
+  {
+    id: 'BOT', sector: 4, ring: 'ext', clock: '6:00 ext.',
+    symbol: '⊥', greek: 'Βυθός', esName: 'Contradictor (Bythos)',
+    expr: '⊥', poly: 'f(x,y) = 0', truth: [0, 0, 0, 0], zone: 'pole'
+  },
+  {
+    id: 'XOR', sector: 4, ring: 'int', clock: '6:00 int.',
+    symbol: '⊻', greek: 'Ἁρμοζήλ', esName: 'Disyuntor Exclusivo (Harmozel)',
+    expr: 'x ⊻ y', poly: 'f(x,y) = x + y - 2xy', truth: [0, 1, 1, 0], zone: 'cross_v'
+  },
+
+  // Sector 5: 7:30 (Sur-Oeste)
+  {
+    id: 'NREP', sector: 5, ring: 'ext', clock: '7:30 ext.',
+    symbol: '↚', greek: 'Νοῦς', esName: 'No-replicador (Nous)',
+    expr: 'x ↚ y', poly: 'f(x,y) = y - xy', truth: [0, 0, 1, 0], zone: 'diag_s'
+  },
+  {
+    id: 'AND', sector: 5, ring: 'int', clock: '7:30 int.',
+    symbol: '∧', greek: 'Ὠροιαιήλ', esName: 'Conjuntor (Oroiael)',
+    expr: 'x ∧ y', poly: 'f(x,y) = xy', truth: [1, 0, 0, 0], zone: 'diag_s'
+  },
+
+  // Sector 6: 9:00 (Oeste - Practicidad)
+  {
+    id: 'Y', sector: 6, ring: 'ext', clock: '9:00 ext.',
+    symbol: 'y', greek: 'Λόγος', esName: 'Afirmador de y (Logos)',
+    expr: 'y', poly: 'f(x,y) = y', truth: [1, 0, 1, 0], zone: 'cross_h'
+  },
+  {
+    id: 'X', sector: 6, ring: 'int', clock: '9:00 int.',
+    symbol: 'x', greek: 'Δαυειθαί', esName: 'Afirmador de x (Daveithai)',
+    expr: 'x', poly: 'f(x,y) = x', truth: [1, 1, 0, 0], zone: 'cross_h'
+  },
+
+  // Sector 7: 10:30 (Nor-Oeste)
+  {
+    id: 'IMP', sector: 7, ring: 'ext', clock: '10:30 ext.',
+    symbol: '→', greek: 'Ἄνθρωπος', esName: 'Implicador (Anthropos)',
+    expr: 'x → y', poly: 'f(x,y) = 1 - x + xy', truth: [1, 0, 1, 1], zone: 'diag_n'
+  },
+  {
+    id: 'OR', sector: 7, ring: 'int', clock: '10:30 int.',
+    symbol: '∨', greek: 'Ἠληλήθ', esName: 'Disyuntor Inclusivo (Eleleth)',
+    expr: 'x ∨ y', poly: 'f(x,y) = x + y - xy', truth: [1, 1, 1, 0], zone: 'diag_n'
+  }
+];
+
+const CARDINALS = [
+  { name: 'Tradición', startSector: -1, endSector: 1, centerAngle: 0 },
+  { name: 'Belleza', startSector: 1, endSector: 3, centerAngle: 90 },
+  { name: 'Creatividad', startSector: 3, endSector: 5, centerAngle: 180 },
+  { name: 'Practicidad', startSector: 5, endSector: 7, centerAngle: 270 }
+];
+
+let clickMode = 'A';
+
+function setClickMode(mode) {
+  clickMode = mode;
+  ['A', 'M', 'B'].forEach(m => {
+    document.getElementById('mode-' + m).classList.toggle('active', m === mode);
+  });
+}
+
+// Utilidades geométricas SVG (0° = 12:00 Norte, sentido horario)
+const CX = 400, CY = 400;
+function polarToCartesian(cx, cy, r, angleDeg) {
+  const rad = (angleDeg - 90) * Math.PI / 180.0;
+  return {
+    x: cx + (r * Math.cos(rad)),
+    y: cy + (r * Math.sin(rad))
+  };
+}
+
+function describeAnnularSector(cx, cy, rInner, rOuter, startAngle, endAngle) {
+  const p1 = polarToCartesian(cx, cy, rOuter, startAngle);
+  const p2 = polarToCartesian(cx, cy, rOuter, endAngle);
+  const p3 = polarToCartesian(cx, cy, rInner, endAngle);
+  const p4 = polarToCartesian(cx, cy, rInner, startAngle);
+  const largeArc = (endAngle - startAngle) <= 180 ? "0" : "1";
+  return [
+    "M", p1.x, p1.y,
+    "A", rOuter, rOuter, 0, largeArc, 1, p2.x, p2.y,
+    "L", p3.x, p3.y,
+    "A", rInner, rInner, 0, largeArc, 0, p4.x, p4.y,
+    "Z"
+  ].join(" ");
+}
+
+function describeArcPath(id, cx, cy, r, startAngle, endAngle) {
+  const p1 = polarToCartesian(cx, cy, r, startAngle);
+  const p2 = polarToCartesian(cx, cy, r, endAngle);
+  const largeArc = Math.abs(endAngle - startAngle) <= 180 ? "0" : "1";
+  return `M ${p1.x} ${p1.y} A ${r} ${r} 0 ${largeArc} 1 ${p2.x} ${p2.y}`;
+}
+
+// Conversión y mezcla exacta de colores Hex
+function hexToRgb(hex) {
+  const clean = hex.replace('#', '');
+  const num = parseInt(clean, 16);
+  return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+}
+
+function rgbToHex(r, g, b) {
+  return '#' + [r, g, b].map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
+}
+
+function mixHexColors(hexList) {
+  if (hexList.length === 0) return '#ffffff';
+  if (hexList.length === 1) return hexList[0];
+  let r = 0, g = 0, b = 0;
+  hexList.forEach(h => {
+    const rgb = hexToRgb(h);
+    r += rgb.r;
+    g += rgb.g;
+    b += rgb.b;
+  });
+  return rgbToHex(r / hexList.length, g / hexList.length, b / hexList.length);
+}
+
+function getContrastTextColor(hex) {
+  const { r, g, b } = hexToRgb(hex);
+  const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  return lum > 0.62 ? '#0f172a' : '#ffffff';
+}
+
+// Construcción inicial del SVG del Atanor
+function buildAtanorSVG() {
+  const svg = document.getElementById('atanor-svg');
+  svg.innerHTML = '';
+
+  const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+  svg.appendChild(defs);
+
+  // Radios de los 5 anillos concéntricos
+  const R_OCT = 122;
+  const R_INT_SYM = 166;
+  const R_INT_GREEK = 216;
+  const R_EXT_SYM = 262;
+  const R_EXT_GREEK = 314;
+  const R_CARD = 368;
+
+  // 1. Anillo Exterior de los 4 puntos cardinales (Tradición, Belleza, Creatividad, Practicidad)
+  CARDINALS.forEach((card, idx) => {
+    const startA = card.centerAngle - 45;
+    const endA = card.centerAngle + 45;
+    // Dos sub-sectores laterales vacíos y el central con el título
+    const a1 = card.centerAngle - 67.5;
+    const a2 = card.centerAngle - 22.5;
+    const a3 = card.centerAngle + 22.5;
+    const a4 = card.centerAngle + 67.5;
+
+    [ [a1, a2], [a2, a3], [a3, a4] ].forEach((pair, subIdx) => {
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', describeAnnularSector(CX, CY, R_EXT_GREEK, R_CARD, pair[0], pair[1]));
+      path.setAttribute('fill', '#ffffff');
+      path.setAttribute('stroke', '#334155');
+      path.setAttribute('stroke-width', '1.3');
+      svg.appendChild(path);
+    });
+
+    const arcId = `card-arc-${idx}`;
+    const arcPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    arcPath.setAttribute('id', arcId);
+    arcPath.setAttribute('d', describeArcPath(arcId, CX, CY, (R_EXT_GREEK + R_CARD) / 2 - 7, a2, a3));
+    defs.appendChild(arcPath);
+
+    const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    text.setAttribute('font-family', 'Georgia, serif');
+    text.setAttribute('font-size', '25');
+    text.setAttribute('font-weight', 'bold');
+    text.setAttribute('fill', '#0f172a');
+    const tp = document.createElementNS('http://www.w3.org/2000/svg', 'textPath');
+    tp.setAttribute('href', `#${arcId}`);
+    tp.setAttribute('startOffset', '50%');
+    tp.setAttribute('text-anchor', 'middle');
+    tp.textContent = card.name;
+    text.appendChild(tp);
+    svg.appendChild(text);
+  });
+
+  // 2. Los 16 Conectores (Anillo Exterior e Interior, Nombre Griego + Símbolo)
+  CONNECTORS.forEach(conn => {
+    const centerA = conn.sector * 45;
+    const startA = centerA - 22.5;
+    const endA = centerA + 22.5;
+
+    const rSymIn = conn.ring === 'ext' ? R_INT_GREEK : R_OCT;
+    const rSymOut = conn.ring === 'ext' ? R_EXT_SYM : R_INT_SYM;
+    const rGrkIn = conn.ring === 'ext' ? R_EXT_SYM : R_INT_SYM;
+    const rGrkOut = conn.ring === 'ext' ? R_EXT_GREEK : R_INT_GREEK;
+
+    const group = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    group.setAttribute('class', 'cell-group');
+    group.setAttribute('id', `group-${conn.id}`);
+    group.onclick = () => onWheelCellClick(conn.id);
+
+    // Casilla del nombre griego
+    const pathGrk = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    pathGrk.setAttribute('id', `cell-grk-${conn.id}`);
+    pathGrk.setAttribute('d', describeAnnularSector(CX, CY, rGrkIn, rGrkOut, startA, endA));
+    pathGrk.setAttribute('fill', '#ffffff');
+    pathGrk.setAttribute('stroke', '#334155');
+    pathGrk.setAttribute('stroke-width', '1.3');
+    group.appendChild(pathGrk);
+
+    // Casilla del símbolo lógico
+    const pathSym = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    pathSym.setAttribute('id', `cell-sym-${conn.id}`);
+    pathSym.setAttribute('d', describeAnnularSector(CX, CY, rSymIn, rSymOut, startA, endA));
+    pathSym.setAttribute('fill', '#ffffff');
+    pathSym.setAttribute('stroke', '#334155');
+    pathSym.setAttribute('stroke-width', '1.3');
+    group.appendChild(pathSym);
+
+    // Arco de texto para el nombre griego (orientado hacia el centro como en el diseño original)
+    const grkArcId = `arc-grk-${conn.id}`;
+    const grkArc = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    grkArc.setAttribute('id', grkArcId);
+    grkArc.setAttribute('d', describeArcPath(grkArcId, CX, CY, (rGrkIn + rGrkOut) / 2 - 6, startA, endA));
+    defs.appendChild(grkArc);
+
+    const textGrk = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    textGrk.setAttribute('id', `text-grk-${conn.id}`);
+    textGrk.setAttribute('font-family', 'Georgia, "Times New Roman", serif');
+    textGrk.setAttribute('font-size', '21');
+    textGrk.setAttribute('font-weight', 'bold');
+    textGrk.setAttribute('fill', '#0f172a');
+    const tpGrk = document.createElementNS('http://www.w3.org/2000/svg', 'textPath');
+    tpGrk.setAttribute('href', `#${grkArcId}`);
+    tpGrk.setAttribute('startOffset', '50%');
+    tpGrk.setAttribute('text-anchor', 'middle');
+    tpGrk.textContent = conn.greek;
+    textGrk.appendChild(tpGrk);
+    group.appendChild(textGrk);
+
+    // Posición del símbolo lógico (legible directamente con su etiqueta de rol)
+    const symPos = polarToCartesian(CX, CY, (rSymIn + rSymOut) / 2, centerA);
+    const textSym = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    textSym.setAttribute('id', `text-sym-${conn.id}`);
+    textSym.setAttribute('x', symPos.x);
+    textSym.setAttribute('y', symPos.y + 7);
+    textSym.setAttribute('text-anchor', 'middle');
+    textSym.setAttribute('font-family', '"Cambria Math", "Segoe UI Symbol", serif');
+    textSym.setAttribute('font-size', '22');
+    textSym.setAttribute('font-weight', 'bold');
+    textSym.setAttribute('fill', '#0f172a');
+    textSym.textContent = conn.symbol;
+    group.appendChild(textSym);
+
+    // Etiqueta flotante para mostrar roles activos (A, *, B, R)
+    const badgePos = polarToCartesian(CX, CY, rSymIn + 11, centerA);
+    const roleTag = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    roleTag.setAttribute('id', `role-tag-${conn.id}`);
+    roleTag.setAttribute('x', badgePos.x);
+    roleTag.setAttribute('y', badgePos.y + 4);
+    roleTag.setAttribute('text-anchor', 'middle');
+    roleTag.setAttribute('font-size', '10.5');
+    roleTag.setAttribute('font-weight', '800');
+    roleTag.setAttribute('fill', '#0f172a');
+    roleTag.textContent = '';
+    group.appendChild(roleTag);
+
+    svg.appendChild(group);
+  });
+
+  // 3. Octágono central y sus 28 cuerdas geométricas
+  const octGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  const vertices = [];
+  for (let k = 0; k < 8; k++) {
+    vertices.push(polarToCartesian(CX, CY, R_OCT, k * 45));
+  }
+  for (let i = 0; i < 8; i++) {
+    for (let j = i + 1; j < 8; j++) {
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line.setAttribute('x1', vertices[i].x);
+      line.setAttribute('y1', vertices[i].y);
+      line.setAttribute('x2', vertices[j].x);
+      line.setAttribute('y2', vertices[j].y);
+      line.setAttribute('stroke', '#64748b');
+      line.setAttribute('stroke-width', '0.9');
+      octGroup.appendChild(line);
+    }
+  }
+  // Punto central del Atanor
+  const centerDot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  centerDot.setAttribute('cx', CX);
+  centerDot.setAttribute('cy', CY);
+  centerDot.setAttribute('r', '6');
+  centerDot.setAttribute('fill', '#0f172a');
+  octGroup.appendChild(centerDot);
+  svg.appendChild(octGroup);
+
+  // Capa para vectores dinámicos entre A, B y R
+  const vecGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  vecGroup.setAttribute('id', 'vector-layer');
+  svg.appendChild(vecGroup);
+}
+
+function populateSelects() {
+  const ids = ['select-A', 'select-M', 'select-B'];
+  ids.forEach(selId => {
+    const sel = document.getElementById(selId);
+    sel.innerHTML = '';
+    CONNECTORS.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c.id;
+      opt.textContent = `[${c.clock}] ${c.symbol} — ${c.greek} (${c.esName.split('(')[0].trim()})`;
+      sel.appendChild(opt);
+    });
+  });
+
+  // Valores iniciales de ejemplo: (a → b) ∧ (a ∨ b) = b
+  document.getElementById('select-A').value = 'IMP';
+  document.getElementById('select-M').value = 'AND';
+  document.getElementById('select-B').value = 'OR';
+}
+
+function onWheelCellClick(connId) {
+  document.getElementById(`select-${clickMode}`).value = connId;
+  updateSimulation();
+}
+
+// Evalúa M(u, v) para u, v en {0,1}
+function evalBinary(connM, u, v) {
+  if (u === 1 && v === 1) return connM.truth[0];
+  if (u === 1 && v === 0) return connM.truth[1];
+  if (u === 0 && v === 1) return connM.truth[2];
+  return connM.truth[3];
+}
+
+function findConnectorByTruth(truthArr) {
+  return CONNECTORS.find(c =>
+    c.truth[0] === truthArr[0] &&
+    c.truth[1] === truthArr[1] &&
+    c.truth[2] === truthArr[2] &&
+    c.truth[3] === truthArr[3]
+  );
+}
+
+// Diagnóstico automático de la Ley Geométrica aplicable
+function analyzeGeometricLaw(A, M, B, R) {
+  const isOpposite180 = (c1, c2) =>
+    c1.truth.every((v, i) => v === 1 - c2.truth[i]);
+
+  const sameSectorDiffRing = (c1, c2) =>
+    c1.sector === c2.sector && c1.ring !== c2.ring;
+
+  const isHorizMirror = (c1, c2) => {
+    const mirrorSec = (8 - c1.sector) % 8;
+    return c2.sector === mirrorSec && c1.sector !== 0 && c1.sector !== 4;
+  };
+
+  let title = '';
+  let desc = '';
+
+  if (A.id === 'X' && B.id === 'Y') {
+    title = 'Propiedad Generadora del Sector 9:00 (x * y = *)';
+    desc = `Al unir el afirmador interior <b>x (Δαυειθαί, 9:00 int.)</b> con el exterior <b>y (Λόγος, 9:00 ext.)</b> mediante cualquier conector <b>*</b>, el resultado aterriza siempre en el propio conector central: <b>${R.symbol} (${R.greek} en ${R.clock})</b>.`;
+  } else if (A.id === B.id) {
+    title = 'Arquetipo 1A — Ley de Identidad (A * A)';
+    desc = `Ambos argumentos ocupan la misma posición (<b>${A.clock}</b>). Con conectores idempotentes (∧, ∨) permanece en <b>${A.symbol}</b>; con sus opuestos (↑, ↓) gira 180° por el centro; con equivalencia o condicionales (↔, →, ←) sube al Polo Norte (<b>⊤</b>) y con diferencia (⊻, ↛, ↚) cae al Polo Sur (<b>⊥</b>).`;
+  } else if (isOpposite180(A, B)) {
+    title = 'Arquetipo 1B — Opuestos Diametrales a 180° (A * ¬A)';
+    desc = `<b>${A.symbol}</b> y <b>${B.symbol}</b> son contradictorios exactos a 180° en el mismo anillo. En toda fila uno vale 1 y el otro 0, por lo que el resultado colapsa hacia los Polos Exteriores (<b>⊤</b> o <b>⊥</b>) o preserva uno de los dos lados por reducción al absurdo.`;
+  } else if (sameSectorDiffRing(A, B)) {
+    title = 'Arquetipo 2A — Ley del Mismo Sector (Salto Radial de Anillo)';
+    desc = `<b>${A.symbol}</b> y <b>${B.symbol}</b> están en el mismo sector (<b>${A.clock.split(' ')[0]}</b>) pero en distinto anillo (<i>x ↦ ¬x</i>). Al combinarlos, la primera variable se cancela y el resultado es disparado hacia el <b>Horizonte Exterior (${R.symbol} — ${R.greek} en ${R.clock})</b> o hacia los Polos.`;
+  } else if (isHorizMirror(A, B) && A.ring === B.ring) {
+    title = 'Arquetipo 2B — Ley del Espejo Horizontal (Mismo Anillo)';
+    desc = `<b>${A.symbol} (${A.clock})</b> y <b>${B.symbol} (${B.clock})</b> son simétricos de Izquierda a Derecha dentro del <b>mismo anillo</b>. Su unión converge sobre el <b>Eje Vertical Central (12:00 Χάρις ↔ / Ἔννοια ⊤ o 6:00 Ἁρμοζήλ ⊻ / Βυθός ⊥)</b>.`;
+  } else if (isHorizMirror(A, B) && A.ring !== B.ring) {
+    title = 'Arquetipo 2C — Ley del Espejo de Distinto Anillo («El Anillo Interior Manda»)';
+    desc = `Simétricos de Izquierda a Derecha pero de <b>distinto anillo</b>. La segunda variable (<i>y</i>) se cancela y el resultado salta al <b>Horizonte Interior (9:00 int. x o 3:00 int. ¬x)</b> guiado por la posición del conector del anillo interior.`;
+  } else if ((A.zone.startsWith('diag') && B.zone.startsWith('diag')) && A.zone !== B.zone) {
+    title = 'Arquetipo 3 — Interacción Norte-Sur entre Diagonales (3V vs. 1V)';
+    desc = `Unión de una diagonal del Norte (3V) con una del Sur (1V) no opuesta a 180°. Con conjunción (∧) absorbe hacia el Sur; con disyunción (∨) absorbe hacia el Norte; con paridad (⊻, ↔) equivale a girar el Sur 180° al Norte y proyectar a la Cruz Cardinal (<b>${R.clock}</b>).`;
+  } else if (A.zone.startsWith('cross') && B.zone.startsWith('cross')) {
+    title = 'Arquetipo 4 — Triangulación de la Cruz Cardinal (2V + 2V)';
+    desc = `Dos puntos de la Cruz Cardinal (2V). Unidos mediante intersección (∧, ∨, →, ←) reconstruyen la diagonal común (<b>${R.symbol} en ${R.clock}</b>); unidos mediante paridad (⊻, ↔) rotan al tercer brazo de la Cruz Cardinal.`;
+  } else if ((A.zone.startsWith('cross') && B.zone.startsWith('diag')) || (A.zone.startsWith('diag') && B.zone.startsWith('cross'))) {
+    title = 'Arquetipo 5 — Cruce entre Eje Cardinal (2V) y Diagonal (3V / 1V)';
+    desc = `Interacción entre un eje de 2V y una diagonal impar (3V/1V). Opera mediante absorción si son afines, o mediante la regla de la <b>Pareja Sobreviviente</b> saltando a la diagonal compañera o al polo (<b>${R.symbol} — ${R.greek} en ${R.clock}</b>).`;
+  } else {
+    title = 'Interacción con Polo Constante (⊤ / ⊥)';
+    desc = `Uno de los elementos actúa como constante universal (4V o 0V), absorbiendo el resultado hacia el polo o invirtiendo el argumento 180° por el centro hasta <b>${R.symbol} (${R.clock})</b>.`;
+  }
+
+  return `<h3>📐 ${title}</h3><p>${desc}</p>`;
+}
+
+// Actualiza colores, mezcla cromática, tabla de verdad y vectores
+function updateSimulation() {
+  const idA = document.getElementById('select-A').value;
+  const idM = document.getElementById('select-M').value;
+  const idB = document.getElementById('select-B').value;
+
+  const colA = document.getElementById('color-A').value;
+  const colM = document.getElementById('color-M').value;
+  const colB = document.getElementById('color-B').value;
+  const colR = document.getElementById('color-R').value;
+
+  const A = CONNECTORS.find(c => c.id === idA);
+  const M = CONNECTORS.find(c => c.id === idM);
+  const B = CONNECTORS.find(c => c.id === idB);
+
+  const truthR = [0, 1, 2, 3].map(i => evalBinary(M, A.truth[i], B.truth[i]));
+  const R = findConnectorByTruth(truthR);
+
+  // Actualizar insignias de color en los controles
+  document.getElementById('badge-A').style.backgroundColor = colA;
+  document.getElementById('badge-M').style.backgroundColor = colM;
+  document.getElementById('badge-B').style.backgroundColor = colB;
+  document.getElementById('badge-R').style.backgroundColor = colR;
+
+  document.getElementById('result-name-box').textContent =
+    `[${R.clock}] ${R.symbol} — ${R.greek} (${R.esName.split('(')[0].trim()})`;
+
+  document.getElementById('formula-output').textContent =
+    `(${A.expr})  ${M.symbol}  (${B.expr})   ≡   ${R.expr}`;
+  document.getElementById('polynomial-output').textContent =
+    `Polinomio resultante: ${R.poly}   |   Vector de verdad: [${R.truth.join(', ')}]`;
+
+  // Mapear qué roles caen en cada conector para mezclar tonos si coinciden
+  const roleMap = {};
+  CONNECTORS.forEach(c => { roleMap[c.id] = []; });
+  roleMap[A.id].push({ label: 'A', color: colA });
+  roleMap[M.id].push({ label: '*', color: colM });
+  roleMap[B.id].push({ label: 'B', color: colB });
+  roleMap[R.id].push({ label: 'R', color: colR });
+
+  const mixLegend = document.getElementById('mix-legend');
+  mixLegend.innerHTML = '';
+
+  CONNECTORS.forEach(conn => {
+    const activeRoles = roleMap[conn.id];
+    const cellGrk = document.getElementById(`cell-grk-${conn.id}`);
+    const cellSym = document.getElementById(`cell-sym-${conn.id}`);
+    const textGrk = document.getElementById(`text-grk-${conn.id}`);
+    const textSym = document.getElementById(`text-sym-${conn.id}`);
+    const roleTag = document.getElementById(`role-tag-${conn.id}`);
+
+    if (activeRoles.length === 0) {
+      cellGrk.setAttribute('fill', '#ffffff');
+      cellSym.setAttribute('fill', '#ffffff');
+      cellGrk.setAttribute('stroke', '#334155');
+      cellSym.setAttribute('stroke', '#334155');
+      cellGrk.setAttribute('stroke-width', '1.3');
+      cellSym.setAttribute('stroke-width', '1.3');
+      textGrk.setAttribute('fill', '#0f172a');
+      textSym.setAttribute('fill', '#0f172a');
+      roleTag.textContent = '';
+    } else {
+      const mixedHex = mixHexColors(activeRoles.map(r => r.color));
+      const textColor = getContrastTextColor(mixedHex);
+      const tagText = activeRoles.map(r => r.label).join('+');
+
+      cellGrk.setAttribute('fill', mixedHex);
+      cellSym.setAttribute('fill', mixedHex);
+      cellGrk.setAttribute('stroke', '#0f172a');
+      cellSym.setAttribute('stroke', '#0f172a');
+      cellGrk.setAttribute('stroke-width', activeRoles.length > 1 ? '3' : '2.2');
+      cellSym.setAttribute('stroke-width', activeRoles.length > 1 ? '3' : '2.2');
+      textGrk.setAttribute('fill', textColor);
+      textSym.setAttribute('fill', textColor);
+      roleTag.setAttribute('fill', textColor);
+      roleTag.textContent = `[${tagText}]`;
+
+      // Añadir chip informativo a la leyenda inferior
+      const chip = document.createElement('div');
+      chip.className = 'mix-chip';
+      chip.style.backgroundColor = mixedHex;
+      chip.style.color = textColor;
+      chip.innerHTML = `<span class="mix-swatch" style="background:${mixedHex}"></span>
+        <span><b>${tagText}</b>: ${conn.symbol} (${conn.greek}) ${activeRoles.length > 1 ? '— Tonos mezclados' : ''}</span>`;
+      mixLegend.appendChild(chip);
+    }
+  });
+
+  // Color del banner de resultado (usa mezcla si R coincide con otro rol)
+  const rMixed = mixHexColors(roleMap[R.id].map(r => r.color));
+  const banner = document.getElementById('result-banner');
+  banner.style.backgroundColor = rMixed + '22';
+  banner.style.borderColor = rMixed;
+
+  // Actualizar Tabla de Verdad
+  document.getElementById('th-A').textContent = `A: ${A.expr}`;
+  document.getElementById('th-M').textContent = `Unión (${M.symbol})`;
+  document.getElementById('th-B').textContent = `B: ${B.expr}`;
+  document.getElementById('th-R').textContent = `R: ${R.expr} (${R.greek})`;
+
+  const pairs = [ [1, 1], [1, 0], [0, 1], [0, 0] ];
+  const tbody = document.getElementById('truth-tbody');
+  tbody.innerHTML = '';
+  pairs.forEach((p, idx) => {
+    const tr = document.createElement('tr');
+    const aVal = A.truth[idx];
+    const bVal = B.truth[idx];
+    const rVal = R.truth[idx];
+    tr.innerHTML = `
+      <td>${p[0]}</td>
+      <td>${p[1]}</td>
+      <td class="val-${aVal}">${aVal}</td>
+      <td style="font-weight:700;">${aVal} ${M.symbol} ${bVal}</td>
+      <td class="val-${bVal}">${bVal}</td>
+      <td class="val-${rVal}" style="font-size:1rem;">${rVal}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  // Actualizar explicación de la ley geométrica
+  document.getElementById('law-analysis').innerHTML = analyzeGeometricLaw(A, M, B, R);
+
+  // Trazar vectores en el centro si está activo
+  drawVectors(A, M, B, R, colA, colB, colR);
+}
+
+function drawVectors(A, M, B, R, colA, colB, colR) {
+  const layer = document.getElementById('vector-layer');
+  layer.innerHTML = '';
+  if (!document.getElementById('toggle-vectors').checked) return;
+
+  const getCoord = (conn) => {
+    const r = conn.ring === 'ext' ? 240 : 144;
+    return polarToCartesian(CX, CY, r, conn.sector * 45);
+  };
+
+  const pA = getCoord(A);
+  const pB = getCoord(B);
+  const pR = getCoord(R);
+
+  // Línea punteada entre A y B
+  const lineAB = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+  lineAB.setAttribute('x1', pA.x);
+  lineAB.setAttribute('y1', pA.y);
+  lineAB.setAttribute('x2', pB.x);
+  lineAB.setAttribute('y2', pB.y);
+  lineAB.setAttribute('stroke', '#0f172a');
+  lineAB.setAttribute('stroke-width', '2.2');
+  lineAB.setAttribute('stroke-dasharray', '6,4');
+  layer.appendChild(lineAB);
+
+  // Punto medio entre A y B y flecha hacia el Resultado R
+  const midX = (pA.x + pB.x) / 2;
+  const midY = (pA.y + pB.y) / 2;
+
+  const lineToR = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+  lineToR.setAttribute('x1', midX);
+  lineToR.setAttribute('y1', midY);
+  lineToR.setAttribute('x2', pR.x);
+  lineToR.setAttribute('y2', pR.y);
+  lineToR.setAttribute('stroke', colR);
+  lineToR.setAttribute('stroke-width', '3');
+  layer.appendChild(lineToR);
+
+  [ { p: pA, c: colA }, { p: pB, c: colB }, { p: pR, c: colR } ].forEach(item => {
+    const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    dot.setAttribute('cx', item.p.x);
+    dot.setAttribute('cy', item.p.y);
+    dot.setAttribute('r', '6');
+    dot.setAttribute('fill', item.c);
+    dot.setAttribute('stroke', '#ffffff');
+    dot.setAttribute('stroke-width', '2');
+    layer.appendChild(dot);
+  });
+}
+
+// Funciones de generación al azar
+function pickRandom(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function randomizeAll() {
+  document.getElementById('select-A').value = pickRandom(CONNECTORS).id;
+  document.getElementById('select-M').value = pickRandom(CONNECTORS).id;
+  document.getElementById('select-B').value = pickRandom(CONNECTORS).id;
+  updateSimulation();
+}
+
+function randomizeDiagonals() {
+  const diags = CONNECTORS.filter(c => c.zone.startsWith('diag'));
+  const ops = CONNECTORS.filter(c => c.zone.startsWith('diag') || c.zone === 'cross_v');
+  document.getElementById('select-A').value = pickRandom(diags).id;
+  document.getElementById('select-M').value = pickRandom(ops).id;
+  document.getElementById('select-B').value = pickRandom(diags).id;
+  updateSimulation();
+}
+
+function randomizeMirror() {
+  const diags = CONNECTORS.filter(c => c.zone.startsWith('diag'));
+  const a = pickRandom(diags);
+  const mirrorSector = (8 - a.sector) % 8;
+  const candidates = CONNECTORS.filter(c => c.sector === mirrorSector);
+  const b = pickRandom(candidates);
+  const ops = CONNECTORS.filter(c => ['AND', 'OR', 'IFF', 'XOR', 'IMP', 'REP'].includes(c.id));
+  document.getElementById('select-A').value = a.id;
+  document.getElementById('select-M').value = pickRandom(ops).id;
+  document.getElementById('select-B').value = b.id;
+  updateSimulation();
+}
+
+// Inicialización
+window.addEventListener('DOMContentLoaded', () => {
+  buildAtanorSVG();
+  populateSelects();
+  updateSimulation();
+});
+</script>
+</body>
+</html>

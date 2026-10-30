@@ -1,0 +1,42 @@
+{
+  "formato": "atanor-circulos",
+  "version": 1,
+  "descripcion": "Círculos del libro El Método Ícaro. anguloInicial: grados en sentido horario desde el norte (arriba) donde va la primera sombra; las demás siguen en sentido horario. En cada sombra solo se dibuja el texto antes de \":\"; lo demás es su significado.",
+  "circulos": [
+    {
+      "nombre": "Pág. 48 · Icosíada (Álef a Tav)",
+      "estilo": "normal",
+      "textoRecto": true,
+      "anillos": [
+        {
+          "radio": 230,
+          "anguloInicial": 188.181818,
+          "sombras": [
+            "א: Álef",
+            "ב: Bet",
+            "ג: Guímel",
+            "ד: Dálet",
+            "ה: He",
+            "ו: Vav",
+            "ז: Zain",
+            "ח: Jet",
+            "ט: Tet",
+            "י: Yod",
+            "כ: Kaf",
+            "ל: Lámed",
+            "מ: Mem",
+            "נ: Nun",
+            "ס: Sámej",
+            "ע: Ayin",
+            "פ: Pe",
+            "צ: Tsadi",
+            "ק: Kuf",
+            "ר: Resh",
+            "ש: Shin",
+            "ת: Tav"
+          ]
+        }
+      ]
+    }
+  ]
+}

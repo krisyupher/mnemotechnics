@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Papiro Mágico & Atanor - Motor Unificado</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Manufacturing+Consent&display=swap');
+
+        :root {
+            --bg-color: #121212;
+            --panel-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --border-color: #444;
+            --accent: #6b7280;
+            --glow: rgba(255, 255, 255, 0.1);
+            --font-magical: 'Cambria Math', 'Cambria', serif;
+        }
+
+        .light-theme {
+            --bg-color: #f4f1ea;
+            --panel-bg: #e8e4d9;
+            --text-color: #2c2c2c;
+            --border-color: #8c8c8c;
+            --accent: #a39b8a;
+            --glow: rgba(0, 0, 0, 0.1);
+        }
+
+        * { box-sizing: border-box; transition: background-color 0.3s, color 0.3s; }
+
+        body, html {
+            margin: 0; padding: 0; height: 100%;
+            background-color: var(--bg-color); color: var(--text-color);
+            overflow: hidden; display: flex; flex-direction: column;
+            font-family: var(--font-magical);
+        }
+
+        .font-cambria { --font-magical: 'Cambria Math', 'Cambria', serif; font-family: var(--font-magical); }
+        .font-times { --font-magical: 'Times New Roman', Times, serif; font-family: var(--font-magical); }
+        .font-medieval { --font-magical: 'Manufacturing Consent', cursive; font-family: var(--font-magical); }
+
+        /* Interfaz Base */
+        header {
+            background-color: var(--panel-bg); padding: 10px 20px;
+            border-bottom: 2px solid var(--border-color);
+            display: flex; gap: 12px; align-items: center;
+            box-shadow: 0 4px 15px var(--glow); z-index: 10; flex-wrap: wrap;
+        }
+
+        button, select, input {
+            background-color: var(--bg-color); color: var(--text-color);
+            border: 1px solid var(--border-color); padding: 5px 10px;
+            cursor: pointer; border-radius: 4px; font-family: var(--font-magical);
+        }
+        button:hover { background-color: var(--border-color); }
+        input[type="range"] { padding: 0; cursor: ew-resize; }
+
+        .main-container { display: flex; flex: 1; overflow: hidden; }
+
+        /* Lienzo Mixto */
+        #canvas-container {
+            flex: 1; position: relative; overflow: hidden;
+            background: radial-gradient(circle, var(--bg-color) 40%, var(--panel-bg) 100%);
+            cursor: crosshair; user-select: none;
+        }
+        
+        #lienzo { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+        
+        #board {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            transform-origin: 0 0; z-index: 2; pointer-events: none;
+        }
+
+        /* Panel Lateral (Input + Resultados) */
+        #sidebar {
+            width: 380px; background-color: var(--panel-bg);
+            border-left: 2px solid var(--border-color);
+            display: flex; flex-direction: column; box-shadow: -4px 0 15px var(--glow); z-index: 5;
+        }
+
+        .sidebar-tabs { display: flex; border-bottom: 1px solid var(--border-color); background-color: var(--bg-color); }
+        .tab-btn { flex: 1; padding: 10px; border: none; border-radius: 0; background: transparent; font-weight: bold; font-size: 13px; }
+        .tab-btn.active { background-color: var(--panel-bg); border-bottom: 2px solid var(--accent); }
+
+        .tab-content { display: none; flex-direction: column; flex: 1; overflow-y: auto; }
+        .tab-content.active { display: flex; }
+
+        .input-area { padding: 15px; border-bottom: 1px solid var(--border-color); }
+        textarea { width: 100%; height: 70px; resize: vertical; margin-bottom: 10px; font-size: 15px; }
+        .controls-row { display: flex; justify-content: space-between; gap: 5px; }
+
+        #results-panel, #comb-results-panel { flex: 1; overflow-y: auto; padding: 10px; }
+
+        .comb-form { display: flex; flex-direction: column; gap: 10px; }
+        .comb-form label { font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
+        .comb-form input[type="number"], .comb-form select { width: 180px; }
+
+        .gematria-block, .comb-group-block {
+            border: 1px solid var(--border-color); background-color: var(--bg-color);
+            margin-bottom: 15px; padding: 10px; border-radius: 5px; box-shadow: 0 2px 5px var(--glow);
+        }
+        .gematria-block { cursor: pointer; pointer-events: auto; }
+        .gematria-block:hover { border-color: var(--accent); }
+
+        .block-controls { display: flex; justify-content: flex-end; gap: 5px; margin-bottom: 5px; }
+        .block-controls button { padding: 2px 8px; font-size: 12px; }
+
+        .words-container { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; }
+        .word-group { display: flex; flex-direction: column; align-items: center; }
+        .word-text { font-size: 18px; font-weight: bold; }
+        .word-num { font-size: 14px; border-top: 1px solid var(--text-color); width: 100%; text-align: center; margin-top: 2px; }
+        .total-group { margin-top: 15px; text-align: center; font-size: 20px; border-top: 2px double var(--border-color); padding-top: 5px; }
+
+        .comb-length-header {
+            font-weight: bold; border-bottom: 1px solid var(--border-color); margin-bottom: 8px;
+            padding-bottom: 5px; font-size: 14px; color: var(--accent); display: flex;
+            justify-content: space-between; align-items: center; cursor: pointer; user-select: none;
+        }
+        .comb-length-header:hover { color: var(--text-color); }
+        .toggle-btn { background: transparent; border: none; font-size: 14px; padding: 0 5px; cursor: pointer; color: var(--text-color); }
+        .comb-chips-container { display: flex; flex-wrap: wrap; gap: 6px; }
+        .comb-chips-container.collapsed { display: none; }
+        .comb-chip {
+            background-color: var(--panel-bg); border: 1px solid var(--border-color);
+            padding: 3px 8px; border-radius: 3px; font-size: 14px; cursor: pointer; user-select: none;
+        }
+        .comb-chip:hover { border-color: var(--accent); background-color: var(--border-color); }
+
+        /* Elementos del Lienzo (DOM) */
+        .board-item {
+            position: absolute; user-select: none; display: flex; flex-direction: column; align-items: center;
+            pointer-events: auto;
+        }
+        .board-item .controls {
+            display: none; position: absolute; top: -30px; background: var(--panel-bg);
+            border: 1px solid var(--border-color); border-radius: 4px; padding: 2px; white-space: nowrap;
+        }
+        .board-item.selected { outline: 2px dashed var(--accent); background: rgba(100,100,100,0.1); border-radius: 5px; }
+        .board-item.selected .controls { display: flex; gap: 5px; }
+
+        /* Panel Flotante de Dibujo */
+        #panel-dibujo {
+            display: none; position: absolute; top: 70px; left: 20px; background: var(--panel-bg);
+            border: 2px solid var(--accent); border-radius: 5px; z-index: 50; width: 200px;
+            box-shadow: 0 4px 15px var(--glow); font-family: sans-serif;
+        }
+        #panel-dibujo-header {
+            background: var(--border-color); padding: 8px; cursor: move; display: flex;
+            justify-content: space-between; align-items: center; font-size: 13px; font-weight: bold;
+        }
+        .herr-btn { background: var(--bg-color); color: var(--text-color); border: 1px solid var(--border-color); padding: 5px; cursor: pointer; text-align: left; }
+        .herr-btn.active { background: var(--text-color); color: var(--bg-color); font-weight: bold; }
+
+        /* Modales */
+        #shape-modal, #modal-db {
+            display: none; position: absolute; top: 10%; left: 10%; background: var(--panel-bg);
+            border: 1px solid var(--border-color); padding: 15px; box-shadow: 0 4px 20px var(--glow); z-index: 100;
+        }
+        #modal-db { width: 80%; height: 80%; flex-direction: column; }
+        .modal-header { padding-bottom: 10px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
+        .modal-body { overflow-y: auto; flex-grow: 1; padding-top: 15px; }
+        .tabs { display: flex; gap: 5px; margin-bottom: 15px; flex-wrap: wrap; }
+        .tab { padding: 8px 12px; background: var(--bg-color); border: 1px solid var(--border-color); cursor: pointer; font-size: 0.9em;}
+        .tab.active { background: var(--text-color); color: var(--bg-color); font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 15px; font-family: sans-serif; }
+        th, td { border: 1px solid var(--border-color); padding: 5px; text-align: left; font-size: 13px;}
+        th { background: var(--bg-color); text-transform: uppercase; }
+        td input { width: 100%; margin: 0; border: none; background: transparent; color: var(--text-color); }
+        td input:focus { background: rgba(128,128,128,0.2); outline: none; }
+        
+        .prop-section { display: flex; flex-direction: column; gap: 8px; margin-bottom: 15px; background: var(--bg-color); padding: 10px; border: 1px solid var(--border-color); border-radius: 5px;}
+        .fila-anillo { display: flex; flex-direction: column; background: rgba(0,0,0,0.2); padding: 8px; margin-bottom: 8px; border: 1px solid var(--border-color); border-radius: 4px;}
+        .btn-small { padding: 2px 6px; font-size: 11px; }
+    </style>
+</head>
+<body class="font-cambria">
+
+    <header>
+        <span style="font-size: 18px;">🔮 Papiro Mágico & Atanor</span>
+        <button onclick="toggleTheme()">Tema Claro/Oscuro</button>
+        <select id="font-selector" onchange="changeFont()">
+            <option value="font-cambria">Cambria Math</option>
+            <option value="font-times">Times New Roman</option>
+            <option value="font-medieval">Gótica Medieval</option>
+        </select>
+        <button onclick="document.getElementById('panel-dibujo').style.display='block'">🎨 Panel de Dibujo</button>
+        <button onclick="openShapeCreator()">+ Figura Geométrica</button>
+        <button onclick="takeScreenshot()">📷 Capturar Pizarrón</button>
+    </header>
+
+    <!-- PANEL FLOTANTE DE DIBUJO -->
+    <div id="panel-dibujo">
+        <div id="panel-dibujo-header">
+            <span>🎨 Herramientas</span>
+            <div>
+                <button onclick="document.getElementById('panel-dibujo-content').style.display = document.getElementById('panel-dibujo-content').style.display==='none'?'flex':'none'" style="padding:2px 5px; font-size:10px;">_</button>
+                <button onclick="document.getElementById('panel-dibujo').style.display='none'" style="padding:2px 5px; font-size:10px; background:#822; color:#fff;">X</button>
+            </div>
+        </div>
+        <div id="panel-dibujo-content" style="padding:10px; display:flex; flex-direction:column; gap:5px;">
+            <div style="display:flex; gap:5px; margin-bottom:5px;">
+                <input type="color" id="dibujo-color" value="#ffb74d" style="flex:1; height:30px; padding:0;">
+                <input type="number" id="dibujo-grosor" value="2" min="1" max="50" style="width:60px;" title="Grosor">
+            </div>
+            <button id="btn-herr-cursor" class="herr-btn active" onclick="setModoHerramienta('cursor')">👆 Cursor / Interacción</button>
+            <button id="btn-herr-seleccionar" class="herr-btn" onclick="setModoHerramienta('seleccionar')">🎯 Editar / Mover</button>
+            <button id="btn-herr-lapiz" class="herr-btn" onclick="setModoHerramienta('lapiz')">✏️ Lápiz Libre</button>
+            <button id="btn-herr-linea" class="herr-btn" onclick="setModoHerramienta('linea')">📏 Línea Recta</button>
+            <button id="btn-herr-circulo" class="herr-btn" onclick="setModoHerramienta('circulo')">⭕ Círculo Vacío</button>
+            <button id="btn-herr-texto" class="herr-btn" onclick="setModoHerramienta('texto')">🔤 Escribir Texto</button>
+            <hr style="border-color:var(--border-color); width:100%;">
+            <button id="btn-herr-borrador" class="herr-btn" onclick="setModoHerramienta('borrador')" style="color:#d32f2f;">🧹 Borrador Continuo</button>
+        </div>
+    </div>
+
+    <!-- CREADOR DE FIGURAS -->
+    <div id="shape-modal">
+        <h4>Creador de Geometrías</h4>
+        <label style="display:block; margin-bottom:10px;">Lados: <input type="range" id="shape-sides" min="3" max="12" value="3" oninput="document.getElementById('sides-val').innerText=this.value"><span id="sides-val" style="margin-left:10px;">3</span></label>
+        <label style="display:block; margin-bottom:15px;">Tamaño (Radio): <input type="range" id="shape-size" min="50" max="300" value="100"></label>
+        <button onclick="addShapeToBoard()" style="background:#4a6a4a;">Insertar al Lienzo</button>
+        <button onclick="closeShapeCreator()">Cancelar</button>
+    </div>
+
+    <!-- MÓDULO BASE DE DATOS (ATANOR) -->
+    <div id="modal-db">
+        <div class="modal-header">
+            <h2>Módulo de Tablas (Bases de Datos Atanor)</h2>
+            <button onclick="cerrarModalDB()" style="background: #2a4a2a;">Guardar y Cerrar</button>
+        </div>
+        <div class="modal-body">
+            <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 15px; background: var(--bg-color); padding: 10px; border: 1px solid var(--border-color);">
+                <label style="margin:0;">Crear Magnitud de Círculo:</label>
+                <input type="number" id="db-nuevo-tamano" placeholder="Ej: 30" style="width: 100px; margin:0;" min="1">
+                <button onclick="crearNuevaTablaDB()" style="margin:0; background: #3a5a7a;">Crear Tabla</button>
+            </div>
+            <div class="tabs" id="db-tabs"></div>
+            <div id="db-content"></div>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div id="canvas-container">
+            <canvas id="lienzo"></canvas>
+            <div id="board"></div>
+        </div>
+
+        <div id="sidebar">
+            <div class="sidebar-tabs">
+                <button class="tab-btn active" onclick="switchTab('calculator-tab')">Calculadora</button>
+                <button class="tab-btn" onclick="switchTab('combinations-tab')">Combinatorio</button>
+                <button class="tab-btn" onclick="switchTab('canvas-tab')">Lienzo Atanor</button>
+            </div>
+
+            <!-- PESTAÑA 1: CALCULADORA REGULAR -->
+            <div id="calculator-tab" class="tab-content active">
+                <div class="input-area">
+                    <textarea id="text-input" placeholder="Escribe aquí... (Presiona Enter para calcular)"></textarea>
+                    <div class="controls-row">
+                        <select id="lang-selector">
+                            <option value="ES">Alfabeto Mágico (Latino)</option>
+                            <option value="HE">Hebreo (Gematría)</option>
+                            <option value="GR">Griego (Isopsefía)</option>
+                        </select>
+                        <button onclick="calculate()">Calcular</button>
+                    </div>
+                    <small style="display:block; margin-top:10px; font-size:11px; opacity:0.8;">
+                        * Clic en el resultado = Copiar al Pizarrón.<br>
+                        * En el pizarrón: Clic Izquierdo en el bloque para arrastrarlo.
+                    </small>
+                </div>
+                <div id="results-panel"></div>
+            </div>
+
+            <!-- PESTAÑA 2: BUSCADOR COMBINATORIO -->
+            <div id="combinations-tab" class="tab-content">
+                <div class="input-area">
+                    <div class="comb-form">
+                        <label>Sistema:
+                            <select id="comb-lang-selector" onchange="toggleVowelFilterVisibility()">
+                                <option value="ES">Alfabeto Mágico (Latino)</option>
+                                <option value="HE">Hebreo (Gematría)</option>
+                                <option value="GR">Griego (Isopsefía)</option>
+                            </select>
+                        </label>
+                        <label>Valor Objetivo: <input type="number" id="comb-target-val" min="1" value="18"></label>
+                        <label>Mín Letras: <input type="number" id="comb-min-len" min="1" max="15" value="1"></label>
+                        <label>Máx Letras: <input type="number" id="comb-max-len" min="1" max="15" value="4"></label>
+                        <label id="vowel-ratio-label">Filtro Vocales:
+                            <select id="comb-vowel-ratio">
+                                <option value="NONE">Sin filtro</option>
+                                <option value="MIN_1">Al menos 1 vocal</option>
+                                <option value="1:1">1:1 (Vocal:Consonante)</option>
+                                <option value="1:2">1:2 (Vocal:Consonante)</option>
+                            </select>
+                        </label>
+                        <button onclick="findCombinations()">Buscar</button>
+                    </div>
+                </div>
+                <div id="comb-results-panel"></div>
+            </div>
+
+            <!-- PESTAÑA 3: LIENZO ATANOR (CREACIÓN Y PROPIEDADES) -->
+            <div id="canvas-tab" class="tab-content">
+                <div class="input-area" id="panel-creacion">
+                    <button onclick="abrirModalDB()" style="width:100%; margin-bottom: 15px; background:var(--bg-color);">📋 Editor de Tablas Global</button>
+                    <label style="font-weight:bold; margin-bottom:5px; display:block;">Insertar Círculo de Gematría:</label>
+                    <div style="display:flex; gap:5px; margin-bottom:10px;">
+                        <select id="sel-tamano-crear" style="flex:1;"></select>
+                        <button onclick="crearCirculo()" style="background:#3a5a7a;">Insertar</button>
+                    </div>
+                    <small style="opacity:0.8; font-size:11px; display:block; margin-top:15px;">
+                        * Selecciona el círculo con la herramienta "Editar/Mover" (🎯) para ver sus propiedades, añadir anillos y elegir su idioma de gematría.
+                    </small>
+                </div>
+                <div id="panel-propiedades" style="padding:15px; display:none;"></div>
+                
+                <div style="padding:15px; font-size:11px; opacity:0.6; border-top: 1px solid var(--border-color);">
+                    <b>Controles Globales Lienzo:</b><br>
+                    - <i>Clic Der (Fondo):</i> Mover cámara.<br>
+                    - <i>Rueda:</i> Zoom general.<br>
+                    - <i>Doble Clic (Símbolo):</i> Girar anillo al norte.
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. DICCIONARIOS Y LÓGICA GEMATRÍA NÚCLEO
+        // ==========================================
+        const valEspanol = { 'A':1, 'B':2, 'C':3, 'D':4, 'E':5, 'F':6, 'G':7, 'H':8, 'I':9, 'J':1, 'K':2, 'L':3, 'M':4, 'N':5, 'O':6, 'P':7, 'Q':8, 'R':9, 'S':1, 'T':2, 'U':3, 'V':4, 'W':5, 'X':6, 'Y':7, 'Z':8, 'Θ':9, 'Ψ':1 };
+        const valHebreo = {'א':1, 'ב':2, 'ג':3, 'ד':4, 'ה':5, 'ו':6, 'ז':7, 'ח':8, 'ט':9, 'י':10, 'כ':20, 'ך':20, 'ל':30, 'מ':40, 'ם':40, 'נ':50, 'ן':50, 'ס':60, 'ע':70, 'פ':80, 'ף':80, 'צ':90, 'ץ':90, 'ק':100, 'ר':200, 'ש':300, 'ת':400};
+        const valGriego = {'Α':1, 'Β':2, 'Γ':3, 'Δ':4, 'Ε':5, 'Ζ':7, 'Η':8, 'Θ':9, 'Ι':10, 'Κ':20, 'Λ':30, 'Μ':40, 'Ν':50, 'Ξ':60, 'Ο':70, 'Π':80, 'Ρ':100, 'Σ':200, 'ς':200, 'Τ':300, 'Υ':400, 'Φ':500, 'Χ':600, 'Ψ':700, 'Ω':800};
+
+        function calcularGematria(texto, lang) {
+            if(!texto) return 0;
+            let sum = 0;
+            let textToParse = texto.toUpperCase();
+            if (lang === 'ES') textToParse = textToParse.replace(/MN/g, 'Θ').replace(/Ñ/g, 'Ψ');
+            for (let char of textToParse) {
+                let c = (lang === 'ES' || lang === 'GR') ? char.toUpperCase() : char;
+                if (char === 'ς' && lang === 'GR') c = 'ς'; 
+                let val = 0;
+                if (lang === 'ES') val = valEspanol[c] || 0;
+                if (lang === 'HE') val = valHebreo[c] || 0;
+                if (lang === 'GR') val = valGriego[c] || 0;
+                sum += val;
+            }
+            return sum;
+        }
+
+        // ==========================================
+        // 2. INTERFAZ PAPIRO (TABS, THEME, INPUTS)
+        // ==========================================
+        function toggleTheme() { document.body.classList.toggle('light-theme'); dibujar(); }
+        function changeFont() {
+            let font = document.getElementById('font-selector').value;
+            document.body.className = font + (document.body.classList.contains('light-theme') ? ' light-theme' : '');
+            dibujar();
+        }
+        
+        // FIX CRÍTICO: Se corrigió el bucle infinito al cambiar de pestaña
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            if (tabId === 'calculator-tab') document.querySelectorAll('.tab-btn')[0].classList.add('active');
+            else if (tabId === 'combinations-tab') document.querySelectorAll('.tab-btn')[1].classList.add('active');
+            else document.querySelectorAll('.tab-btn')[2].classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        document.getElementById('text-input').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); calculate(); }
+        });
+
+        function calculate() {
+            let input = document.getElementById('text-input').value.trim();
+            if (!input) return;
+            let lang = document.getElementById('lang-selector').value;
+            let words = input.split(/\s+/);
+            let resultData = { originalText: input, lang: lang, blocks: [], total: 0 };
+
+            words.forEach(word => {
+                let sum = calcularGematria(word, lang);
+                resultData.blocks.push({ word: word, sum: sum });
+                resultData.total += sum;
+            });
+            addResultToPanel(resultData);
+        }
+
+        let resultCounter = 0;
+        function addResultToPanel(data) {
+            let panel = document.getElementById('results-panel');
+            let div = document.createElement('div');
+            div.className = 'gematria-block'; div.id = `result-${resultCounter++}`;
+            
+            let html = `<div class="block-controls"><button onclick="this.closest('.gematria-block').remove(); event.stopPropagation();">X</button></div>
+                        <div class="words-container" onclick="addToBoard(this)">`;
+            data.blocks.forEach(b => { html += `<div class="word-group"><span class="word-text">${b.word}</span><span class="word-num">${b.sum}</span></div>`; });
+            html += `</div><div class="total-group" onclick="addToBoard(this.previousElementSibling)">Total: <b>${data.total}</b></div>`;
+            div.innerHTML = html; panel.prepend(div);
+        }
+
+        // ==========================================
+        // 3. BASE DE DATOS ATANOR
+        // ==========================================
+        let db = {}; let dbTamanoActual = null;
+        function inicializarDB() {
+            let stored = localStorage.getItem('atanor_db');
+            if(stored) { try { db = JSON.parse(stored); } catch(e) { console.error(e); } } 
+            else { db = { 3: [{ nombre: "Tria Prima", sombras: ["Azufre", "Sal", "Mercurio"] }], 4: [{ nombre: "Elementos", sombras: ["Fuego", "Agua", "Aire", "Tierra"] }] }; guardarDB(); }
+            actualizarSelectoresTamano();
+        }
+        function guardarDB() { localStorage.setItem('atanor_db', JSON.stringify(db)); actualizarSelectoresTamano(); }
+        function obtenerTamanosDisponibles() { return Object.keys(db).map(Number).sort((a,b) => a - b); }
+        function actualizarSelectoresTamano() {
+            let ops = obtenerTamanosDisponibles().map(s => `<option value="${s}">Círculo de ${s}</option>`).join('');
+            if(document.getElementById('sel-tamano-crear')) document.getElementById('sel-tamano-crear').innerHTML = ops;
+            if(document.getElementById('prop-sel-tamano')) document.getElementById('prop-sel-tamano').innerHTML = ops + '<option value="custom">Secuencia Libre</option>';
+        }
+
+        function abrirModalDB() {
+            document.getElementById('modal-db').style.display = 'flex';
+            let tams = obtenerTamanosDisponibles();
+            if(tams.length > 0 && !db[dbTamanoActual]) dbTamanoActual = tams[0];
+            renderizarPestañasDB(); renderizarTablaDB();
+        }
+        function cerrarModalDB() { document.getElementById('modal-db').style.display = 'none'; actualizarPanelPropiedades(); dibujar(); }
+        
+        function renderizarPestañasDB() {
+            document.getElementById('db-tabs').innerHTML = obtenerTamanosDisponibles().map(s => 
+                `<div class="tab ${s === dbTamanoActual ? 'active' : ''}" onclick="dbTamanoActual=${s}; renderizarPestañasDB(); renderizarTablaDB();">Tabla de ${s}</div>`
+            ).join('');
+        }
+        function crearNuevaTablaDB() {
+            let t = parseInt(document.getElementById('db-nuevo-tamano').value);
+            if(t > 0 && !db[t]) { db[t] = []; dbTamanoActual = t; guardarDB(); renderizarPestañasDB(); renderizarTablaDB(); document.getElementById('db-nuevo-tamano').value = ''; }
+        }
+        function renderizarTablaDB() {
+            if(!dbTamanoActual || !db[dbTamanoActual]) return;
+            let html = `<table><thead><tr><th style="width:60px;">Orden</th><th>Nombre Categoría</th>
+                        ${Array.from({length: dbTamanoActual}, (_, i) => `<th>Dato ${i+1}</th>`).join('')}<th>Acción</th></tr></thead><tbody>`;
+            db[dbTamanoActual].forEach((f, fIdx) => {
+                html += `<tr><td><button class="btn-small" onclick="moverFilaDB(${fIdx}, -1)">▲</button><button class="btn-small" onclick="moverFilaDB(${fIdx}, 1)">▼</button></td>
+                             <td><input type="text" value="${f.nombre}" onchange="actualizarDB(${fIdx}, -1, this.value)"></td>
+                             ${Array.from({length: dbTamanoActual}, (_, sIdx) => `<td><input type="text" value="${f.sombras[sIdx] || ''}" onchange="actualizarDB(${fIdx}, ${sIdx}, this.value)"></td>`).join('')}
+                             <td><button class="btn-small" style="background:#822; color:#fff;" onclick="borrarFilaDB(${fIdx})">X</button></td></tr>`;
+            });
+            html += `</tbody></table><button onclick="nuevaFilaDB()">+ Añadir Categoría (Tabla de ${dbTamanoActual})</button>`;
+            document.getElementById('db-content').innerHTML = html;
+        }
+        function actualizarDB(fIdx, sIdx, val) { if(sIdx === -1) db[dbTamanoActual][fIdx].nombre = val; else db[dbTamanoActual][fIdx].sombras[sIdx] = val; guardarDB(); }
+        function nuevaFilaDB() { db[dbTamanoActual].push({ nombre: "Nueva", sombras: Array(dbTamanoActual).fill("?") }); guardarDB(); renderizarTablaDB(); }
+        function borrarFilaDB(idx) { db[dbTamanoActual].splice(idx, 1); guardarDB(); renderizarTablaDB(); }
+        function moverFilaDB(idx, dir) {
+            let t = db[dbTamanoActual]; let nIdx = idx + dir;
+            if(nIdx >= 0 && nIdx < t.length) { let temp = t[idx]; t[idx] = t[nIdx]; t[nIdx] = temp; guardarDB(); renderizarTablaDB(); }
+        }
+
+        // ==========================================
+        // 4. MOTOR UNIFICADO DE LIENZO (CANVAS + DOM)
+        // ==========================================
+        const container = document.getElementById('canvas-container');
+        const board = document.getElementById('board');
+        const canvas = document.getElementById('lienzo');
+        const ctx = canvas.getContext('2d');
+
+        let cam = { x: 0, y: 0, zoom: 1 };
+        let circulos = []; let formas = []; let dibujosLibres = [];
+        let animaciones = [];
+
+        // Interacciones
+        let isPanning = false, isDraggingDOM = false;
+        let startMouseX = 0, startMouseY = 0;
+        let activeDOMItem = null;
+        let moviendoObjeto = null; let girandoAnillo = null;
+        let seleccion = { tipo: null, obj: null };
+        
+        let modoHerramienta = 'cursor';
+        let dibujoLibreActual = null;
+        let posRatonMundo = { x: 0, y: 0 };
+
+        function ajustarCanvas() {
+            canvas.width = container.clientWidth; canvas.height = container.clientHeight;
+            if(cam.x === 0 && circulos.length === 0) { cam.x = canvas.width/2; cam.y = canvas.height/2; }
+            board.style.transform = `translate(${cam.x}px, ${cam.y}px) scale(${cam.zoom})`;
+            dibujar();
+        }
+        window.addEventListener('resize', ajustarCanvas);
+
+        // DRAG PANEL DIBUJO
+        let headerDib = document.getElementById('panel-dibujo-header'); let isDraggingPanel = false, offX=0, offY=0;
+        headerDib.addEventListener('mousedown', e => { isDraggingPanel = true; let rect = document.getElementById('panel-dibujo').getBoundingClientRect(); offX = e.clientX - rect.left; offY = e.clientY - rect.top; });
+        window.addEventListener('mousemove', e => { if(isDraggingPanel){ document.getElementById('panel-dibujo').style.left = (e.clientX - offX)+'px'; document.getElementById('panel-dibujo').style.top = (e.clientY - offY)+'px'; }});
+        window.addEventListener('mouseup', () => isDraggingPanel = false);
+
+        function setModoHerramienta(modo) {
+            modoHerramienta = modo;
+            document.querySelectorAll('.herr-btn').forEach(b => b.classList.remove('active'));
+            if(document.getElementById('btn-herr-' + modo)) document.getElementById('btn-herr-' + modo).classList.add('active');
+            container.style.cursor = (modo === 'borrador') ? 'crosshair' : (['cursor','seleccionar'].includes(modo) ? 'default' : 'crosshair');
+            seleccionar(null, null);
+        }
+
+        // CONTROL DE RATÓN
+        container.addEventListener('wheel', e => {
+            e.preventDefault(); const rect = container.getBoundingClientRect();
+            const mx = e.clientX - rect.left; const my = e.clientY - rect.top;
+            const factor = e.deltaY > 0 ? 0.9 : 1.1;
+            const newZoom = Math.max(0.1, Math.min(5, cam.zoom * factor));
+            cam.x -= (mx - cam.x) * ((newZoom - cam.zoom) / cam.zoom);
+            cam.y -= (my - cam.y) * ((newZoom - cam.zoom) / cam.zoom);
+            cam.zoom = newZoom;
+            board.style.transform = `translate(${cam.x}px, ${cam.y}px) scale(${cam.zoom})`;
+            dibujar();
+        });
+
+        function getWorldPos(e) {
+            let rect = container.getBoundingClientRect();
+            return { x: (e.clientX - rect.left - cam.x)/cam.zoom, y: (e.clientY - rect.top - cam.y)/cam.zoom };
+        }
+
+        container.addEventListener('mousedown', e => {
+            posRatonMundo = getWorldPos(e);
+            startMouseX = e.clientX; startMouseY = e.clientY;
+
+            // 1. Prioridad: DOM Items (Gematría)
+            let domItem = e.target.closest('.board-item');
+            if (domItem) {
+                if (e.button === 0 || e.button === 2) {
+                    isDraggingDOM = true; activeDOMItem = domItem;
+                    document.querySelectorAll('.board-item').forEach(el => el.classList.remove('selected'));
+                    domItem.classList.add('selected'); seleccionar(null, null);
+                } return; 
+            }
+            document.querySelectorAll('.board-item').forEach(el => el.classList.remove('selected'));
+
+            // 2. Clic Derecho -> Mover Cámara o Mover Objetos
+            if(e.button === 2) {
+                let t = detectarToque(posRatonMundo.x, posRatonMundo.y);
+                if(t && (t.tipo === 'centro_circulo' || t.tipo === 'centro_forma' || t.tipo === 'dibujo_libre')) moviendoObjeto = t;
+                else isPanning = true;
+                return;
+            }
+
+            // 3. Clic Izquierdo -> Herramientas Atanor
+            if(e.button === 0) {
+                if(modoHerramienta === 'cursor' || modoHerramienta === 'seleccionar') {
+                    let t = detectarToque(posRatonMundo.x, posRatonMundo.y);
+                    if(t) {
+                        if(t.tipo === 'simbolo') girandoAnillo = { c: t.c, a: t.a, startAng: Math.atan2(posRatonMundo.y - t.c.y, posRatonMundo.x - t.c.x), startRot: t.a.rotacion };
+                        else if (t.tipo === 'centro_circulo') { seleccionar('circulo', t.c); if(modoHerramienta==='seleccionar') moviendoObjeto = t; }
+                        else if (t.tipo === 'centro_forma') { seleccionar('forma', t.f); if(modoHerramienta==='seleccionar') moviendoObjeto = t; }
+                        else if (t.tipo === 'dibujo_libre') { seleccionar('dibujo_libre', t.obj); if(modoHerramienta==='seleccionar') moviendoObjeto = t; }
+                    } else seleccionar(null, null);
+                } 
+                else if (modoHerramienta === 'borrador') { borrarEnPosicion(posRatonMundo.x, posRatonMundo.y); dibujar(); }
+                else if (modoHerramienta === 'texto') {
+                    let txt = prompt("Texto:");
+                    if(txt) { dibujosLibres.push({ id: Date.now(), tipo: 'texto', x: posRatonMundo.x, y: posRatonMundo.y, texto: txt, color: document.getElementById('dibujo-color').value, tamano: parseInt(document.getElementById('dibujo-grosor').value)*5 + 10, rotacion: 0, scale: 1, grosor: 2 }); dibujar(); }
+                } 
+                else if (['lapiz', 'linea', 'circulo'].includes(modoHerramienta)) {
+                    dibujoLibreActual = { id: Date.now(), tipo: modoHerramienta, x: posRatonMundo.x, y: posRatonMundo.y, color: document.getElementById('dibujo-color').value, grosor: parseInt(document.getElementById('dibujo-grosor').value), rotacion: 0, scale: 1, puntos: [], x2: 0, y2: 0, radio: 0 };
+                    if(modoHerramienta === 'lapiz') dibujoLibreActual.puntos.push({x:0, y:0});
+                    dibujosLibres.push(dibujoLibreActual);
+                }
+            }
+        });
+
+        window.addEventListener('mousemove', e => {
+            let prevWorld = { ...posRatonMundo };
+            posRatonMundo = getWorldPos(e);
+
+            if (isPanning) {
+                cam.x += e.clientX - startMouseX; cam.y += e.clientY - startMouseY;
+                startMouseX = e.clientX; startMouseY = e.clientY;
+                board.style.transform = `translate(${cam.x}px, ${cam.y}px) scale(${cam.zoom})`;
+                dibujar();
+            } 
+            else if (isDraggingDOM && activeDOMItem) {
+                let nx = parseFloat(activeDOMItem.dataset.x) + (e.clientX - startMouseX)/cam.zoom;
+                let ny = parseFloat(activeDOMItem.dataset.y) + (e.clientY - startMouseY)/cam.zoom;
+                activeDOMItem.dataset.x = nx; activeDOMItem.dataset.y = ny;
+                activeDOMItem.style.left = nx + 'px'; activeDOMItem.style.top = ny + 'px';
+                startMouseX = e.clientX; startMouseY = e.clientY;
+            }
+            else if (moviendoObjeto) {
+                let dx = posRatonMundo.x - prevWorld.x; let dy = posRatonMundo.y - prevWorld.y;
+                if(moviendoObjeto.tipo === 'centro_circulo') { moviendoObjeto.c.x += dx; moviendoObjeto.c.y += dy; }
+                else if(moviendoObjeto.tipo === 'centro_forma') { moviendoObjeto.f.x += dx; moviendoObjeto.f.y += dy; }
+                else if(moviendoObjeto.tipo === 'dibujo_libre') { moviendoObjeto.obj.x += dx; moviendoObjeto.obj.y += dy; }
+            }
+            else if (girandoAnillo) {
+                let cAng = Math.atan2(posRatonMundo.y - girandoAnillo.c.y, posRatonMundo.x - girandoAnillo.c.x);
+                girandoAnillo.a.rotacion = girandoAnillo.startRot + (cAng - girandoAnillo.startAng);
+            }
+            else if (e.buttons === 1) {
+                if(modoHerramienta === 'borrador') { borrarEnPosicion(posRatonMundo.x, posRatonMundo.y); dibujar(); }
+                else if(dibujoLibreActual) {
+                    if(dibujoLibreActual.tipo === 'lapiz') dibujoLibreActual.puntos.push({x: posRatonMundo.x - dibujoLibreActual.x, y: posRatonMundo.y - dibujoLibreActual.y});
+                    else if(dibujoLibreActual.tipo === 'linea') { dibujoLibreActual.x2 = posRatonMundo.x - dibujoLibreActual.x; dibujoLibreActual.y2 = posRatonMundo.y - dibujoLibreActual.y; }
+                    else if(dibujoLibreActual.tipo === 'circulo') dibujoLibreActual.radio = Math.hypot(posRatonMundo.x - dibujoLibreActual.x, posRatonMundo.y - dibujoLibreActual.y);
+                }
+            }
+        });
+
+        window.addEventListener('mouseup', e => { isPanning=false; isDraggingDOM=false; moviendoObjeto=null; girandoAnillo=null; dibujoLibreActual=null; });
+        container.addEventListener('contextmenu', e => e.preventDefault());
+
+        container.addEventListener('dblclick', e => {
+            if(e.button !== 0 || modoHerramienta !== 'cursor') return;
+            let t = detectarToque(getWorldPos(e).x, getWorldPos(e).y);
+            if(t && t.tipo === 'simbolo') {
+                let obj = (-Math.PI/2) - ((t.eIdx * 2 * Math.PI / t.a.size) - Math.PI/2);
+                let dist = (obj - t.a.rotacion) % (Math.PI*2);
+                if(dist > Math.PI) dist -= Math.PI*2; if(dist < -Math.PI) dist += Math.PI*2;
+                animaciones.push({ anillo: t.a, origen: t.a.rotacion, destino: t.a.rotacion + dist, progreso: 0 });
+            }
+        });
+
+        // ==========================================
+        // 5. LÓGICA DE ELEMENTOS (CÍRCULOS, FORMAS)
+        // ==========================================
+        function crearCirculo() {
+            let size = parseInt(document.getElementById('sel-tamano-crear').value);
+            let c = { id: Date.now(), x: (container.clientWidth/2 - cam.x)/cam.zoom, y: (container.clientHeight/2 - cam.y)/cam.zoom, tamanoFuente: 18, proporcionFuente: 1.0, lang: document.getElementById('lang-selector').value, anillos: [] };
+            circulos.push(c); añadirAnillo(c, size, 'db', ''); seleccionar('circulo', c);
+        }
+
+        function añadirAnillo(c, size, tipo, customStr) {
+            let rMax = 60; let count = 0;
+            c.anillos.forEach(a => { if(a.radio > rMax) rMax = a.radio; if(tipo==='db' && a.tipo==='db' && a.size===size) count++; });
+            let cIdx = (tipo==='db' && db[size]) ? count % Math.max(1, db[size].length) : 0;
+            c.anillos.push({ id: Date.now(), size: size, radio: c.anillos.length===0 ? 80 : rMax + 50, rotacion: 0, tipo: tipo, categoriaIndex: cIdx, customArr: tipo==='custom' ? customStr.split(',').map(s=>s.trim()) : [] });
+            actualizarPanelPropiedades();
+            dibujar();
+        }
+
+        function obtenerTextosAnillo(c, aIdx) {
+            let a = c.anillos[aIdx];
+            if(a.tipo === 'custom') { 
+                let res = [...a.customArr]; while(res.length < a.size) res.push("?"); return res.slice(0, a.size); 
+            } 
+            else { 
+                let t = db[a.size] || []; 
+                if(t.length === 0) return Array.from({length: a.size}, (_,i)=>(i+1).toString()); 
+                // Fallback de seguridad por si se eliminó una categoría existente
+                let cat = t[a.categoriaIndex];
+                if(!cat) cat = t[0]; 
+                return cat ? cat.sombras : Array.from({length: a.size}, (_,i)=>(i+1).toString()); 
+            }
+        }
+
+        function openShapeCreator() { document.getElementById('shape-modal').style.display = 'block'; }
+        function closeShapeCreator() { document.getElementById('shape-modal').style.display = 'none'; }
+        function addShapeToBoard() {
+            let sides = parseInt(document.getElementById('shape-sides').value);
+            let size = parseInt(document.getElementById('shape-size').value);
+            let f = { id: Date.now(), lados: sides, x: (container.clientWidth/2 - cam.x)/cam.zoom, y: (container.clientHeight/2 - cam.y)/cam.zoom, radio: size/2, rotacion: 0, grosor: 2, color: document.getElementById('dibujo-color').value };
+            formas.push(f); seleccionar('forma', f); closeShapeCreator();
+        }
+
+        function addToBoard(element) {
+            let wordsContainer = element.classList.contains('words-container') ? element : element.previousElementSibling;
+            let totalElement = wordsContainer.nextElementSibling;
+            let cW = wordsContainer.cloneNode(true); cW.removeAttribute('onclick');
+            let cT = totalElement.cloneNode(true); cT.removeAttribute('onclick');
+            
+            let wrapper = document.createElement('div'); wrapper.className = 'board-item';
+            wrapper.dataset.x = (-cam.x + container.clientWidth/2)/cam.zoom - 50; wrapper.dataset.y = (-cam.y + container.clientHeight/2)/cam.zoom - 20;
+            wrapper.dataset.scale = 1; wrapper.style.left = wrapper.dataset.x + 'px'; wrapper.style.top = wrapper.dataset.y + 'px';
+            
+            let controls = document.createElement('div'); controls.className = 'controls';
+            controls.innerHTML = `<button onclick="let i=this.closest('.board-item'); let s=parseFloat(i.dataset.scale)-0.1; if(s>0.2){ i.dataset.scale=s; i.style.transform='scale('+s+')'; }">-</button><button onclick="let i=this.closest('.board-item'); let s=parseFloat(i.dataset.scale)+0.1; i.dataset.scale=s; i.style.transform='scale('+s+')';">+</button><button onclick="this.closest('.board-item').remove()">X</button>`;
+            
+            let contentDiv = document.createElement('div'); contentDiv.style.display = 'flex'; contentDiv.style.flexDirection = 'column'; contentDiv.style.alignItems = 'center';
+            contentDiv.appendChild(cW); contentDiv.appendChild(cT);
+            wrapper.appendChild(controls); wrapper.appendChild(contentDiv); board.appendChild(wrapper);
+        }
+
+        // ==========================================
+        // 6. RENDERIZADO Y HIT-TESTING
+        // ==========================================
+        function loop() {
+            for(let i=animaciones.length-1; i>=0; i--) {
+                let anim = animaciones[i]; anim.progreso += 0.05; 
+                if(anim.progreso >= 1) { anim.anillo.rotacion = anim.destino; animaciones.splice(i, 1); } 
+                else { let t = anim.progreso; let ease = t < .5 ? 2 * t * t : -1 + (4 - 2 * t) * t; anim.anillo.rotacion = anim.origen + (anim.destino - anim.origen) * ease; }
+            }
+            dibujar(); requestAnimationFrame(loop);
+        }
+
+        function dibujar() {
+            let isLight = document.body.classList.contains('light-theme');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            let colorLuz = isLight ? '#000000' : '#ffffff';
+            let colorSombra = isLight ? 'rgba(0,0,0,0.4)' : 'rgba(255,255,255,0.4)';
+            let colorFondoTexto = isLight ? 'rgba(255,255,255,0.9)' : 'rgba(10,10,15,0.9)';
+
+            ctx.save(); ctx.translate(cam.x, cam.y); ctx.scale(cam.zoom, cam.zoom);
+
+            // Figuras
+            formas.forEach(f => {
+                ctx.beginPath();
+                for(let i=0; i<f.lados; i++) {
+                    let a = f.rotacion + (i * 2 * Math.PI / f.lados) - Math.PI/2;
+                    let px = f.x + Math.cos(a) * f.radio; let py = f.y + Math.sin(a) * f.radio;
+                    if(i===0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+                }
+                ctx.closePath(); ctx.strokeStyle = f.color; ctx.lineWidth = f.grosor / cam.zoom; ctx.stroke();
+                ctx.fillStyle = (seleccion.obj === f) ? '#ffb74d' : colorSombra;
+                ctx.beginPath(); ctx.arc(f.x, f.y, 6/cam.zoom, 0, Math.PI*2); ctx.fill();
+            });
+
+            // Dibujos libres
+            dibujosLibres.forEach(d => {
+                ctx.save(); ctx.translate(d.x, d.y); ctx.rotate(d.rotacion); ctx.scale(d.scale, d.scale);
+                ctx.strokeStyle = d.color; ctx.fillStyle = d.color; ctx.lineWidth = d.grosor / cam.zoom / d.scale; 
+                if (seleccion.obj === d) { ctx.shadowColor = '#ffb74d'; ctx.shadowBlur = 10; }
+                if(d.tipo === 'lapiz') { ctx.beginPath(); d.puntos.forEach((p, i) => { if(i===0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); }); ctx.stroke(); } 
+                else if(d.tipo === 'linea') { ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(d.x2, d.y2); ctx.stroke(); } 
+                else if(d.tipo === 'circulo') { ctx.beginPath(); ctx.arc(0,0, d.radio, 0, Math.PI*2); ctx.stroke(); } 
+                else if(d.tipo === 'texto') { ctx.font = `${d.tamano/cam.zoom}px var(--font-magical)`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(d.texto, 0, 0); }
+                ctx.restore();
+            });
+
+            // Círculos y Gematría
+            circulos.forEach(c => {
+                ctx.fillStyle = (seleccion.obj === c) ? '#ffb74d' : colorLuz;
+                ctx.beginPath(); ctx.arc(c.x, c.y, 8/cam.zoom, 0, Math.PI*2); ctx.fill();
+
+                c.anillos.forEach((anillo, aIdx) => {
+                    ctx.beginPath(); ctx.arc(c.x, c.y, anillo.radio, 0, Math.PI*2);
+                    ctx.strokeStyle = colorSombra; ctx.lineWidth = 1 / cam.zoom; ctx.stroke();
+
+                    let textos = obtenerTextosAnillo(c, aIdx);
+                    let tamReal = (c.tamanoFuente * Math.pow(c.proporcionFuente, aIdx)) / cam.zoom;
+                    let valFont = tamReal * 0.65;
+                    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+
+                    for(let i=0; i<anillo.size; i++) {
+                        let txtCompleto = textos[i] || "?";
+                        let partes = txtCompleto.split(':');
+                        let txtVisual = partes[0].trim();
+                        let txtGema = partes.length > 1 && partes[1].trim() !== "" ? partes[1].trim() : txtVisual;
+                        let valGema = calcularGematria(txtGema, c.lang || 'ES');
+
+                        let a = anillo.rotacion + (i * 2 * Math.PI / anillo.size) - Math.PI/2;
+                        let px = c.x + Math.cos(a) * anillo.radio; let py = c.y + Math.sin(a) * anillo.radio;
+
+                        ctx.save(); ctx.translate(px, py); ctx.rotate(a + Math.PI/2);
+                        
+                        // Fondo
+                        ctx.fillStyle = colorFondoTexto;
+                        ctx.font = `bold ${tamReal}px var(--font-magical)`;
+                        let tw = Math.max(ctx.measureText(txtVisual).width, ctx.measureText(valGema.toString()).width * 0.65); 
+                        let pad = 4 / cam.zoom;
+                        ctx.fillRect(-tw/2 - pad, -tamReal/2 - pad, tw + (pad*2), tamReal + valFont + (pad*2));
+                        
+                        // Símbolo Principal
+                        ctx.fillStyle = colorLuz; ctx.fillText(txtVisual, 0, -valFont/2);
+                        // Gematría
+                        ctx.fillStyle = isLight ? '#d32f2f' : '#ffb74d';
+                        ctx.font = `bold ${valFont}px var(--font-magical)`;
+                        ctx.fillText(valGema, 0, tamReal/2);
+                        
+                        ctx.restore();
+                    }
+                });
+            });
+
+            ctx.restore();
+        }
+
+        function detectarToque(mx, my) {
+            let umb = 15 / cam.zoom;
+            // 1. Dibujos Libres
+            for(let i = dibujosLibres.length - 1; i >= 0; i--) {
+                let d = dibujosLibres[i]; let dx = mx - d.x; let dy = my - d.y;
+                let lX = (dx * Math.cos(-d.rotacion) - dy * Math.sin(-d.rotacion)) / d.scale;
+                let lY = (dx * Math.sin(-d.rotacion) + dy * Math.cos(-d.rotacion)) / d.scale;
+                let uL = umb / d.scale;
+                if (d.tipo === 'texto' && Math.abs(lX) < (d.texto.length * d.tamano * 0.4) && Math.abs(lY) < d.tamano) return { tipo: 'dibujo_libre', obj: d };
+                else if (d.tipo === 'circulo' && Math.abs(Math.hypot(lX, lY) - d.radio) < uL + (d.grosor/2)) return { tipo: 'dibujo_libre', obj: d };
+                else if (d.tipo === 'linea') {
+                    let l2 = d.x2*d.x2 + d.y2*d.y2; let t = l2===0 ? 0 : Math.max(0, Math.min(1, (lX*d.x2 + lY*d.y2)/l2));
+                    if(Math.hypot(lX - t*d.x2, lY - t*d.y2) < uL + (d.grosor/2)) return { tipo: 'dibujo_libre', obj: d };
+                } else if (d.tipo === 'lapiz') {
+                    for(let j=0; j<d.puntos.length; j+=2) if(Math.hypot(lX - d.puntos[j].x, lY - d.puntos[j].y) < uL + d.grosor) return { tipo: 'dibujo_libre', obj: d };
+                }
+            }
+            // 2. Formas Geométricas
+            for(let i=formas.length-1; i>=0; i--) if(Math.hypot(formas[i].x - mx, formas[i].y - my) < formas[i].radio + umb) return { tipo: 'centro_forma', f: formas[i] };
+            // 3. Círculos Atanor
+            for(let i=circulos.length-1; i>=0; i--) {
+                let c = circulos[i]; if(Math.hypot(c.x - mx, c.y - my) < umb) return { tipo: 'centro_circulo', c: c };
+                for(let j=c.anillos.length-1; j>=0; j--) {
+                    let a = c.anillos[j]; let rLT = (c.tamanoFuente * Math.pow(c.proporcionFuente, j)) / cam.zoom;
+                    for(let k=0; k<a.size; k++) {
+                        let ang = a.rotacion + (k * 2 * Math.PI / a.size) - Math.PI/2;
+                        let px = c.x + Math.cos(ang) * a.radio; let py = c.y + Math.sin(ang) * a.radio;
+                        if(Math.hypot(px - mx, py - my) < rLT) return { tipo: 'simbolo', c: c, a: a, eIdx: k };
+                    }
+                }
+            }
+            return null;
+        }
+
+        function borrarEnPosicion(mx, my) {
+            let t = detectarToque(mx, my);
+            if(t) {
+                if(t.tipo === 'dibujo_libre') dibujosLibres.splice(dibujosLibres.indexOf(t.obj), 1);
+                else if(t.tipo === 'centro_forma') formas.splice(formas.indexOf(t.f), 1);
+                else if(t.tipo === 'centro_circulo') circulos.splice(circulos.indexOf(t.c), 1);
+                if(seleccion.obj === t.obj || seleccion.obj === t.f || seleccion.obj === t.c) seleccionar(null, null);
+            }
+        }
+
+        // ==========================================
+        // 7. PROPIEDADES DINÁMICAS (PANEL LATERAL)
+        // ==========================================
+        function seleccionar(tipo, obj) {
+            seleccion.tipo = tipo; seleccion.obj = obj;
+            actualizarPanelPropiedades();
+        }
+
+        function actualizarPanelPropiedades() {
+            let pnl = document.getElementById('panel-propiedades');
+            let crea = document.getElementById('panel-creacion');
+            if(!seleccion.tipo) { pnl.style.display = 'none'; crea.style.display = 'block'; return; }
+            pnl.style.display = 'block'; crea.style.display = 'none';
+            
+            // Hacemos activa la pestaña visualmente sin disparar recursividad
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab-btn')[2].classList.add('active');
+            document.getElementById('canvas-tab').classList.add('active');
+
+            let html = '';
+            if(seleccion.tipo === 'circulo') {
+                let c = seleccion.obj;
+                html += `<div class="prop-section"><h3>Propiedades del Círculo</h3>
+                         <label>Idioma (Gematría)</label>
+                         <select onchange="seleccion.obj.lang = this.value; dibujar()">
+                            <option value="ES" ${c.lang==='ES'?'selected':''}>Español/Latino</option>
+                            <option value="HE" ${c.lang==='HE'?'selected':''}>Hebreo</option>
+                            <option value="GR" ${c.lang==='GR'?'selected':''}>Griego</option>
+                         </select>
+                         <label>Tamaño Letra</label><input type="number" value="${c.tamanoFuente}" onchange="seleccion.obj.tamanoFuente=parseInt(this.value); dibujar()">
+                         <label>Proporción Letra (Anillos)</label><input type="number" step="0.05" value="${c.proporcionFuente}" onchange="seleccion.obj.proporcionFuente=parseFloat(this.value); dibujar()">
+                         </div>`;
+                
+                html += `<div class="prop-section"><h4>Añadir Anillo</h4><div style="display:flex; gap:5px;"><select id="prop-sel-tamano"></select><button onclick="ejecutarAñadirAnillo()">Insertar</button></div><input type="text" id="prop-custom-text" placeholder="A, B, C..." style="display:none; font-size:11px; margin-top:5px;"></div>`;
+                
+                html += `<h4>Gestión de Anillos</h4>`;
+                c.anillos.forEach((a, i) => {
+                    let dH = '';
+                    if(a.tipo === 'db') {
+                        let t = db[a.size] || [];
+                        if(t.length > 0) {
+                            dH = `<select style="flex-grow:1; width:10px; padding:2px; font-size:11px;" onchange="seleccion.obj.anillos[${i}].categoriaIndex=parseInt(this.value); dibujar()">`;
+                            t.forEach((cat, cIdx) => { 
+                                // Resistencia anti-errores por si se borró la categoría
+                                let isSelected = (a.categoriaIndex === cIdx || (!t[a.categoriaIndex] && cIdx === 0));
+                                dH += `<option value="${cIdx}" ${isSelected ? 'selected' : ''}>${cat.nombre}</option>`; 
+                            });
+                            dH += `</select>`;
+                        } else dH = `<span style="font-size:11px; color:gray;">(Sin cats.)</span>`;
+                    } else dH = `<span style="font-size:11px; color:gray;">(Libre)</span>`;
+                    
+                    html += `<div class="fila-anillo"><div style="display:flex; justify-content:space-between; align-items:center;">
+                                <b style="font-size:11px;">Anillo ${i} (${a.size} pos.)</b>
+                                <div><button class="btn-small" onclick="moverAnillo(${i}, -1)">▲</button> <button class="btn-small" onclick="moverAnillo(${i}, 1)">▼</button> <button class="btn-small" style="background:#822; color:#fff;" onclick="borrarAnillo(${i})">X</button></div>
+                             </div><div style="display:flex; align-items:center; margin-top:5px; gap:5px;">
+                                <span style="font-size:11px;">Radio:</span><input type="number" value="${a.radio}" style="width:45px; padding:2px; font-size:11px;" onchange="seleccion.obj.anillos[${i}].radio=parseInt(this.value); dibujar()">${dH}
+                             </div></div>`;
+                });
+                html += `<button style="background:#822; color:#fff; width:100%; margin-top: 15px;" onclick="eliminarObjetoActual()">Destruir Círculo Completo</button>`;
+
+            } else if(seleccion.tipo === 'forma') {
+                let f = seleccion.obj;
+                html += `<div class="prop-section"><h3>Geometría</h3>
+                         <label>Lados</label><input type="number" value="${f.lados}" min="3" onchange="seleccion.obj.lados=parseInt(this.value); dibujar()">
+                         <label>Radio</label><input type="number" value="${f.radio}" onchange="seleccion.obj.radio=parseInt(this.value); dibujar()">
+                         <label>Rotación</label><input type="range" min="0" max="6.28" step="0.1" value="${f.rotacion}" oninput="seleccion.obj.rotacion=parseFloat(this.value); dibujar()">
+                         <label>Grosor</label><input type="number" value="${f.grosor}" onchange="seleccion.obj.grosor=parseInt(this.value); dibujar()">
+                         <label>Color</label><input type="color" value="${f.color}" onchange="seleccion.obj.color=this.value; dibujar()" style="height:35px;">
+                         <button style="background:#822; color:#fff; width:100%; margin-top:10px;" onclick="eliminarObjetoActual()">Destruir Geometría</button></div>`;
+
+            } else if(seleccion.tipo === 'dibujo_libre') {
+                let d = seleccion.obj;
+                html += `<div class="prop-section"><h3>Edición de Elemento</h3>`;
+                if (d.tipo === 'texto') {
+                    html += `<label>Texto</label><input type="text" value="${d.texto}" oninput="seleccion.obj.texto=this.value; dibujar()">
+                             <label>Tamaño Letra</label><input type="number" value="${d.tamano}" oninput="seleccion.obj.tamano=parseInt(this.value); dibujar()">`;
+                } else html += `<label>Grosor Trazo</label><input type="number" value="${d.grosor}" oninput="seleccion.obj.grosor=parseInt(this.value); dibujar()">`;
+                html += `<label>Color</label><input type="color" value="${d.color}" oninput="seleccion.obj.color=this.value; dibujar()" style="height:35px;">
+                         <label>Escala (Tamaño)</label><input type="number" step="0.1" value="${d.scale}" oninput="seleccion.obj.scale=parseFloat(this.value); dibujar()">
+                         <label>Rotación</label><input type="range" min="0" max="6.28" step="0.1" value="${d.rotacion}" oninput="seleccion.obj.rotacion=parseFloat(this.value); dibujar()">
+                         <button style="background:#2a4a2a; color:#fff; width:100%; margin-top:10px;" onclick="duplicarDibujo()">📑 Duplicar</button>
+                         <button style="background:#822; color:#fff; width:100%; margin-top:5px;" onclick="eliminarObjetoActual()">Destruir Elemento</button></div>`;
+            }
+
+            pnl.innerHTML = html;
+            let sel = document.getElementById('prop-sel-tamano');
+            if(sel) {
+                sel.innerHTML = obtenerTamanosDisponibles().map(s => `<option value="${s}">${s}</option>`).join('') + '<option value="custom">Secuencia Libre</option>';
+                sel.addEventListener('change', e => document.getElementById('prop-custom-text').style.display = e.target.value === 'custom' ? 'block' : 'none');
+            }
+        }
+
+        function ejecutarAñadirAnillo() {
+            let val = document.getElementById('prop-sel-tamano').value;
+            if(val === 'custom') añadirAnillo(seleccion.obj, document.getElementById('prop-custom-text').value.split(',').length, 'custom', document.getElementById('prop-custom-text').value || "1,2,3");
+            else añadirAnillo(seleccion.obj, parseInt(val), 'db', '');
+        }
+
+        function moverAnillo(idx, dir) {
+            let c = seleccion.obj; let nIdx = idx + dir; if (nIdx < 0 || nIdx >= c.anillos.length) return;
+            let temp = c.anillos[idx]; c.anillos[idx] = c.anillos[nIdx]; c.anillos[nIdx] = temp;
+            let tr = c.anillos[idx].radio; c.anillos[idx].radio = c.anillos[nIdx].radio; c.anillos[nIdx].radio = tr;
+            actualizarPanelPropiedades(); dibujar();
+        }
+
+        function borrarAnillo(idx) { seleccion.obj.anillos.splice(idx, 1); actualizarPanelPropiedades(); dibujar(); }
+
+        function duplicarDibujo() {
+            if (seleccion.tipo === 'dibujo_libre') {
+                let copia = JSON.parse(JSON.stringify(seleccion.obj)); copia.id = Date.now();
+                copia.x += 50 / cam.zoom; copia.y += 50 / cam.zoom;
+                dibujosLibres.push(copia); seleccionar('dibujo_libre', copia); dibujar();
+            }
+        }
+        function eliminarObjetoActual() {
+            if(seleccion.tipo === 'circulo') circulos.splice(circulos.indexOf(seleccion.obj), 1);
+            else if(seleccion.tipo === 'forma') formas.splice(formas.indexOf(seleccion.obj), 1);
+            else if(seleccion.tipo === 'dibujo_libre') dibujosLibres.splice(dibujosLibres.indexOf(seleccion.obj), 1);
+            seleccionar(null, null); dibujar();
+        }
+
+        // ==========================================
+        // 8. COMBINATORIA Y CAPTURA MIXTA (CANVAS + DOM)
+        // ==========================================
+        function takeScreenshot() {
+            document.querySelectorAll('.board-item').forEach(el => el.classList.remove('selected'));
+            seleccionar(null, null); dibujar();
+            
+            let cvsFinal = document.createElement('canvas');
+            cvsFinal.width = container.clientWidth; cvsFinal.height = container.clientHeight;
+            let ctxF = cvsFinal.getContext('2d');
+            
+            ctxF.fillStyle = getComputedStyle(document.body).getPropertyValue('--bg-color').trim();
+            ctxF.fillRect(0, 0, cvsFinal.width, cvsFinal.height);
+            ctxF.drawImage(canvas, 0, 0); // Capa 1: Canvas Atanor
+
+            // Capa 2: DOM Papiro
+            let svgCont = `<svg xmlns="http://www.w3.org/2000/svg" width="${cvsFinal.width}" height="${cvsFinal.height}"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml" style="font-family: '${document.body.style.fontFamily || 'Cambria Math'}'; color: ${getComputedStyle(document.body).getPropertyValue('--text-color')}; transform: translate(${cam.x}px, ${cam.y}px) scale(${cam.zoom}); transform-origin: 0 0;">${board.innerHTML}</div></foreignObject></svg>`;
+            let img = new Image(); let url = URL.createObjectURL(new Blob([svgCont], {type: 'image/svg+xml;charset=utf-8'}));
+            img.onload = function() {
+                ctxF.drawImage(img, 0, 0); URL.revokeObjectURL(url);
+                let link = document.createElement('a'); link.download = 'Papiro_Atanor.png'; link.href = cvsFinal.toDataURL('image/png'); link.click();
+            };
+            img.src = url;
+        }
+
+        // Combinatoria
+        const vocalesLatino = new Set(['A', 'E', 'I', 'O', 'U']); const vocalesGriego = new Set(['Α', 'Ε', 'Η', 'Ι', 'Ο', 'Υ', 'Ω']);
+        function toggleVowelFilterVisibility() { document.getElementById('vowel-ratio-label').style.display = document.getElementById('comb-lang-selector').value === 'HE' ? 'none' : 'flex'; }
+        
+        function matchesVowelRatio(comboArr, lang, ratioMode) {
+            if (ratioMode === 'NONE' || lang === 'HE') return true;
+            let vSet = (lang === 'ES') ? vocalesLatino : vocalesGriego;
+            let vC = 0, cC = 0;
+            comboArr.forEach(c => { if(vSet.has(c.toUpperCase())) vC++; else cC++; });
+            if (ratioMode === 'MIN_1') return vC >= 1;
+            if (vC === 0) return false;
+            let target = parseInt(ratioMode.split(':')[1]);
+            return Math.abs((cC / vC) - target) <= 1.0;
+        }
+
+        function findCombinations() {
+            let lang = document.getElementById('comb-lang-selector').value; let target = parseInt(document.getElementById('comb-target-val').value);
+            let minL = parseInt(document.getElementById('comb-min-len').value); let maxL = parseInt(document.getElementById('comb-max-len').value);
+            let ratioMode = document.getElementById('comb-vowel-ratio').value;
+            if(isNaN(target) || target<=0 || isNaN(minL) || isNaN(maxL) || minL>maxL) return alert("Parámetros inválidos.");
+            
+            let dict = (lang === 'ES') ? valEspanol : (lang === 'HE') ? valHebreo : valGriego;
+            let entries = Object.entries(dict); let results = {}; let total = 0;
+            for(let l=minL; l<=maxL; l++) results[l] = [];
+
+            function backtrack(sIdx, curCombo, curSum, tLen) {
+                if(curCombo.length === tLen) { if(curSum === target && matchesVowelRatio(curCombo, lang, ratioMode)) { results[tLen].push(curCombo.join('')); total++; } return; }
+                for(let i=sIdx; i<entries.length; i++) {
+                    if(curSum + entries[i][1] <= target) { curCombo.push(entries[i][0]); backtrack(i, curCombo, curSum + entries[i][1], tLen); curCombo.pop(); }
+                }
+            }
+            for(let len=minL; len<=maxL; len++) backtrack(0, [], 0, len);
+            
+            let panel = document.getElementById('comb-results-panel'); panel.innerHTML = `<div style="margin-bottom:15px; font-weight:bold;">Total combinaciones (<u>${target}</u>): <b>${total}</b></div>`;
+            if(total===0) { panel.innerHTML += `<div style="opacity:0.7;">Sin resultados.</div>`; return; }
+
+            for(let len in results) {
+                if(results[len].length === 0) continue;
+                let b = document.createElement('div'); b.className = 'comb-group-block';
+                let h = document.createElement('div'); h.className = 'comb-length-header';
+                h.innerHTML = `<span>${len} Letra(s) (${results[len].length})</span><button class="toggle-btn">▼</button>`;
+                let c = document.createElement('div'); c.className = 'comb-chips-container';
+                h.onclick = () => { c.classList.toggle('collapsed'); h.querySelector('.toggle-btn').innerText = c.classList.contains('collapsed') ? '►' : '▼'; };
+                
+                results[len].forEach(str => {
+                    let chip = document.createElement('span'); chip.className = 'comb-chip'; chip.innerText = str; chip.title = "Enviar al Pizarrón";
+                    chip.onclick = (e) => { e.stopPropagation();
+                        let wrapper = document.createElement('div'); wrapper.className = 'board-item'; wrapper.dataset.scale = 1;
+                        wrapper.dataset.x = (-cam.x + container.clientWidth/2)/cam.zoom - 50; wrapper.dataset.y = (-cam.y + container.clientHeight/2)/cam.zoom - 20;
+                        wrapper.style.left = wrapper.dataset.x + 'px'; wrapper.style.top = wrapper.dataset.y + 'px';
+                        wrapper.innerHTML = `<div class="controls"><button onclick="let i=this.closest('.board-item'); let s=parseFloat(i.dataset.scale)-0.1; if(s>0.2){ i.dataset.scale=s; i.style.transform='scale('+s+')'; }">-</button><button onclick="let i=this.closest('.board-item'); let s=parseFloat(i.dataset.scale)+0.1; i.dataset.scale=s; i.style.transform='scale('+s+')';">+</button><button onclick="this.closest('.board-item').remove()">X</button></div><div style="display:flex; flex-direction:column; align-items:center;"><div class="words-container"><div class="word-group"><span class="word-text">${str}</span><span class="word-num">${target}</span></div></div><div class="total-group">Total: <b>${target}</b></div></div>`;
+                        board.appendChild(wrapper);
+                    }; c.appendChild(chip);
+                });
+                b.appendChild(h); b.appendChild(c); panel.appendChild(b);
+            }
+        }
+
+        // INICIO
+        inicializarDB(); ajustarCanvas(); loop();
+    </script>
+</body>
+</html>
