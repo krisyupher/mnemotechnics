@@ -52,7 +52,7 @@ Data lives in the browser, not in the files:
 | IndexedDB → `AtanorMultimediaDB` (v2) | `Mundo de las Sombras.html` | Multimedia files |
 | `localStorage` → `bd_*`, `cfg_*` | `Mundo de las Sombras.html` | Citations, entities, entourage, inventory, map objects, avatar stats, favorite colors |
 | `<script id="state-data" type="application/json">` | `Atanor.html` | Base64-encoded JSON snapshot embedded in the file itself (used when saving the page as HTML) |
-| `Círculos del Libro/*.json` (format `atanor-circulos`, one circle per file) | `Atanor.html` | Source of the book's circles. `node ../herramientas/sincronizar-circulos.js` embeds them in `CIRCULOS_LIBRO` between the `/*INICIO-CIRCULOS-LIBRO*/` markers (never hand-edit that copy). It also writes one `.html` copy of Atanor per circle next to each `.json`, whose `state-data` holds `{plantillas:[circle], encuadrar:true}`, and regenerates the Obsidian SVGs. The "Guardar/Abrir Círculos (JSON)" buttons use the same format. |
+| `Círculos del Libro/*.json` (one table per circle) and `Círculos del Libro/Combinados/*.json` (concentric illustrations); format `atanor-circulos`, one circle per file, named without page numbers | `Atanor.html` | Source of the book's circles. `node ../herramientas/sincronizar-circulos.js` embeds them in `CIRCULOS_LIBRO` between the `/*INICIO-CIRCULOS-LIBRO*/` markers (never hand-edit that copy). It also writes one `.html` copy of Atanor per circle next to each `.json`, whose `state-data` holds `{plantillas:[circle], encuadrar:true}`, and regenerates the Obsidian SVGs. The "Guardar/Abrir Círculos (JSON)" buttons use the same format. |
 
 Rules:
 - Never rename a storage key or change a stored data shape without a migration step. The user's

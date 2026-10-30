@@ -3,12 +3,18 @@
 Método para memorizar libros completos con **círculos de memoria**: los círculos giran y se
 combinan en distintos patrones. Las fotos llegan desordenadas; aquí se ordenan por página.
 
-Cada círculo del libro tiene sus propios archivos en la carpeta **`Gran Atanor/Círculos del Libro/`**:
+Los círculos del libro están en la carpeta **`Gran Atanor/Círculos del Libro/`**:
+- **Una tabla por círculo**: `Díada`, `Tríada`, `Tétrada`, `Péntada`, `Héxada`, `Hebdómada`, `Ogdóada`,
+  `Enéada`, `Década`, `Dodécada`, `Icosíada` e `Icosióctada`.
+- **`Combinados/`**: las tres ilustraciones del libro, con varias tablas concéntricas.
+
+Cada círculo tiene dos archivos:
 - **`.html`**: ábrelo con doble clic en cualquier navegador. Es Atanor con ese círculo ya centrado,
   listo para girar los anillos.
 - **`.json`**: los datos del círculo (la fuente). Se abre en Atanor con **Sistema y Memoria → 📂 Abrir Círculos (JSON)**.
 
-En Atanor también puedes usar el panel izquierdo: **Círculos del Libro (Método Ícaro) → Insertar**.
+En Atanor también puedes usar el panel izquierdo: **Círculos del Libro (Método Ícaro) → Insertar**,
+donde aparecen agrupados en «Tablas» y «Combinados».
 Tus propios círculos se guardan con **💾 Guardar Círculos (JSON)** y se vuelven a abrir con el botón 📂.
 Después de cambiar un `.json` del libro, `node herramientas/sincronizar-circulos.js` regenera las copias
 `.html`, actualiza Atanor y regenera las imágenes de la carpeta `Círculos/` de esta bóveda.
@@ -21,7 +27,7 @@ El ▲ que aparece bajo el sur no forma parte de ningún anillo.
 ### Págs. 43–44 · «Dos, Cuatro, Seis y Ocho»
 Ilustración 1: organización de la Díada, Tétrada, Héxada y Ogdóada.
 
-![[Pág 43 - Díada, Tétrada, Héxada y Ogdóada.svg|560]]
+![[Díada, Tétrada, Héxada y Ogdóada.svg|560]]
 
 | Anillo | Sombras (en sentido horario desde arriba) |
 |---|---|
@@ -33,7 +39,7 @@ Ilustración 1: organización de la Díada, Tétrada, Héxada y Ogdóada.
 ### Págs. 45–46 · «Tres, Cinco, Siete y Nueve»
 Ilustración 2: organización de la Tríada, Péntada, Hebdómada y Enéada.
 
-![[Pág 45 - Tríada, Péntada, Hebdómada y Enéada.svg|560]]
+![[Tríada, Péntada, Hebdómada y Enéada.svg|560]]
 
 | Anillo | Sombras (en sentido horario desde arriba) |
 |---|---|
@@ -47,7 +53,7 @@ Tus notas a lápiz sobre la Tríada: pasional = Ello, racional = Yo, sensitiva =
 ### Págs. 47–48 · «Cuatro, Diez, Doce y Veintiocho»
 Ilustración 3: organización de la Tétrada, Década, Dodécada e Icosióctada (en el centro dice «28»).
 
-![[Pág 47 - Tétrada, Década, Dodécada e Icosióctada.svg|560]]
+![[Tétrada, Década, Dodécada e Icosióctada.svg|560]]
 
 | Anillo | Sombras (en sentido horario desde arriba) |
 |---|---|
@@ -62,4 +68,13 @@ En el texto de la pág. 47 dice «Netsaj, **Sod** y Yesod al este»: es una erra
 No tiene ilustración: el texto dice «desde la Aleph hasta Tav, ambas a la mitad en el sur, en el
 orden de las manecillas del reloj». Se dibujó con el sur exactamente entre Tav y Álef.
 
-![[Pág 48 - Icosíada (Álef a Tav).svg|420]]
+![[Icosíada.svg|420]]
+
+## Tablas sueltas
+
+| | | |
+|---|---|---|
+| ![[Díada.svg\|200]] Díada (2) | ![[Tríada.svg\|200]] Tríada (3) | ![[Tétrada.svg\|200]] Tétrada (4) |
+| ![[Péntada.svg\|200]] Péntada (5) | ![[Héxada.svg\|200]] Héxada (6) | ![[Hebdómada.svg\|200]] Hebdómada (7) |
+| ![[Ogdóada.svg\|200]] Ogdóada (8) | ![[Enéada.svg\|200]] Enéada (9) | ![[Década.svg\|200]] Década (10) |
+| ![[Dodécada.svg\|200]] Dodécada (12) | ![[Icosíada.svg\|200]] Icosíada (22) | ![[Icosióctada.svg\|200]] Icosióctada (28) |

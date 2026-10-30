@@ -1,10 +1,11 @@
 {
   "formato": "atanor-circulos",
   "version": 1,
-  "descripcion": "Círculos del libro El Método Ícaro. anguloInicial: grados en sentido horario desde el norte (arriba) donde va la primera sombra; las demás siguen en sentido horario. En cada sombra solo se dibuja el texto antes de \":\"; lo demás es su significado.",
+  "descripcion": "anguloInicial: grados en sentido horario desde el norte (arriba) donde va la primera sombra; las demás siguen en sentido horario. En cada sombra solo se dibuja el texto antes de \":\"; lo demás es su significado.",
   "circulos": [
     {
-      "nombre": "Pág. 45 · Tríada, Péntada, Hebdómada y Enéada",
+      "nombre": "Tríada, Péntada, Hebdómada y Enéada",
+      "fuente": "El Método Ícaro, págs. 45–46 (Ilustración 2)",
       "estilo": "normal",
       "textoRecto": true,
       "anillos": [

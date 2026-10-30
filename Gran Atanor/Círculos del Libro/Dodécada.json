@@ -1,0 +1,33 @@
+{
+  "formato": "atanor-circulos",
+  "version": 1,
+  "descripcion": "anguloInicial: grados en sentido horario desde el norte (arriba) donde va la primera sombra; las demás siguen en sentido horario. En cada sombra solo se dibuja el texto antes de \":\"; lo demás es su significado.",
+  "circulos": [
+    {
+      "nombre": "Dodécada",
+      "fuente": "El Método Ícaro, págs. 47–48 (Ilustración 3)",
+      "estilo": "normal",
+      "textoRecto": true,
+      "anillos": [
+        {
+          "radio": 200,
+          "anguloInicial": 15,
+          "sombras": [
+            "♊︎: Géminis (Norte)",
+            "♋︎: Cáncer (Este)",
+            "♌︎: Leo (Este)",
+            "♍︎: Virgo (Este)",
+            "♎︎: Libra (Este)",
+            "♏︎: Escorpio (Sur)",
+            "♐︎: Sagitario (Sur)",
+            "♑︎: Capricornio (Oeste)",
+            "♒︎: Acuario (Oeste)",
+            "♓︎: Piscis (Oeste)",
+            "♈︎: Aries (Oeste)",
+            "♉︎: Tauro (Norte)"
+          ]
+        }
+      ]
+    }
+  ]
+}

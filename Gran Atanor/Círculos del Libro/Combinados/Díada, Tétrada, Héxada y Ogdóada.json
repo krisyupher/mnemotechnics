@@ -1,10 +1,11 @@
 {
   "formato": "atanor-circulos",
   "version": 1,
-  "descripcion": "Círculos del libro El Método Ícaro. anguloInicial: grados en sentido horario desde el norte (arriba) donde va la primera sombra; las demás siguen en sentido horario. En cada sombra solo se dibuja el texto antes de \":\"; lo demás es su significado.",
+  "descripcion": "anguloInicial: grados en sentido horario desde el norte (arriba) donde va la primera sombra; las demás siguen en sentido horario. En cada sombra solo se dibuja el texto antes de \":\"; lo demás es su significado.",
   "circulos": [
     {
-      "nombre": "Pág. 43 · Díada, Tétrada, Héxada y Ogdóada",
+      "nombre": "Díada, Tétrada, Héxada y Ogdóada",
+      "fuente": "El Método Ícaro, págs. 43–44 (Ilustración 1)",
       "estilo": "normal",
       "textoRecto": true,
       "anillos": [

@@ -738,11 +738,309 @@ function añadirAnillo(circulo, size, tipo, customStr) {
 // Solo se dibuja el texto antes de ':'; lo demás es el significado.
 // ==========================================
 
-// Copia de los .json de la carpeta "Círculos del Libro" (la fuente) para que funcione sin servidor.
+// Copia de los .json de la carpeta "Círculos del Libro" y su subcarpeta "Combinados" (la fuente),
+// para que funcione sin servidor.
 // No editar a mano: se regenera con  node herramientas/sincronizar-circulos.js
 const CIRCULOS_LIBRO = /*INICIO-CIRCULOS-LIBRO*/[
     {
-        "nombre": "Pág. 43 · Díada, Tétrada, Héxada y Ogdóada",
+        "nombre": "Díada",
+        "fuente": "El Método Ícaro, págs. 43–44 (Ilustración 1)",
+        "estilo": "normal",
+        "textoRecto": true,
+        "anillos": [
+            {
+                "radio": 200,
+                "anguloInicial": 0,
+                "sombras": [
+                    "⇑: Lo verdadero e inmutable (Norte)",
+                    "⇓: Lo falso y variable (Sur)"
+                ]
+            }
+        ],
+        "grupo": "Tablas"
+    },
+    {
+        "nombre": "Tríada",
+        "fuente": "El Método Ícaro, págs. 45–46 (Ilustración 2)",
+        "estilo": "normal",
+        "textoRecto": true,
+        "anillos": [
+            {
+                "radio": 200,
+                "anguloInicial": 60,
+                "sombras": [
+                    "☿: Mercurio · Alma racional (Noreste)",
+                    "🜍: Azufre · Alma sensitiva (Sur)",
+                    "🜔: Sal · Alma pasional (Noroeste)"
+                ]
+            }
+        ],
+        "grupo": "Tablas"
+    },
+    {
+        "nombre": "Tétrada",
+        "fuente": "El Método Ícaro, págs. 43 y 47 (Ilustraciones 1 y 3)",
+        "estilo": "normal",
+        "textoRecto": true,
+        "anillos": [
+            {
+                "radio": 200,
+                "anguloInicial": 0,
+                "sombras": [
+                    "🜃: Tierra · Tradición (Norte)",
+                    "🜂: Fuego · Belleza (Este)",
+                    "🜄: Agua · Creatividad (Sur)",
+                    "🜁: Aire · Practicidad (Oeste)"
+                ]
+            }
+        ],
+        "grupo": "Tablas"
+    },
+    {
+        "nombre": "Péntada",
+        "fuente": "El Método Ícaro, págs. 45–46 (Ilustración 2)",
+        "estilo": "normal",
+        "textoRecto": true,
+        "anillos": [
+            {
+                "radio": 200,
+                "anguloInicial": 36,
+                "sombras": [
+                    "土: Tierra (Noreste)",
+                    "金: Metal (Sureste)",
+                    "水: Agua (Sur)",
+                    "木: Madera (Suroeste)",
+                    "火: Fuego (Noroeste)"
+                ]
+            }
+        ],
+        "grupo": "Tablas"
+    },
+    {
+        "nombre": "Héxada",
+        "fuente": "El Método Ícaro, págs. 43–44 (Ilustración 1)",
+        "estilo": "normal",
+        "textoRecto": true,
+        "anillos": [
+            {
+                "radio": 200,
+                "anguloInicial": 30,
+                "sombras": [
+                    "Tri: Tristeza",
+                    "Læt: Alegría",
+                    "Cur: Curiosidad",
+                    "Pav: Miedo",
+                    "Ira: Ira",
+                    "Asc: Asco"
+                ]
+            }
+        ],
+        "grupo": "Tablas"
+    },
+    {
+        "nombre": "Hebdómada",
+        "fuente": "El Método Ícaro, págs. 45–46 (Ilustración 2)",
+        "estilo": "normal",
+        "textoRecto": true,
+        "anillos": [
+            {
+                "radio": 200,
+                "anguloInicial": 0,
+                "sombras": [
+                    "☉: Sol (Norte)",
+                    "♂︎: Marte (Noreste)",
+                    "♃: Júpiter (Este)",
+                    "♄: Saturno (Sur)",
+                    "☽: Luna (Sur)",
+                    "☿: Mercurio (Oeste)",
+                    "♀︎: Venus (Noroeste)"
+                ]
+            }
+        ],
+        "grupo": "Tablas"
+    },
+    {
+        "nombre": "Ogdóada",
+        "fuente": "El Método Ícaro, págs. 43–44 (Ilustración 1)",
+        "estilo": "normal",
+        "textoRecto": true,
+        "anillos": [
+            {
+                "radio": 200,
+                "anguloInicial": 0,
+                "sombras": [
+                    "Palabra",
+                    "Vida",
+                    "Hombre",
+                    "Iglesia",
+                    "Profundidad: ▲",
+                    "Silencio",
+                    "Mente",
+                    "Verdad"
+                ]
+            }
+        ],
+        "grupo": "Tablas"
+    },
+    {
+        "nombre": "Enéada",
+        "fuente": "El Método Ícaro, págs. 45–46 (Ilustración 2)",
+        "estilo": "normal",
+        "textoRecto": true,
+        "anillos": [
+            {
+                "radio": 200,
+                "anguloInicial": 0,
+                "sombras": [
+                    "Euterpe: Norte",
+                    "Terpsícore: Norte",
+                    "Erató: Este",
+                    "Talía: Este",
+                    "Calíope: Sur",
+                    "Klío: Sur",
+                    "Melpómene: Oeste",
+                    "Polimnia: Oeste",
+                    "Urania: Norte"
+                ]
+            }
+        ],
+        "grupo": "Tablas"
+    },
+    {
+        "nombre": "Década",
+        "fuente": "El Método Ícaro, págs. 47–48 (Ilustración 3)",
+        "estilo": "normal",
+        "textoRecto": true,
+        "anillos": [
+            {
+                "radio": 200,
+                "anguloInicial": 18,
+                "sombras": [
+                    "Tiféret: Norte",
+                    "Netsaj: Este",
+                    "Hod: Este",
+                    "Yesod: Este",
+                    "Maljut: Sur",
+                    "Kéter: Sur",
+                    "Jojmá: Oeste",
+                    "Biná: Oeste",
+                    "Jésed: Oeste",
+                    "Gevurá: Norte"
+                ]
+            }
+        ],
+        "grupo": "Tablas"
+    },
+    {
+        "nombre": "Dodécada",
+        "fuente": "El Método Ícaro, págs. 47–48 (Ilustración 3)",
+        "estilo": "normal",
+        "textoRecto": true,
+        "anillos": [
+            {
+                "radio": 200,
+                "anguloInicial": 15,
+                "sombras": [
+                    "♊︎: Géminis (Norte)",
+                    "♋︎: Cáncer (Este)",
+                    "♌︎: Leo (Este)",
+                    "♍︎: Virgo (Este)",
+                    "♎︎: Libra (Este)",
+                    "♏︎: Escorpio (Sur)",
+                    "♐︎: Sagitario (Sur)",
+                    "♑︎: Capricornio (Oeste)",
+                    "♒︎: Acuario (Oeste)",
+                    "♓︎: Piscis (Oeste)",
+                    "♈︎: Aries (Oeste)",
+                    "♉︎: Tauro (Norte)"
+                ]
+            }
+        ],
+        "grupo": "Tablas"
+    },
+    {
+        "nombre": "Icosíada",
+        "fuente": "El Método Ícaro, pág. 48 (solo texto, sin ilustración)",
+        "estilo": "normal",
+        "textoRecto": true,
+        "anillos": [
+            {
+                "radio": 200,
+                "anguloInicial": 188.181818,
+                "sombras": [
+                    "א: Álef",
+                    "ב: Bet",
+                    "ג: Guímel",
+                    "ד: Dálet",
+                    "ה: He",
+                    "ו: Vav",
+                    "ז: Zain",
+                    "ח: Jet",
+                    "ט: Tet",
+                    "י: Yod",
+                    "כ: Kaf",
+                    "ל: Lámed",
+                    "מ: Mem",
+                    "נ: Nun",
+                    "ס: Sámej",
+                    "ע: Ayin",
+                    "פ: Pe",
+                    "צ: Tsadi",
+                    "ק: Kuf",
+                    "ר: Resh",
+                    "ש: Shin",
+                    "ת: Tav"
+                ]
+            }
+        ],
+        "grupo": "Tablas"
+    },
+    {
+        "nombre": "Icosióctada",
+        "fuente": "El Método Ícaro, págs. 47–48 (Ilustración 3)",
+        "estilo": "normal",
+        "textoRecto": true,
+        "anillos": [
+            {
+                "radio": 200,
+                "anguloInicial": 192.857143,
+                "sombras": [
+                    "A",
+                    "B",
+                    "C",
+                    "D",
+                    "E",
+                    "F",
+                    "G",
+                    "H",
+                    "I",
+                    "J",
+                    "K",
+                    "L",
+                    "M",
+                    "N",
+                    "O",
+                    "P",
+                    "Q",
+                    "R",
+                    "S",
+                    "T",
+                    "U",
+                    "V",
+                    "W",
+                    "X",
+                    "Y",
+                    "Z",
+                    "θ: Penúltima",
+                    "ψ: Última (Sur)"
+                ]
+            }
+        ],
+        "grupo": "Tablas"
+    },
+    {
+        "nombre": "Díada, Tétrada, Héxada y Ogdóada",
+        "fuente": "El Método Ícaro, págs. 43–44 (Ilustración 1)",
         "estilo": "normal",
         "textoRecto": true,
         "anillos": [
@@ -790,10 +1088,12 @@ const CIRCULOS_LIBRO = /*INICIO-CIRCULOS-LIBRO*/[
                     "Verdad"
                 ]
             }
-        ]
+        ],
+        "grupo": "Combinados"
     },
     {
-        "nombre": "Pág. 45 · Tríada, Péntada, Hebdómada y Enéada",
+        "nombre": "Tríada, Péntada, Hebdómada y Enéada",
+        "fuente": "El Método Ícaro, págs. 45–46 (Ilustración 2)",
         "estilo": "normal",
         "textoRecto": true,
         "anillos": [
@@ -845,10 +1145,12 @@ const CIRCULOS_LIBRO = /*INICIO-CIRCULOS-LIBRO*/[
                     "Urania: Norte"
                 ]
             }
-        ]
+        ],
+        "grupo": "Combinados"
     },
     {
-        "nombre": "Pág. 47 · Tétrada, Década, Dodécada e Icosióctada",
+        "nombre": "Tétrada, Década, Dodécada e Icosióctada",
+        "fuente": "El Método Ícaro, págs. 47–48 (Ilustración 3)",
         "estilo": "normal",
         "textoRecto": true,
         "anillos": [
@@ -930,48 +1232,23 @@ const CIRCULOS_LIBRO = /*INICIO-CIRCULOS-LIBRO*/[
                     "ψ: Última (Sur)"
                 ]
             }
-        ]
-    },
-    {
-        "nombre": "Pág. 48 · Icosíada (Álef a Tav)",
-        "estilo": "normal",
-        "textoRecto": true,
-        "anillos": [
-            {
-                "radio": 230,
-                "anguloInicial": 188.181818,
-                "sombras": [
-                    "א: Álef",
-                    "ב: Bet",
-                    "ג: Guímel",
-                    "ד: Dálet",
-                    "ה: He",
-                    "ו: Vav",
-                    "ז: Zain",
-                    "ח: Jet",
-                    "ט: Tet",
-                    "י: Yod",
-                    "כ: Kaf",
-                    "ל: Lámed",
-                    "מ: Mem",
-                    "נ: Nun",
-                    "ס: Sámej",
-                    "ע: Ayin",
-                    "פ: Pe",
-                    "צ: Tsadi",
-                    "ק: Kuf",
-                    "ר: Resh",
-                    "ש: Shin",
-                    "ת: Tav"
-                ]
-            }
-        ]
+        ],
+        "grupo": "Combinados"
     }
 ]/*FIN-CIRCULOS-LIBRO*/;
 
 function poblarSelectorLibro() {
     let sel = document.getElementById('sel-circulo-libro');
-    if(sel) sel.innerHTML = CIRCULOS_LIBRO.map((p, i) => `<option value="${i}">${p.nombre}</option>`).join('');
+    if(!sel) return;
+    // Agrupa por el campo "grupo" (Tablas, Combinados...) conservando el orden
+    let grupos = [];
+    CIRCULOS_LIBRO.forEach((p, i) => {
+        let g = p.grupo || '';
+        let actual = grupos.find(x => x.nombre === g);
+        if(!actual) { actual = { nombre: g, opciones: [] }; grupos.push(actual); }
+        actual.opciones.push(`<option value="${i}">${p.nombre}</option>`);
+    });
+    sel.innerHTML = grupos.map(g => g.nombre ? `<optgroup label="${g.nombre}">${g.opciones.join('')}</optgroup>` : g.opciones.join('')).join('');
 }
 
 function plantillaACirculo(p, x, y) {

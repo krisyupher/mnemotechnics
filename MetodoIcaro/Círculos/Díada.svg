@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 550" width="550" height="550">
+<rect width="550" height="550" rx="24" fill="#0a0a0a"/>
+<circle cx="275" cy="275" r="35" fill="none" stroke="#666666" stroke-width="1.5"/>
+<circle cx="275" cy="275" r="200" fill="none" stroke="#666666" stroke-width="1.5"/>
+<text x="275.0" y="75.0" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, 'Segoe UI Symbol', 'Noto Sans Symbols', serif" font-size="22" font-weight="bold" fill="#e0e0e0" stroke="#0a0a0a" stroke-width="8" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" dominant-baseline="central">⇑</text>
+<text x="275.0" y="475.0" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, 'Segoe UI Symbol', 'Noto Sans Symbols', serif" font-size="22" font-weight="bold" fill="#e0e0e0" stroke="#0a0a0a" stroke-width="8" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" dominant-baseline="central">⇓</text>
+</svg>

@@ -1,15 +1,16 @@
 {
   "formato": "atanor-circulos",
   "version": 1,
-  "descripcion": "Círculos del libro El Método Ícaro. anguloInicial: grados en sentido horario desde el norte (arriba) donde va la primera sombra; las demás siguen en sentido horario. En cada sombra solo se dibuja el texto antes de \":\"; lo demás es su significado.",
+  "descripcion": "anguloInicial: grados en sentido horario desde el norte (arriba) donde va la primera sombra; las demás siguen en sentido horario. En cada sombra solo se dibuja el texto antes de \":\"; lo demás es su significado.",
   "circulos": [
     {
-      "nombre": "Pág. 48 · Icosíada (Álef a Tav)",
+      "nombre": "Icosíada",
+      "fuente": "El Método Ícaro, pág. 48 (solo texto, sin ilustración)",
       "estilo": "normal",
       "textoRecto": true,
       "anillos": [
         {
-          "radio": 230,
+          "radio": 200,
           "anguloInicial": 188.181818,
           "sombras": [
             "א: Álef",

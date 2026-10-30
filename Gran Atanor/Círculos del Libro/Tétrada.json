@@ -1,0 +1,25 @@
+{
+  "formato": "atanor-circulos",
+  "version": 1,
+  "descripcion": "anguloInicial: grados en sentido horario desde el norte (arriba) donde va la primera sombra; las demás siguen en sentido horario. En cada sombra solo se dibuja el texto antes de \":\"; lo demás es su significado.",
+  "circulos": [
+    {
+      "nombre": "Tétrada",
+      "fuente": "El Método Ícaro, págs. 43 y 47 (Ilustraciones 1 y 3)",
+      "estilo": "normal",
+      "textoRecto": true,
+      "anillos": [
+        {
+          "radio": 200,
+          "anguloInicial": 0,
+          "sombras": [
+            "🜃: Tierra · Tradición (Norte)",
+            "🜂: Fuego · Belleza (Este)",
+            "🜄: Agua · Creatividad (Sur)",
+            "🜁: Aire · Practicidad (Oeste)"
+          ]
+        }
+      ]
+    }
+  ]
+}

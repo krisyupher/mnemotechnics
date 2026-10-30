@@ -1,9 +1,12 @@
 // Sincroniza los círculos del libro a partir de su fuente: un archivo .json por círculo en
-//   Gran Atanor/Círculos del Libro/
+//   Gran Atanor/Círculos del Libro/             (una tabla por círculo: Díada, Tríada, ...)
+//   Gran Atanor/Círculos del Libro/Combinados/  (varias tablas concéntricas, como las ilustraciones)
 // 1. Copia todos los círculos dentro de Atanor.html (entre /*INICIO-CIRCULOS-LIBRO*/ y /*FIN-CIRCULOS-LIBRO*/),
 //    para que el selector «Círculos del Libro» funcione sin servidor en cualquier navegador.
-// 2. Crea junto a cada .json una copia .html de Atanor que se abre con ese círculo ya centrado.
-// 3. Genera una imagen SVG de cada círculo en la bóveda de Obsidian (MetodoIcaro/Círculos/).
+// 2. Crea junto a cada .json una copia .html de Atanor que se abre con ese círculo ya centrado,
+//    y borra las copias .html que ya no tienen su .json.
+// 3. Genera una imagen SVG de cada círculo en la bóveda de Obsidian (MetodoIcaro/Círculos/)
+//    y borra las imágenes que ya no corresponden a ningún círculo.
 // Uso (desde la carpeta MetodoIcaro):  node herramientas/sincronizar-circulos.js
 const fs = require('fs');
 const path = require('path');
@@ -13,20 +16,40 @@ const CARPETA = path.join(RAIZ, 'Gran Atanor', 'Círculos del Libro');
 const ATANOR = path.join(RAIZ, 'Gran Atanor', 'Atanor.html');
 const DESTINO_SVG = path.join(RAIZ, 'MetodoIcaro', 'Círculos');
 
+const GRUPOS = [
+    // Tablas sueltas: ordenadas por número de sombras
+    { nombre: 'Tablas', carpeta: CARPETA, orden: c => c.anillos[0].sombras.length },
+    // Combinados: ordenados por la tabla más pequeña que contienen
+    { nombre: 'Combinados', carpeta: path.join(CARPETA, 'Combinados'), orden: c => Math.min(...c.anillos.map(a => a.sombras.length)) }
+];
+
 function nombreBase(circulo) {
-    return circulo.nombre.replace('Pág.', 'Pág').replace(/\s*·\s*/g, ' - ').replace(/[\\/:*?"<>|]/g, '');
+    return circulo.nombre.replace(/[\\/:*?"<>|]/g, '');
 }
 
-// ---------- Leer la carpeta (ordenada por número de página) ----------
-const archivos = fs.readdirSync(CARPETA).filter(f => f.toLowerCase().endsWith('.json'))
-    .sort((a, b) => a.localeCompare(b, 'es', { numeric: true }));
-const circulos = [];
-archivos.forEach(f => {
-    const doc = JSON.parse(fs.readFileSync(path.join(CARPETA, f), 'utf8'));
-    if (doc.formato !== 'atanor-circulos' || !Array.isArray(doc.circulos)) {
-        throw new Error(`${f} no tiene el formato "atanor-circulos"`);
-    }
-    circulos.push(...doc.circulos);
+// ---------- Leer las carpetas ----------
+const circulos = [];     // en el orden en que aparecen en el selector
+const salidasHTML = [];  // { circulo, carpeta }
+GRUPOS.forEach(grupo => {
+    if (!fs.existsSync(grupo.carpeta)) return;
+    const delGrupo = [];
+    fs.readdirSync(grupo.carpeta).filter(f => f.toLowerCase().endsWith('.json')).forEach(f => {
+        const doc = JSON.parse(fs.readFileSync(path.join(grupo.carpeta, f), 'utf8'));
+        if (doc.formato !== 'atanor-circulos' || !Array.isArray(doc.circulos)) {
+            throw new Error(`${f} no tiene el formato "atanor-circulos"`);
+        }
+        doc.circulos.forEach(c => delGrupo.push({ ...c, grupo: grupo.nombre }));
+    });
+    delGrupo.sort((a, b) => grupo.orden(a) - grupo.orden(b) || a.nombre.localeCompare(b.nombre, 'es'));
+    delGrupo.forEach(c => { circulos.push(c); salidasHTML.push({ circulo: c, carpeta: grupo.carpeta }); });
+
+    // Borrar copias .html que ya no tienen su .json
+    fs.readdirSync(grupo.carpeta).filter(f => f.toLowerCase().endsWith('.html')).forEach(f => {
+        if (!fs.existsSync(path.join(grupo.carpeta, f.replace(/\.html$/i, '.json')))) {
+            fs.unlinkSync(path.join(grupo.carpeta, f));
+            console.log('Borrada copia sin .json:', f);
+        }
+    });
 });
 
 // ---------- 1. Atanor.html ----------
@@ -44,13 +67,13 @@ console.log(`Atanor.html: ${circulos.length} círculos del libro`);
 function escaparHTML(s) {
     return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
-circulos.forEach(circulo => {
+salidasHTML.forEach(({ circulo, carpeta }) => {
     const estado = { circulos: [], formas: [], trazos: [], dibujosLibres: [], plantillas: [circulo], encuadrar: true };
     const b64 = Buffer.from(JSON.stringify(estado), 'utf8').toString('base64');
     const copia = html
         .replace(/(<script id="state-data" type="application\/json">)[\s\S]*?(<\/script>)/, (_, ini, fin) => ini + b64 + fin)
         .replace(/<title>[\s\S]*?<\/title>/, `<title>${escaparHTML(circulo.nombre)} - Atanor</title>`);
-    const archivo = path.join(CARPETA, nombreBase(circulo) + '.html');
+    const archivo = path.join(carpeta, nombreBase(circulo) + '.html');
     fs.writeFileSync(archivo, copia, 'utf8');
     console.log('HTML:', path.relative(RAIZ, archivo));
 });
@@ -97,8 +120,15 @@ function circuloASVG(circulo) {
 }
 
 fs.mkdirSync(DESTINO_SVG, { recursive: true });
+const svgCreados = new Set();
 circulos.forEach(circulo => {
-    const archivo = path.join(DESTINO_SVG, nombreBase(circulo) + '.svg');
-    fs.writeFileSync(archivo, circuloASVG(circulo), 'utf8');
-    console.log('SVG:', path.relative(RAIZ, archivo));
+    const nombre = nombreBase(circulo) + '.svg';
+    fs.writeFileSync(path.join(DESTINO_SVG, nombre), circuloASVG(circulo), 'utf8');
+    svgCreados.add(nombre);
+    console.log('SVG:', path.join('MetodoIcaro', 'Círculos', nombre));
+});
+// Borrar imágenes que ya no corresponden a ningún círculo
+fs.readdirSync(DESTINO_SVG).filter(f => f.toLowerCase().endsWith('.svg') && !svgCreados.has(f)).forEach(f => {
+    fs.unlinkSync(path.join(DESTINO_SVG, f));
+    console.log('Borrada imagen sin círculo:', f);
 });
