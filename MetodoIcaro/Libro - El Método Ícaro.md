@@ -18,6 +18,10 @@ En la vista de grafo, los colores distinguen el libro, las tablas y las sombras.
 | ![[Péntada.svg\|200]] [[Péntada]] (5) | ![[Héxada.svg\|200]] [[Héxada]] (6) | ![[Hebdómada.svg\|200]] [[Hebdómada]] (7) |
 | ![[Ogdóada.svg\|200]] [[Ogdóada]] (8) | ![[Enéada.svg\|200]] [[Enéada]] (9) | ![[Década.svg\|200]] [[Década]] (10) |
 | ![[Dodécada.svg\|200]] [[Dodécada]] (12) | ![[Icosíada.svg\|200]] [[Icosíada]] (22) | ![[Icosióctada.svg\|200]] [[Icosióctada]] (28) |
+| ![[Octacontaóctada.svg\|200]] [[Octacontaóctada]] (88) | | |
+
+La [[Octacontaóctada]] (80 + 8, como la Icosióctada es 20 + 8) no viene del libro: son las 88 constelaciones
+oficiales, agregadas como tabla propia.
 
 ## Páginas
 

@@ -97,7 +97,8 @@ function textoVisible(sombra) {
 
 function circuloASVG(circulo) {
     const radioMax = Math.max(...circulo.anillos.map(a => a.radio));
-    const margen = 75, tam = (radioMax + margen) * 2, centro = tam / 2;
+    // El texto radial sobresale del círculo: necesita más margen
+    const margen = circulo.textoRadial ? 200 : 75, tam = (radioMax + margen) * 2, centro = tam / 2;
     const partes = [];
     partes.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${tam} ${tam}" width="${tam}" height="${tam}">`);
     partes.push(`<rect width="${tam}" height="${tam}" rx="24" fill="${FONDO}"/>`);
@@ -107,6 +108,8 @@ function circuloASVG(circulo) {
         partes.push(`<circle cx="${centro}" cy="${centro}" r="${anillo.radio}" fill="none" stroke="${LINEA}" stroke-width="1.5"/>`);
     });
 
+    // Mismo tamaño relativo que en Atanor (tamanoFuente 18 = 22 en el SVG)
+    const tamTexto = Math.round(22 * (circulo.tamanoFuente || 18) / 18);
     circulo.anillos.forEach(anillo => {
         const n = anillo.sombras.length;
         const inicio = (anillo.anguloInicial || 0) * Math.PI / 180;
@@ -114,8 +117,10 @@ function circuloASVG(circulo) {
             const angulo = inicio + (i * 2 * Math.PI / n) - Math.PI / 2;
             const x = centro + Math.cos(angulo) * anillo.radio;
             const y = centro + Math.sin(angulo) * anillo.radio;
-            const giro = circulo.textoRecto ? '' : ` transform="rotate(${(angulo + Math.PI / 2) * 180 / Math.PI} ${x.toFixed(1)} ${y.toFixed(1)})"`;
-            partes.push(`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}"${giro} font-family="${FUENTE_TEXTO}" font-size="22" font-weight="bold" fill="${TEXTO}" stroke="${FONDO}" stroke-width="8" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" dominant-baseline="central">${escaparXML(textoVisible(sombra))}</text>`);
+            // Igual que anguloTexto() en Atanor: radial (volteado a la izquierda), derecho o tangente
+            const rad = circulo.textoRadial ? (Math.cos(angulo) < 0 ? angulo + Math.PI : angulo) : circulo.textoRecto ? 0 : angulo + Math.PI / 2;
+            const giro = rad === 0 ? '' : ` transform="rotate(${(rad * 180 / Math.PI).toFixed(2)} ${x.toFixed(1)} ${y.toFixed(1)})"`;
+            partes.push(`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}"${giro} font-family="${FUENTE_TEXTO}" font-size="${tamTexto}" font-weight="bold" fill="${TEXTO}" stroke="${FONDO}" stroke-width="8" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" dominant-baseline="central">${escaparXML(textoVisible(sombra))}</text>`);
         });
     });
 
@@ -146,6 +151,11 @@ const LIBRO = 'Libro - El Método Ícaro';
 const AVISO = '%% Nota generada por herramientas/sincronizar-circulos.js: los cambios aquí se pierden al sincronizar. %%';
 
 const enlace = n => `[[${n}]]`;
+// Si la sombra visible es «símbolo + nombre» (🐉 Dragón), en las notas basta el símbolo
+function soloSimbolo(visible, nota) {
+    const v = visible.trim(), nombre = nota.replace(/ \(constelación\)$/, '');
+    return v.endsWith(' ' + nombre) ? v.slice(0, -nombre.length).trim() : v;
+}
 const celda = s => s.replace(/\|/g, '\\|');
 function enlaceAtanor(circulo) {
     const salida = salidasHTML.find(s => s.circulo === circulo);
@@ -162,7 +172,7 @@ tablasSueltas.forEach(t => {
         if (!apariciones.has(item.nota)) apariciones.set(item.nota, []);
         apariciones.get(item.nota).push({
             tabla: t.nombre, posicion: i + 1, total: anillo.sombras.length, orientacion: item.orientacion,
-            simbolo: partes[0].trim(), significado: partes.length > 1 ? partes.slice(1).join(':').trim() : ''
+            simbolo: soloSimbolo(partes[0], item.nota), significado: partes.length > 1 ? partes.slice(1).join(':').trim() : ''
         });
     });
 });
@@ -175,13 +185,15 @@ tablasSueltas.filter(t => t.anillos[0].items).forEach(t => {
     const filas = anillo.items.map((item, i) => {
         const partes = anillo.sombras[i].split(':');
         const significado = partes.length > 1 ? partes.slice(1).join(':').trim() : '';
-        return `| ${i + 1} | ${celda(partes[0].trim())} | ${enlace(item.nota)} | ${item.orientacion} | ${celda(significado)} |`;
+        return `| ${i + 1} | ${celda(soloSimbolo(partes[0], item.nota))} | ${enlace(item.nota)} | ${item.orientacion} | ${celda(significado)} |`;
     });
     fs.writeFileSync(path.join(DIR_TABLAS, t.nombre + '.md'), [
         '---', 'tags: [tabla]', `sombras: ${anillo.sombras.length}`, '---', AVISO, `# ${t.nombre}`, '',
-        `Tabla de **${anillo.sombras.length} sombras** del libro ${enlace(LIBRO)}.` + (t.fuente ? ` Fuente: ${t.fuente}.` : ''), '',
+        (!t.fuente || t.fuente.startsWith('El Método Ícaro')
+            ? `Tabla de **${anillo.sombras.length} sombras** del libro ${enlace(LIBRO)}.`
+            : `Tabla de **${anillo.sombras.length} sombras** para usar con el ${enlace(LIBRO)}.`) + (t.fuente ? ` Fuente: ${t.fuente}.` : ''), '',
         enlaceAtanor(t), '',
-        `![[${nombreBase(t)}.svg|360]]`, '',
+        `![[${nombreBase(t)}.svg|${anillo.sombras.length > 30 ? 720 : 360}]]`, '',
         '## Sombras', 'En el orden del círculo: la primera y las demás en sentido horario.', '',
         '| # | Símbolo | Sombra | Orientación | Significado |', '|---|---|---|---|---|', ...filas, ''
     ].join('\n'), 'utf8');
@@ -200,7 +212,7 @@ for (const [nota, datos] of apariciones) {
     const auto = [
         '%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%',
         '## En el Método Ícaro',
-        ...datos.map(d => `- Sombra ${d.posicion} de ${d.total} de la ${enlace(d.tabla)} · ${d.simbolo} · hacia el ${d.orientacion.toLowerCase()}` + (d.significado ? ` · ${d.significado}` : '')),
+        ...datos.map(d => `- Sombra ${d.posicion} de ${d.total} de ${d.tabla.endsWith('s') ? 'las' : 'la'} ${enlace(d.tabla)} · ${d.simbolo} · hacia el ${d.orientacion.toLowerCase()}` + (d.significado ? ` · ${d.significado}` : '')),
         '%% auto-fin %%'
     ].join('\n');
     let texto = fs.existsSync(archivo) ? fs.readFileSync(archivo, 'utf8')

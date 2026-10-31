@@ -680,6 +680,13 @@ function cargarEstadoInicial() {
 
 let encuadrarAlCargar = false;
 
+// Giro del texto de una sombra situada en "angle": radial (hacia afuera, volteado en la mitad
+// izquierda para que se lea), siempre derecho, o tangente al anillo (gira con él)
+function anguloTexto(c, angle) {
+    if(c.textoRadial) return Math.cos(angle) < 0 ? angle + Math.PI : angle;
+    return c.textoRecto ? 0 : angle + Math.PI/2;
+}
+
 // Ajusta la cámara para que todos los círculos quepan en pantalla
 function encuadrarCirculos() {
     if(circulos.length === 0) return;
@@ -689,7 +696,9 @@ function encuadrarCirculos() {
         minX = Math.min(minX, c.x - r); maxX = Math.max(maxX, c.x + r);
         minY = Math.min(minY, c.y - r); maxY = Math.max(maxY, c.y + r);
     });
-    cam.zoom = Math.min(canvas.width / (maxX - minX), canvas.height / (maxY - minY), 1.5);
+    // El texto radial sobresale del círculo con tamaño fijo en pantalla: se reserva un margen extra
+    let extra = circulos.some(c => c.textoRadial) ? 220 : 0;
+    cam.zoom = Math.min((canvas.width - extra) / (maxX - minX), (canvas.height - extra) / (maxY - minY), 1.5);
     cam.x = canvas.width/2 - (minX + maxX)/2 * cam.zoom;
     cam.y = canvas.height/2 - (minY + maxY)/2 * cam.zoom;
 }
@@ -1527,6 +1536,466 @@ const CIRCULOS_LIBRO = /*INICIO-CIRCULOS-LIBRO*/[
         "grupo": "Tablas"
     },
     {
+        "nombre": "Octacontaóctada",
+        "fuente": "Las 88 constelaciones oficiales de la Unión Astronómica Internacional, ordenadas por la ascensión recta de su centro y alineadas con la Dodécada (no es una tabla del libro)",
+        "estilo": "normal",
+        "tamanoFuente": 12,
+        "anillos": [
+            {
+                "radio": 600,
+                "anguloInicial": 277,
+                "sombras": [
+                    "🗿 Escultor: Sculptor · Scl",
+                    "♓︎ Piscis: Pisces · Psc",
+                    "👸 Andrómeda: Andromeda · And",
+                    "🔥 Fénix: Phoenix · Phe",
+                    "🪑 Casiopea: Cassiopeia · Cas",
+                    "🐋 Ballena: Cetus · Cet",
+                    "🔺 Triángulo: Triangulum · Tri",
+                    "🪱 Hidra Macho: Hydrus · Hyi",
+                    "♈︎ Aries: Ari",
+                    "⚗️ Horno: Fornax · For",
+                    "⚔️ Perseo: Perseus · Per",
+                    "🌊 Erídano: Eridanus · Eri",
+                    "🕰️ Reloj: Horologium · Hor",
+                    "🎯 Retículo: Reticulum · Ret",
+                    "🔨 Cincel: Caelum · Cae",
+                    "♉︎ Tauro: Taurus · Tau",
+                    "🐠 Dorado: Dor",
+                    "⛰️ Mesa: Mensa · Men",
+                    "🐇 Liebre: Lepus · Lep",
+                    "🏹 Orión: Orion · Ori",
+                    "🦒 Jirafa: Camelopardalis · Cam",
+                    "🎨 Pintor: Pictor · Pic",
+                    "🕊️ Paloma: Columba · Col",
+                    "🏇 Auriga: Aur",
+                    "🐕 Can Mayor: Canis Major · CMa",
+                    "♊︎ Géminis: Gemini · Gem",
+                    "🦄 Unicornio: Monoceros · Mon",
+                    "🚢 Popa: Puppis · Pup",
+                    "🐶 Can Menor: Canis Minor · CMi",
+                    "🐡 Pez Volador: Volans · Vol",
+                    "🐈 Lince: Lynx · Lyn",
+                    "♋︎ Cáncer: Cancer · Cnc",
+                    "⚓ Quilla: Carina · Car",
+                    "🧭 Brújula: Pyxis · Pyx",
+                    "⛵ Vela: Vel",
+                    "🦁 León Menor: Leo Minor · LMi",
+                    "💨 Máquina Neumática: Antlia · Ant",
+                    "📏 Sextante: Sextans · Sex",
+                    "🦎 Camaleón: Chamaeleon · Cha",
+                    "♌︎ Leo",
+                    "🐻 Osa Mayor: Ursa Major · UMa",
+                    "🏆 Copa: Crater · Crt",
+                    "🐲 Hidra: Hydra · Hya",
+                    "✝️ Cruz del Sur: Crux · Cru",
+                    "🪶 Cuervo: Corvus · Crv",
+                    "🪰 Mosca: Musca · Mus",
+                    "💇 Cabellera de Berenice: Coma Berenices · Com",
+                    "🐎 Centauro: Centaurus · Cen",
+                    "🐾 Lebreles: Canes Venatici · CVn",
+                    "♍︎ Virgo: Vir",
+                    "⭕ Compás: Circinus · Cir",
+                    "🐂 Boyero: Boötes · Boo",
+                    "🧸 Osa Menor: Ursa Minor · UMi",
+                    "🐉 Dragón: Draco · Dra",
+                    "♎︎ Libra: Lib",
+                    "🐺 Lobo: Lupus · Lup",
+                    "👑 Corona Boreal: Corona Borealis · CrB",
+                    "📐 Escuadra: Norma · Nor",
+                    "🐦 Ave del Paraíso: Apus · Aps",
+                    "🔻 Triángulo Austral: Triangulum Australe · TrA",
+                    "♏︎ Escorpio: Scorpius · Sco",
+                    "🐍 Serpiente: Serpens · Ser",
+                    "🕯️ Altar: Ara",
+                    "💪 Hércules: Hercules · Her",
+                    "⚕️ Ofiuco: Ophiuchus · Oph",
+                    "🏵️ Corona Austral: Corona Australis · CrA",
+                    "🛡️ Escudo: Scutum · Sct",
+                    "🎼 Lira: Lyra · Lyr",
+                    "♐︎ Sagitario: Sagittarius · Sgr",
+                    "🔭 Telescopio: Telescopium · Tel",
+                    "🦚 Pavo: Pav",
+                    "🦅 Águila: Aquila · Aql",
+                    "↗️ Flecha: Sagitta · Sge",
+                    "🦊 Zorra: Vulpecula · Vul",
+                    "🦢 Cisne: Cygnus · Cyg",
+                    "🐬 Delfín: Delphinus · Del",
+                    "♑︎ Capricornio: Capricornus · Cap",
+                    "🔬 Microscopio: Microscopium · Mic",
+                    "🐴 Caballito: Equuleus · Equ",
+                    "🛶 Indio: Indus · Ind",
+                    "🤴 Cefeo: Cepheus · Cep",
+                    "♒︎ Acuario: Aquarius · Aqr",
+                    "🐟 Pez Austral: Piscis Austrinus · PsA",
+                    "🦩 Grulla: Grus · Gru",
+                    "🐊 Lagarto: Lacerta · Lac",
+                    "🪽 Pegaso: Pegasus · Peg",
+                    "🗺️ Octante: Octans · Oct",
+                    "🦜 Tucán: Tucana · Tuc"
+                ],
+                "items": [
+                    {
+                        "nota": "Escultor",
+                        "orientacion": "Oeste"
+                    },
+                    {
+                        "nota": "Piscis (constelación)",
+                        "orientacion": "Oeste"
+                    },
+                    {
+                        "nota": "Andrómeda",
+                        "orientacion": "Oeste"
+                    },
+                    {
+                        "nota": "Fénix",
+                        "orientacion": "Oeste"
+                    },
+                    {
+                        "nota": "Casiopea",
+                        "orientacion": "Noroeste"
+                    },
+                    {
+                        "nota": "Ballena",
+                        "orientacion": "Noroeste"
+                    },
+                    {
+                        "nota": "Triángulo",
+                        "orientacion": "Noroeste"
+                    },
+                    {
+                        "nota": "Hidra Macho",
+                        "orientacion": "Noroeste"
+                    },
+                    {
+                        "nota": "Aries (constelación)",
+                        "orientacion": "Noroeste"
+                    },
+                    {
+                        "nota": "Horno",
+                        "orientacion": "Noroeste"
+                    },
+                    {
+                        "nota": "Perseo",
+                        "orientacion": "Noroeste"
+                    },
+                    {
+                        "nota": "Erídano",
+                        "orientacion": "Noroeste"
+                    },
+                    {
+                        "nota": "Reloj",
+                        "orientacion": "Noroeste"
+                    },
+                    {
+                        "nota": "Retículo",
+                        "orientacion": "Noroeste"
+                    },
+                    {
+                        "nota": "Cincel",
+                        "orientacion": "Noroeste"
+                    },
+                    {
+                        "nota": "Tauro (constelación)",
+                        "orientacion": "Norte"
+                    },
+                    {
+                        "nota": "Dorado",
+                        "orientacion": "Norte"
+                    },
+                    {
+                        "nota": "Mesa",
+                        "orientacion": "Norte"
+                    },
+                    {
+                        "nota": "Liebre",
+                        "orientacion": "Norte"
+                    },
+                    {
+                        "nota": "Orión",
+                        "orientacion": "Norte"
+                    },
+                    {
+                        "nota": "Jirafa",
+                        "orientacion": "Norte"
+                    },
+                    {
+                        "nota": "Pintor",
+                        "orientacion": "Norte"
+                    },
+                    {
+                        "nota": "Paloma",
+                        "orientacion": "Norte"
+                    },
+                    {
+                        "nota": "Auriga",
+                        "orientacion": "Norte"
+                    },
+                    {
+                        "nota": "Can Mayor",
+                        "orientacion": "Norte"
+                    },
+                    {
+                        "nota": "Géminis (constelación)",
+                        "orientacion": "Norte"
+                    },
+                    {
+                        "nota": "Unicornio",
+                        "orientacion": "Noreste"
+                    },
+                    {
+                        "nota": "Popa",
+                        "orientacion": "Noreste"
+                    },
+                    {
+                        "nota": "Can Menor",
+                        "orientacion": "Noreste"
+                    },
+                    {
+                        "nota": "Pez Volador",
+                        "orientacion": "Noreste"
+                    },
+                    {
+                        "nota": "Lince",
+                        "orientacion": "Noreste"
+                    },
+                    {
+                        "nota": "Cáncer (constelación)",
+                        "orientacion": "Noreste"
+                    },
+                    {
+                        "nota": "Quilla",
+                        "orientacion": "Noreste"
+                    },
+                    {
+                        "nota": "Brújula",
+                        "orientacion": "Noreste"
+                    },
+                    {
+                        "nota": "Vela",
+                        "orientacion": "Noreste"
+                    },
+                    {
+                        "nota": "León Menor",
+                        "orientacion": "Noreste"
+                    },
+                    {
+                        "nota": "Máquina Neumática",
+                        "orientacion": "Noreste"
+                    },
+                    {
+                        "nota": "Sextante",
+                        "orientacion": "Este"
+                    },
+                    {
+                        "nota": "Camaleón",
+                        "orientacion": "Este"
+                    },
+                    {
+                        "nota": "Leo (constelación)",
+                        "orientacion": "Este"
+                    },
+                    {
+                        "nota": "Osa Mayor",
+                        "orientacion": "Este"
+                    },
+                    {
+                        "nota": "Copa",
+                        "orientacion": "Este"
+                    },
+                    {
+                        "nota": "Hidra",
+                        "orientacion": "Este"
+                    },
+                    {
+                        "nota": "Cruz del Sur",
+                        "orientacion": "Este"
+                    },
+                    {
+                        "nota": "Cuervo",
+                        "orientacion": "Este"
+                    },
+                    {
+                        "nota": "Mosca",
+                        "orientacion": "Este"
+                    },
+                    {
+                        "nota": "Cabellera de Berenice",
+                        "orientacion": "Este"
+                    },
+                    {
+                        "nota": "Centauro",
+                        "orientacion": "Este"
+                    },
+                    {
+                        "nota": "Lebreles",
+                        "orientacion": "Sureste"
+                    },
+                    {
+                        "nota": "Virgo (constelación)",
+                        "orientacion": "Sureste"
+                    },
+                    {
+                        "nota": "Compás",
+                        "orientacion": "Sureste"
+                    },
+                    {
+                        "nota": "Boyero",
+                        "orientacion": "Sureste"
+                    },
+                    {
+                        "nota": "Osa Menor",
+                        "orientacion": "Sureste"
+                    },
+                    {
+                        "nota": "Dragón",
+                        "orientacion": "Sureste"
+                    },
+                    {
+                        "nota": "Libra (constelación)",
+                        "orientacion": "Sureste"
+                    },
+                    {
+                        "nota": "Lobo",
+                        "orientacion": "Sureste"
+                    },
+                    {
+                        "nota": "Corona Boreal",
+                        "orientacion": "Sureste"
+                    },
+                    {
+                        "nota": "Escuadra",
+                        "orientacion": "Sureste"
+                    },
+                    {
+                        "nota": "Ave del Paraíso",
+                        "orientacion": "Sureste"
+                    },
+                    {
+                        "nota": "Triángulo Austral",
+                        "orientacion": "Sur"
+                    },
+                    {
+                        "nota": "Escorpio (constelación)",
+                        "orientacion": "Sur"
+                    },
+                    {
+                        "nota": "Serpiente",
+                        "orientacion": "Sur"
+                    },
+                    {
+                        "nota": "Altar",
+                        "orientacion": "Sur"
+                    },
+                    {
+                        "nota": "Hércules",
+                        "orientacion": "Sur"
+                    },
+                    {
+                        "nota": "Ofiuco",
+                        "orientacion": "Sur"
+                    },
+                    {
+                        "nota": "Corona Austral",
+                        "orientacion": "Sur"
+                    },
+                    {
+                        "nota": "Escudo",
+                        "orientacion": "Sur"
+                    },
+                    {
+                        "nota": "Lira",
+                        "orientacion": "Sur"
+                    },
+                    {
+                        "nota": "Sagitario (constelación)",
+                        "orientacion": "Sur"
+                    },
+                    {
+                        "nota": "Telescopio",
+                        "orientacion": "Sur"
+                    },
+                    {
+                        "nota": "Pavo",
+                        "orientacion": "Suroeste"
+                    },
+                    {
+                        "nota": "Águila",
+                        "orientacion": "Suroeste"
+                    },
+                    {
+                        "nota": "Flecha",
+                        "orientacion": "Suroeste"
+                    },
+                    {
+                        "nota": "Zorra",
+                        "orientacion": "Suroeste"
+                    },
+                    {
+                        "nota": "Cisne",
+                        "orientacion": "Suroeste"
+                    },
+                    {
+                        "nota": "Delfín",
+                        "orientacion": "Suroeste"
+                    },
+                    {
+                        "nota": "Capricornio (constelación)",
+                        "orientacion": "Suroeste"
+                    },
+                    {
+                        "nota": "Microscopio",
+                        "orientacion": "Suroeste"
+                    },
+                    {
+                        "nota": "Caballito",
+                        "orientacion": "Suroeste"
+                    },
+                    {
+                        "nota": "Indio",
+                        "orientacion": "Suroeste"
+                    },
+                    {
+                        "nota": "Cefeo",
+                        "orientacion": "Suroeste"
+                    },
+                    {
+                        "nota": "Acuario (constelación)",
+                        "orientacion": "Oeste"
+                    },
+                    {
+                        "nota": "Pez Austral",
+                        "orientacion": "Oeste"
+                    },
+                    {
+                        "nota": "Grulla",
+                        "orientacion": "Oeste"
+                    },
+                    {
+                        "nota": "Lagarto",
+                        "orientacion": "Oeste"
+                    },
+                    {
+                        "nota": "Pegaso",
+                        "orientacion": "Oeste"
+                    },
+                    {
+                        "nota": "Octante",
+                        "orientacion": "Oeste"
+                    },
+                    {
+                        "nota": "Tucán",
+                        "orientacion": "Oeste"
+                    }
+                ]
+            }
+        ],
+        "textoRadial": true,
+        "radioCentral": 300,
+        "mostrarLineasLulianas": true,
+        "grupo": "Tablas"
+    },
+    {
         "nombre": "Díada, Tétrada, Héxada y Ogdóada",
         "fuente": "El Método Ícaro, págs. 43–44 (Ilustración 1)",
         "estilo": "normal",
@@ -1722,6 +2191,128 @@ const CIRCULOS_LIBRO = /*INICIO-CIRCULOS-LIBRO*/[
             }
         ],
         "grupo": "Combinados"
+    },
+    {
+        "nombre": "Dodécada y Octacontaóctada",
+        "fuente": "Combinación propia: la Dodécada del libro (págs. 47–48) dentro de las 88 constelaciones ordenadas por ascensión recta, para comparar cada signo con su constelación",
+        "estilo": "normal",
+        "textoRadial": true,
+        "tamanoFuente": 12,
+        "anillos": [
+            {
+                "radio": 330,
+                "anguloInicial": 15,
+                "sombras": [
+                    "♊︎: Géminis (Norte)",
+                    "♋︎: Cáncer (Este)",
+                    "♌︎: Leo (Este)",
+                    "♍︎: Virgo (Este)",
+                    "♎︎: Libra (Este)",
+                    "♏︎: Escorpio (Sur)",
+                    "♐︎: Sagitario (Sur)",
+                    "♑︎: Capricornio (Oeste)",
+                    "♒︎: Acuario (Oeste)",
+                    "♓︎: Piscis (Oeste)",
+                    "♈︎: Aries (Oeste)",
+                    "♉︎: Tauro (Norte)"
+                ]
+            },
+            {
+                "radio": 600,
+                "anguloInicial": 277,
+                "sombras": [
+                    "🗿 Escultor: Sculptor · Scl",
+                    "♓︎ Piscis: Pisces · Psc",
+                    "👸 Andrómeda: Andromeda · And",
+                    "🔥 Fénix: Phoenix · Phe",
+                    "🪑 Casiopea: Cassiopeia · Cas",
+                    "🐋 Ballena: Cetus · Cet",
+                    "🔺 Triángulo: Triangulum · Tri",
+                    "🪱 Hidra Macho: Hydrus · Hyi",
+                    "♈︎ Aries: Ari",
+                    "⚗️ Horno: Fornax · For",
+                    "⚔️ Perseo: Perseus · Per",
+                    "🌊 Erídano: Eridanus · Eri",
+                    "🕰️ Reloj: Horologium · Hor",
+                    "🎯 Retículo: Reticulum · Ret",
+                    "🔨 Cincel: Caelum · Cae",
+                    "♉︎ Tauro: Taurus · Tau",
+                    "🐠 Dorado: Dor",
+                    "⛰️ Mesa: Mensa · Men",
+                    "🐇 Liebre: Lepus · Lep",
+                    "🏹 Orión: Orion · Ori",
+                    "🦒 Jirafa: Camelopardalis · Cam",
+                    "🎨 Pintor: Pictor · Pic",
+                    "🕊️ Paloma: Columba · Col",
+                    "🏇 Auriga: Aur",
+                    "🐕 Can Mayor: Canis Major · CMa",
+                    "♊︎ Géminis: Gemini · Gem",
+                    "🦄 Unicornio: Monoceros · Mon",
+                    "🚢 Popa: Puppis · Pup",
+                    "🐶 Can Menor: Canis Minor · CMi",
+                    "🐡 Pez Volador: Volans · Vol",
+                    "🐈 Lince: Lynx · Lyn",
+                    "♋︎ Cáncer: Cancer · Cnc",
+                    "⚓ Quilla: Carina · Car",
+                    "🧭 Brújula: Pyxis · Pyx",
+                    "⛵ Vela: Vel",
+                    "🦁 León Menor: Leo Minor · LMi",
+                    "💨 Máquina Neumática: Antlia · Ant",
+                    "📏 Sextante: Sextans · Sex",
+                    "🦎 Camaleón: Chamaeleon · Cha",
+                    "♌︎ Leo",
+                    "🐻 Osa Mayor: Ursa Major · UMa",
+                    "🏆 Copa: Crater · Crt",
+                    "🐲 Hidra: Hydra · Hya",
+                    "✝️ Cruz del Sur: Crux · Cru",
+                    "🪶 Cuervo: Corvus · Crv",
+                    "🪰 Mosca: Musca · Mus",
+                    "💇 Cabellera de Berenice: Coma Berenices · Com",
+                    "🐎 Centauro: Centaurus · Cen",
+                    "🐾 Lebreles: Canes Venatici · CVn",
+                    "♍︎ Virgo: Vir",
+                    "⭕ Compás: Circinus · Cir",
+                    "🐂 Boyero: Boötes · Boo",
+                    "🧸 Osa Menor: Ursa Minor · UMi",
+                    "🐉 Dragón: Draco · Dra",
+                    "♎︎ Libra: Lib",
+                    "🐺 Lobo: Lupus · Lup",
+                    "👑 Corona Boreal: Corona Borealis · CrB",
+                    "📐 Escuadra: Norma · Nor",
+                    "🐦 Ave del Paraíso: Apus · Aps",
+                    "🔻 Triángulo Austral: Triangulum Australe · TrA",
+                    "♏︎ Escorpio: Scorpius · Sco",
+                    "🐍 Serpiente: Serpens · Ser",
+                    "🕯️ Altar: Ara",
+                    "💪 Hércules: Hercules · Her",
+                    "⚕️ Ofiuco: Ophiuchus · Oph",
+                    "🏵️ Corona Austral: Corona Australis · CrA",
+                    "🛡️ Escudo: Scutum · Sct",
+                    "🎼 Lira: Lyra · Lyr",
+                    "♐︎ Sagitario: Sagittarius · Sgr",
+                    "🔭 Telescopio: Telescopium · Tel",
+                    "🦚 Pavo: Pav",
+                    "🦅 Águila: Aquila · Aql",
+                    "↗️ Flecha: Sagitta · Sge",
+                    "🦊 Zorra: Vulpecula · Vul",
+                    "🦢 Cisne: Cygnus · Cyg",
+                    "🐬 Delfín: Delphinus · Del",
+                    "♑︎ Capricornio: Capricornus · Cap",
+                    "🔬 Microscopio: Microscopium · Mic",
+                    "🐴 Caballito: Equuleus · Equ",
+                    "🛶 Indio: Indus · Ind",
+                    "🤴 Cefeo: Cepheus · Cep",
+                    "♒︎ Acuario: Aquarius · Aqr",
+                    "🐟 Pez Austral: Piscis Austrinus · PsA",
+                    "🦩 Grulla: Grus · Gru",
+                    "🐊 Lagarto: Lacerta · Lac",
+                    "🪽 Pegaso: Pegasus · Peg",
+                    "🗺️ Octante: Octans · Oct",
+                    "🦜 Tucán: Tucana · Tuc"
+                ]
+            }
+        ],
+        "grupo": "Combinados"
     }
 ]/*FIN-CIRCULOS-LIBRO*/;
 
@@ -1744,7 +2335,7 @@ function plantillaACirculo(p, x, y) {
         id: Date.now() + Math.random(), nombre: p.nombre || '',
         x: x, y: y,
         tamanoFuente: p.tamanoFuente || 18, proporcionFuente: p.proporcionFuente || 1.0,
-        estilo: p.estilo || 'normal', textoRecto: !!p.textoRecto,
+        estilo: p.estilo || 'normal', textoRecto: !!p.textoRecto, textoRadial: !!p.textoRadial,
         mostrarLineasLulianas: p.mostrarLineasLulianas !== false, colorLineasLulianas: p.colorLineasLulianas || '#666666',
         transparenteLuliano: !!p.transparenteLuliano,
         radioCentral: p.radioCentral !== undefined ? p.radioCentral : 35,
@@ -1759,7 +2350,7 @@ function plantillaACirculo(p, x, y) {
 function circuloAPlantilla(c, idx) {
     return {
         nombre: c.nombre || `Círculo ${idx + 1}`,
-        estilo: c.estilo, textoRecto: !!c.textoRecto,
+        estilo: c.estilo, textoRecto: !!c.textoRecto, textoRadial: !!c.textoRadial,
         x: Math.round(c.x), y: Math.round(c.y),
         tamanoFuente: c.tamanoFuente, proporcionFuente: c.proporcionFuente,
         radioCentral: c.radioCentral,
@@ -2039,8 +2630,9 @@ function dibujar() {
                         ctx.moveTo(c.x, c.y); // Línea hacia el centro absoluto
                         ctx.lineTo(pxA, pyA);
                         
-                        // Líneas que conectan con los demás vértices interiores
-                        for(let j=i+1; j<anillo.size; j++) {
+                        // Líneas que conectan con los demás vértices interiores.
+                        // Con más de 28 posiciones serían miles de líneas y taparían el círculo.
+                        if(anillo.size <= 28) for(let j=i+1; j<anillo.size; j++) {
                             let angleB = anillo.rotacion + (j * 2 * Math.PI / anillo.size) - Math.PI/2;
                             ctx.moveTo(pxA, pyA);
                             ctx.lineTo(c.x + Math.cos(angleB)*radioInterior, c.y + Math.sin(angleB)*radioInterior);
@@ -2129,7 +2721,7 @@ function dibujar() {
                         }
                     } else if (img.complete && img.src) {
                         let imgSize = Math.min((anillo.radio - radioInterior) * 0.8, (radioTexto * 2 * Math.PI / anillo.size) * 0.8);
-                        ctx.save(); ctx.translate(px, py); ctx.rotate(c.textoRecto ? 0 : angle + Math.PI/2);
+                        ctx.save(); ctx.translate(px, py); ctx.rotate(anguloTexto(c, angle));
                         ctx.drawImage(img, -imgSize/2, -imgSize/2, imgSize, imgSize); ctx.restore();
                     }
                 } else if (isLatex) {
@@ -2169,7 +2761,7 @@ function dibujar() {
                     let imgW = (img && img.complete && img.width) ? img.width * scale : tamanoReal;
                     let imgH = (img && img.complete && img.height) ? img.height * scale : tamanoReal;
                     
-                    ctx.save(); ctx.translate(px, py); ctx.rotate(c.textoRecto ? 0 : angle + Math.PI/2);
+                    ctx.save(); ctx.translate(px, py); ctx.rotate(anguloTexto(c, angle));
                     ctx.fillStyle = colorFondoTexto;
                     ctx.fillRect(-imgW/2 - pad, -imgH/2 - pad, imgW + (pad*2), imgH + (pad*2));
                     
@@ -2181,7 +2773,8 @@ function dibujar() {
                 } else {
                     // 3. Lógica para Texto Normal (Incluyendo Estilo Luliano)
                     txtVisual = txtVisual + '\uFE0E';
-                    if(c.estilo === 'luliano') {
+                    // Luliano curva el texto sobre el anillo, salvo en orientación radial (nombres largos)
+                    if(c.estilo === 'luliano' && !c.textoRadial) {
                         ctx.save();
                         let anchoTotal = ctx.measureText(txtVisual).width;
                         let spanAngulo = anchoTotal / radioTexto;
@@ -2201,7 +2794,7 @@ function dibujar() {
                         }
                         ctx.restore();
                     } else {
-                        ctx.save(); ctx.translate(px, py); ctx.rotate(c.textoRecto ? 0 : angle + Math.PI/2);
+                        ctx.save(); ctx.translate(px, py); ctx.rotate(anguloTexto(c, angle));
                         ctx.fillStyle = colorFondoTexto;
                         let tw = ctx.measureText(txtVisual).width; let padding = 4 / cam.zoom;
                         ctx.fillRect(-tw/2 - padding, -tamanoReal/2 - padding, tw + (padding*2), tamanoReal + (padding*2));
@@ -2600,10 +3193,12 @@ function actualizarPanelPropiedades() {
                     <option value="normal" ${c.estilo!=='luliano'?'selected':''}>Clásico (Renglón invisible)</option>
                     <option value="luliano" ${c.estilo==='luliano'?'selected':''}>Luliano (Celdas Curvas)</option>
                  </select>
-                 <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
-                    <input type="checkbox" id="prop-texto-recto" ${c.textoRecto ? 'checked' : ''} onchange="seleccion.obj.textoRecto=this.checked; dibujar()" style="width:auto; margin:0;">
-                    <label for="prop-texto-recto" style="margin:0; text-transform:none;">Texto siempre derecho (no gira con el anillo)</label>
-                 </div>`;
+                 <label>Orientación del Texto</label>
+                 <select onchange="seleccion.obj.textoRecto=(this.value==='recto'); seleccion.obj.textoRadial=(this.value==='radial'); dibujar()" style="margin-bottom:10px;">
+                    <option value="gira" ${!c.textoRecto && !c.textoRadial ? 'selected' : ''}>Gira con el anillo</option>
+                    <option value="recto" ${c.textoRecto && !c.textoRadial ? 'selected' : ''}>Siempre derecho</option>
+                    <option value="radial" ${c.textoRadial ? 'selected' : ''}>Radial (hacia afuera, para nombres largos)</option>
+                 </select>`;
                  
         if (c.estilo === 'luliano') {
             html += `<div style="display:flex; align-items:center; gap:10px; margin-bottom:5px;">
