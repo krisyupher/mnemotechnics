@@ -56,6 +56,13 @@ GRUPOS.forEach(grupo => {
     });
 });
 
+// Los anillos de los combinados llevan el nombre de su tabla, para que Atanor los agregue al Módulo de Tablas
+const tablaPorSombras = new Map(circulos.filter(c => c.grupo === 'Tablas').map(t => [JSON.stringify(t.anillos[0].sombras), t.nombre]));
+circulos.filter(c => c.grupo === 'Combinados').forEach(c => c.anillos.forEach(a => {
+    const nombre = tablaPorSombras.get(JSON.stringify(a.sombras));
+    if (nombre && !a.nombre) a.nombre = nombre;
+}));
+
 // ---------- 1. Atanor.html ----------
 let html = fs.readFileSync(ATANOR, 'utf8');
 const marcas = /(\/\*INICIO-CIRCULOS-LIBRO\*\/)[\s\S]*?(\/\*FIN-CIRCULOS-LIBRO\*\/)/;
