@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Sombra 6 de 7 de la [[Hebdómada]] · ☿ · hacia el oeste · Mercurio (Oeste)
+- Posición 6 de 7 en [[Hebdómada]] · ☿ · hacia el oeste · Mercurio (Oeste)
 %% auto-fin %%

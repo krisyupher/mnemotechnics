@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Sombra 12 de 22 de la [[Icosíada]] · ל · hacia el norte · Lámed
+- Posición 12 de 22 en [[Icosíada]] · ל · hacia el norte · Lámed
 %% auto-fin %%

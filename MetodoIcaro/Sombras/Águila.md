@@ -7,5 +7,5 @@ tags: [sombra, constelación]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Sombra 72 de 88 de la [[Octacontaóctada]] · 🦅 · hacia el suroeste · Aquila · Aql
+- Posición 72 de 88 en [[Octacontaóctada]] · 🦅 · hacia el suroeste · Aquila · Aql
 %% auto-fin %%

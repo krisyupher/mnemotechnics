@@ -9,5 +9,5 @@ Tus notas a lápiz: **Superyó**.
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Sombra 2 de 3 de la [[Tríada]] · 🜍 · hacia el sur · Azufre · Alma sensitiva (Sur)
+- Posición 2 de 3 en [[Tríada]] · 🜍 · hacia el sur · Azufre · Alma sensitiva (Sur)
 %% auto-fin %%

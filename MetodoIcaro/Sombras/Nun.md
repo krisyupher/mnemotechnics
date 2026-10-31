@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Sombra 14 de 22 de la [[Icosíada]] · נ · hacia el noreste · Nun
+- Posición 14 de 22 en [[Icosíada]] · נ · hacia el noreste · Nun
 %% auto-fin %%

@@ -7,5 +7,5 @@ Elemento de lo sutil y del movimiento. En la [[Tétrada]] (🜁) se une a la **p
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Sombra 4 de 4 de la [[Tétrada]] · 🜁 · hacia el oeste · Aire · Practicidad (Oeste)
+- Posición 4 de 4 en [[Tétrada]] · 🜁 · hacia el oeste · Aire · Practicidad (Oeste)
 %% auto-fin %%

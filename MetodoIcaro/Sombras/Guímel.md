@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Sombra 3 de 22 de la [[Icosíada]] · ג · hacia el suroeste · Guímel
+- Posición 3 de 22 en [[Icosíada]] · ג · hacia el suroeste · Guímel
 %% auto-fin %%

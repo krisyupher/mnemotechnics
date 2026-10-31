@@ -1,0 +1,332 @@
+{
+  "formato": "atanor-circulos",
+  "version": 1,
+  "descripcion": "anguloInicial: grados en sentido horario desde el norte (arriba) donde va la primera sombra; las demás siguen en sentido horario. En cada sombra solo se dibuja el texto antes de \":\"; lo demás es su significado.",
+  "circulos": [
+    {
+      "nombre": "Nombres de los Caballeros",
+      "fuente": "Caballeros de Saint Seiya (Los Caballeros del Zodiaco, serie clásica), en la posición de su constelación; «?» donde la constelación no tiene caballero",
+      "estilo": "normal",
+      "textoRadial": true,
+      "tamanoFuente": 12,
+      "anillos": [
+        {
+          "radio": 600,
+          "anguloInicial": 277,
+          "sombras": [
+            "?",
+            "Afrodita: Caballero de Oro",
+            "Shun: Caballero de Bronce",
+            "Ikki: Caballero de Bronce",
+            "?",
+            "Moses: Caballero de Plata",
+            "?",
+            "?",
+            "Mu: Caballero de Oro",
+            "?",
+            "Algol: Caballero de Plata",
+            "?",
+            "?",
+            "?",
+            "?",
+            "Aldebarán: Caballero de Oro",
+            "Ushio: Caballero de Acero",
+            "?",
+            "?",
+            "Jäger: Caballero de Plata",
+            "?",
+            "?",
+            "?",
+            "Capella: Caballero de Plata",
+            "Sirius: Caballero de Plata",
+            "Saga: Caballero de Oro",
+            "Jabu: Caballero de Bronce",
+            "?",
+            "?",
+            "?",
+            "?",
+            "Máscara de Muerte: Caballero de Oro",
+            "?",
+            "?",
+            "?",
+            "Ban: Caballero de Bronce",
+            "?",
+            "?",
+            "June: Caballero de Bronce",
+            "Aioria: Caballero de Oro",
+            "Geki: Caballero de Bronce",
+            "?",
+            "Ichi: Caballero de Bronce",
+            "?",
+            "Jamian: Caballero de Plata",
+            "Dio: Caballero de Plata",
+            "?",
+            "Babel: Caballero de Plata",
+            "Asterion: Caballero de Plata",
+            "Shaka: Caballero de Oro",
+            "?",
+            "?",
+            "?",
+            "Shiryu: Caballero de Bronce",
+            "Dohko: Caballero de Oro",
+            "Nachi: Caballero de Bronce",
+            "?",
+            "?",
+            "?",
+            "?",
+            "Milo: Caballero de Oro",
+            "?",
+            "Nicol: Caballero de Plata",
+            "Algethi: Caballero de Plata",
+            "Shaina: Caballero de Plata",
+            "?",
+            "?",
+            "Orphée: Caballero de Plata",
+            "Aioros: Caballero de Oro",
+            "?",
+            "Shiva: Caballero de Plata",
+            "Marin: Caballero de Plata",
+            "Ptolemy: Caballero de Plata",
+            "Daichi: Caballero de Acero",
+            "Hyoga: Caballero de Bronce",
+            "?",
+            "Shura: Caballero de Oro",
+            "?",
+            "?",
+            "?",
+            "Daidalos: Caballero de Plata",
+            "Camus: Caballero de Oro",
+            "?",
+            "?",
+            "Misty: Caballero de Plata",
+            "Seiya: Caballero de Bronce",
+            "?",
+            "Shō: Caballero de Acero"
+          ],
+          "items": [
+            null,
+            {
+              "nota": "Afrodita",
+              "orientacion": "Oeste"
+            },
+            {
+              "nota": "Shun",
+              "orientacion": "Oeste"
+            },
+            {
+              "nota": "Ikki",
+              "orientacion": "Oeste"
+            },
+            null,
+            {
+              "nota": "Moses",
+              "orientacion": "Noroeste"
+            },
+            null,
+            null,
+            {
+              "nota": "Mu",
+              "orientacion": "Noroeste"
+            },
+            null,
+            {
+              "nota": "Algol",
+              "orientacion": "Noroeste"
+            },
+            null,
+            null,
+            null,
+            null,
+            {
+              "nota": "Aldebarán",
+              "orientacion": "Norte"
+            },
+            {
+              "nota": "Ushio",
+              "orientacion": "Norte"
+            },
+            null,
+            null,
+            {
+              "nota": "Jäger",
+              "orientacion": "Norte"
+            },
+            null,
+            null,
+            null,
+            {
+              "nota": "Capella",
+              "orientacion": "Norte"
+            },
+            {
+              "nota": "Sirius",
+              "orientacion": "Norte"
+            },
+            {
+              "nota": "Saga",
+              "orientacion": "Norte"
+            },
+            {
+              "nota": "Jabu",
+              "orientacion": "Noreste"
+            },
+            null,
+            null,
+            null,
+            null,
+            {
+              "nota": "Máscara de Muerte",
+              "orientacion": "Noreste"
+            },
+            null,
+            null,
+            null,
+            {
+              "nota": "Ban",
+              "orientacion": "Noreste"
+            },
+            null,
+            null,
+            {
+              "nota": "June",
+              "orientacion": "Este"
+            },
+            {
+              "nota": "Aioria",
+              "orientacion": "Este"
+            },
+            {
+              "nota": "Geki",
+              "orientacion": "Este"
+            },
+            null,
+            {
+              "nota": "Ichi",
+              "orientacion": "Este"
+            },
+            null,
+            {
+              "nota": "Jamian",
+              "orientacion": "Este"
+            },
+            {
+              "nota": "Dio",
+              "orientacion": "Este"
+            },
+            null,
+            {
+              "nota": "Babel",
+              "orientacion": "Este"
+            },
+            {
+              "nota": "Asterion",
+              "orientacion": "Sureste"
+            },
+            {
+              "nota": "Shaka",
+              "orientacion": "Sureste"
+            },
+            null,
+            null,
+            null,
+            {
+              "nota": "Shiryu",
+              "orientacion": "Sureste"
+            },
+            {
+              "nota": "Dohko",
+              "orientacion": "Sureste"
+            },
+            {
+              "nota": "Nachi",
+              "orientacion": "Sureste"
+            },
+            null,
+            null,
+            null,
+            null,
+            {
+              "nota": "Milo",
+              "orientacion": "Sur"
+            },
+            null,
+            {
+              "nota": "Nicol",
+              "orientacion": "Sur"
+            },
+            {
+              "nota": "Algethi",
+              "orientacion": "Sur"
+            },
+            {
+              "nota": "Shaina",
+              "orientacion": "Sur"
+            },
+            null,
+            null,
+            {
+              "nota": "Orphée",
+              "orientacion": "Sur"
+            },
+            {
+              "nota": "Aioros",
+              "orientacion": "Sur"
+            },
+            null,
+            {
+              "nota": "Shiva",
+              "orientacion": "Suroeste"
+            },
+            {
+              "nota": "Marin",
+              "orientacion": "Suroeste"
+            },
+            {
+              "nota": "Ptolemy",
+              "orientacion": "Suroeste"
+            },
+            {
+              "nota": "Daichi",
+              "orientacion": "Suroeste"
+            },
+            {
+              "nota": "Hyoga",
+              "orientacion": "Suroeste"
+            },
+            null,
+            {
+              "nota": "Shura",
+              "orientacion": "Suroeste"
+            },
+            null,
+            null,
+            null,
+            {
+              "nota": "Daidalos",
+              "orientacion": "Suroeste"
+            },
+            {
+              "nota": "Camus",
+              "orientacion": "Oeste"
+            },
+            null,
+            null,
+            {
+              "nota": "Misty",
+              "orientacion": "Oeste"
+            },
+            {
+              "nota": "Seiya",
+              "orientacion": "Oeste"
+            },
+            null,
+            {
+              "nota": "Shō",
+              "orientacion": "Oeste"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

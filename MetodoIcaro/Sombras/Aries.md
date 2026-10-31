@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Sombra 11 de 12 de la [[Dodécada]] · ♈︎ · hacia el oeste · Aries (Oeste)
+- Posición 11 de 12 en [[Dodécada]] · ♈︎ · hacia el oeste · Aries (Oeste)
 %% auto-fin %%

@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Sombra 1 de 7 de la [[Hebdómada]] · ☉ · hacia el norte · Sol (Norte)
+- Posición 1 de 7 en [[Hebdómada]] · ☉ · hacia el norte · Sol (Norte)
 %% auto-fin %%

@@ -7,5 +7,5 @@ tags: [sombra, constelación]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Sombra 75 de 88 de la [[Octacontaóctada]] · 🦢 · hacia el suroeste · Cygnus · Cyg
+- Posición 75 de 88 en [[Octacontaóctada]] · 🦢 · hacia el suroeste · Cygnus · Cyg
 %% auto-fin %%

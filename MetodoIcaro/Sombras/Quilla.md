@@ -7,5 +7,5 @@ tags: [sombra, constelación]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Sombra 33 de 88 de la [[Octacontaóctada]] · ⚓ · hacia el noreste · Carina · Car
+- Posición 33 de 88 en [[Octacontaóctada]] · ⚓ · hacia el noreste · Carina · Car
 %% auto-fin %%

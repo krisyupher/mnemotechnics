@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Sombra 6 de 22 de la [[Icosíada]] · ו · hacia el oeste · Vav
+- Posición 6 de 22 en [[Icosíada]] · ו · hacia el oeste · Vav
 %% auto-fin %%

@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Sombra 3 de 7 de la [[Hebdómada]] · ♃ · hacia el este · Júpiter (Este)
+- Posición 3 de 7 en [[Hebdómada]] · ♃ · hacia el este · Júpiter (Este)
 %% auto-fin %%

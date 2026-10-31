@@ -7,6 +7,6 @@ Elemento del calor y la transformación. En la [[Tétrada]] (🜂) se une a la *
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Sombra 2 de 4 de la [[Tétrada]] · 🜂 · hacia el este · Fuego · Belleza (Este)
-- Sombra 5 de 5 de la [[Péntada]] · 火 · hacia el noroeste · Fuego (Noroeste)
+- Posición 2 de 4 en [[Tétrada]] · 🜂 · hacia el este · Fuego · Belleza (Este)
+- Posición 5 de 5 en [[Péntada]] · 火 · hacia el noroeste · Fuego (Noroeste)
 %% auto-fin %%

@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Sombra 16 de 22 de la [[Icosíada]] · ע · hacia el este · Ayin
+- Posición 16 de 22 en [[Icosíada]] · ע · hacia el este · Ayin
 %% auto-fin %%

@@ -4,24 +4,10 @@ Método para memorizar libros completos con **círculos de memoria**: los círcu
 combinan en distintos patrones. Las fotos llegan desordenadas; aquí se ordenan por página.
 
 ## Cómo navegar en Obsidian
-- **Tablas/**: una nota por tabla, con sus sombras en orden.
-- **Sombras/**: una nota por sombra (Agua, Tauro, Kéter…) con su descripción. La descripción es tuya: edítala
-  cuando quieras. La sección «En el Método Ícaro» se genera sola.
-
-En la vista de grafo, los colores distinguen el libro, las tablas y las sombras.
-
-## Tablas
-
-| | | |
-|---|---|---|
-| ![[Díada.svg\|200]] [[Díada]] (2) | ![[Tríada.svg\|200]] [[Tríada]] (3) | ![[Tétrada.svg\|200]] [[Tétrada]] (4) |
-| ![[Péntada.svg\|200]] [[Péntada]] (5) | ![[Héxada.svg\|200]] [[Héxada]] (6) | ![[Hebdómada.svg\|200]] [[Hebdómada]] (7) |
-| ![[Ogdóada.svg\|200]] [[Ogdóada]] (8) | ![[Enéada.svg\|200]] [[Enéada]] (9) | ![[Década.svg\|200]] [[Década]] (10) |
-| ![[Dodécada.svg\|200]] [[Dodécada]] (12) | ![[Icosíada.svg\|200]] [[Icosíada]] (22) | ![[Icosióctada.svg\|200]] [[Icosióctada]] (28) |
-| ![[Octacontaóctada.svg\|200]] [[Octacontaóctada]] (88) | | |
-
-La [[Octacontaóctada]] (80 + 8, como la Icosióctada es 20 + 8) no viene del libro: son las 88 constelaciones
-oficiales, agregadas como tabla propia.
+- **[[Índice]]**: todas las categorías, agrupadas por número de sombras.
+- **Categorías/**: una nota por categoría, con sus sombras en orden.
+- **Sombras/**: una nota por sombra (Agua, Tauro, Kéter, Seiya…) con su descripción. La descripción es tuya:
+  edítala cuando quieras. La sección «En el Método Ícaro» se genera sola.
 
 ## Páginas
 
@@ -46,7 +32,7 @@ La [[Icosíada]] no tiene ilustración: el texto dice «desde la Aleph hasta Tav
 en el orden de las manecillas del reloj». Se dibujó con el sur exactamente entre Tav y Álef.
 
 ## Archivos fuera de Obsidian
-Cada tabla tiene un `.json` (sus datos) y un `.html` (Atanor con el círculo listo para girar) en
-`Gran Atanor/Círculos del Libro/`. Las ilustraciones combinadas siguen en Atanor, en la subcarpeta
-`Combinados/`, pero no se muestran en Obsidian. Después de cambiar un `.json`, ejecuta
+Cada categoría tiene un `.json` (sus datos) y un `.html` (Atanor con el círculo listo para girar) en
+`Gran Atanor/Círculos/`. Los círculos con varias categorías en anillos concéntricos están en la subcarpeta
+`Combinados/` y solo se usan en Atanor. Después de cambiar un `.json`, ejecuta
 `node herramientas/sincronizar-circulos.js` para actualizar Atanor, las imágenes y las notas.

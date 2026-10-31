@@ -7,5 +7,5 @@ tags: [sombra, constelación]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Sombra 35 de 88 de la [[Octacontaóctada]] · ⛵ · hacia el noreste · Vel
+- Posición 35 de 88 en [[Octacontaóctada]] · ⛵ · hacia el noreste · Vel
 %% auto-fin %%

@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Sombra 4 de 12 de la [[Dodécada]] · ♍︎ · hacia el este · Virgo (Este)
+- Posición 4 de 12 en [[Dodécada]] · ♍︎ · hacia el este · Virgo (Este)
 %% auto-fin %%

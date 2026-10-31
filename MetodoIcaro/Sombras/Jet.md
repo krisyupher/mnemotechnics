@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Sombra 8 de 22 de la [[Icosíada]] · ח · hacia el noroeste · Jet
+- Posición 8 de 22 en [[Icosíada]] · ח · hacia el noroeste · Jet
 %% auto-fin %%

@@ -7,5 +7,5 @@ tags: [sombra, constelación]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Sombra 29 de 88 de la [[Octacontaóctada]] · 🐶 · hacia el noreste · Canis Minor · CMi
+- Posición 29 de 88 en [[Octacontaóctada]] · 🐶 · hacia el noreste · Canis Minor · CMi
 %% auto-fin %%

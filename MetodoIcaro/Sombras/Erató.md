@@ -7,5 +7,5 @@ Musa de la poesía lírica y amorosa.
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Sombra 3 de 9 de la [[Enéada]] · Erató · hacia el este · Este
+- Posición 3 de 9 en [[Enéada]] · Erató · hacia el este · Este
 %% auto-fin %%

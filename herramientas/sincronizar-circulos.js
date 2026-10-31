@@ -1,90 +1,98 @@
-// Sincroniza los círculos del libro a partir de su fuente: un archivo .json por círculo en
-//   Gran Atanor/Círculos del Libro/             (una tabla por círculo: Díada, Tríada, ...)
-//   Gran Atanor/Círculos del Libro/Combinados/  (varias tablas concéntricas, como las ilustraciones)
+// Sincroniza los círculos a partir de su fuente, un archivo .json por círculo en
+//   Gran Atanor/Círculos/             (una categoría por círculo: Díada, Octacontaóctada, Nombres de los Caballeros...)
+//   Gran Atanor/Círculos/Combinados/  (varias categorías en anillos concéntricos)
+// Todas las categorías se tratan igual, vengan de donde vengan.
+// Un anillo de un combinado es una referencia { categoria, radio, anguloInicial? } a una categoría.
 // 1. Copia todos los círculos dentro de Atanor.html (entre /*INICIO-CIRCULOS-LIBRO*/ y /*FIN-CIRCULOS-LIBRO*/),
-//    para que el selector «Círculos del Libro» funcione sin servidor en cualquier navegador.
+//    para que el selector «Círculos» funcione sin servidor en cualquier navegador.
 // 2. Crea junto a cada .json una copia .html de Atanor que se abre con ese círculo ya centrado,
 //    y borra las copias .html que ya no tienen su .json.
-// 3. Genera una imagen SVG de cada tabla en la bóveda de Obsidian (MetodoIcaro/Círculos/)
-//    y borra las imágenes que ya no corresponden a ninguna tabla.
-// 4. Genera las notas de Obsidian: Tablas/ (se reescriben siempre) y, en cada nota de Sombras/,
-//    solo la parte entre %% auto-inicio %% y %% auto-fin %%. Obsidian no lleva combinados.
+// 3. Genera una imagen SVG de cada categoría en la bóveda de Obsidian (MetodoIcaro/Círculos/)
+//    y borra las imágenes que ya no corresponden a ninguna categoría.
+// 4. Genera las notas de Obsidian: Categorías/ e Índice (se reescriben siempre) y, en cada nota de
+//    Sombras/, solo la parte entre %% auto-inicio %% y %% auto-fin %%. Obsidian no lleva combinados.
 //    La descripción de cada sombra es tuya: si falta la nota, se crea con «Descripción pendiente».
-//    Cada sombra se define en el .json de su tabla: anillos[0].items = [{ nota, orientacion }].
+//    Cada sombra se define en el .json de su categoría: anillos[0].items = [{ nota, orientacion } | null].
 // Uso (desde la carpeta MetodoIcaro):  node herramientas/sincronizar-circulos.js
 const fs = require('fs');
 const path = require('path');
 
 const RAIZ = path.join(__dirname, '..');
-const CARPETA = path.join(RAIZ, 'Gran Atanor', 'Círculos del Libro');
+const CARPETA = path.join(RAIZ, 'Gran Atanor', 'Círculos');
+const COMBINADOS = path.join(CARPETA, 'Combinados');
 const ATANOR = path.join(RAIZ, 'Gran Atanor', 'Atanor.html');
 const DESTINO_SVG = path.join(RAIZ, 'MetodoIcaro', 'Círculos');
-
-const GRUPOS = [
-    // Tablas sueltas: ordenadas por número de sombras
-    { nombre: 'Tablas', carpeta: CARPETA, orden: c => c.anillos[0].sombras.length },
-    // Combinados: ordenados por la tabla más pequeña que contienen
-    { nombre: 'Combinados', carpeta: path.join(CARPETA, 'Combinados'), orden: c => Math.min(...c.anillos.map(a => a.sombras.length)) }
-];
 
 function nombreBase(circulo) {
     return circulo.nombre.replace(/[\\/:*?"<>|]/g, '');
 }
+const esImagen = s => typeof s === 'string' && (s.startsWith('data:image') || s.startsWith('idb://'));
 
-// ---------- Leer las carpetas ----------
-const circulos = [];     // en el orden en que aparecen en el selector
-const salidasHTML = [];  // { circulo, carpeta }
-GRUPOS.forEach(grupo => {
-    if (!fs.existsSync(grupo.carpeta)) return;
-    const delGrupo = [];
-    fs.readdirSync(grupo.carpeta).filter(f => f.toLowerCase().endsWith('.json')).forEach(f => {
-        const doc = JSON.parse(fs.readFileSync(path.join(grupo.carpeta, f), 'utf8'));
-        if (doc.formato !== 'atanor-circulos' || !Array.isArray(doc.circulos)) {
-            throw new Error(`${f} no tiene el formato "atanor-circulos"`);
-        }
-        doc.circulos.forEach(c => delGrupo.push({ ...c, grupo: grupo.nombre }));
-    });
-    delGrupo.sort((a, b) => grupo.orden(a) - grupo.orden(b) || a.nombre.localeCompare(b.nombre, 'es'));
-    delGrupo.forEach(c => { circulos.push(c); salidasHTML.push({ circulo: c, carpeta: grupo.carpeta }); });
-
+function leerCarpeta(carpeta, grupo) {
+    if (!fs.existsSync(carpeta)) return [];
     // Borrar copias .html que ya no tienen su .json
-    fs.readdirSync(grupo.carpeta).filter(f => f.toLowerCase().endsWith('.html')).forEach(f => {
-        if (!fs.existsSync(path.join(grupo.carpeta, f.replace(/\.html$/i, '.json')))) {
-            fs.unlinkSync(path.join(grupo.carpeta, f));
+    fs.readdirSync(carpeta).filter(f => f.toLowerCase().endsWith('.html')).forEach(f => {
+        if (!fs.existsSync(path.join(carpeta, f.replace(/\.html$/i, '.json')))) {
+            fs.unlinkSync(path.join(carpeta, f));
             console.log('Borrada copia sin .json:', f);
         }
     });
-});
+    const lista = [];
+    fs.readdirSync(carpeta).filter(f => f.toLowerCase().endsWith('.json')).forEach(f => {
+        const doc = JSON.parse(fs.readFileSync(path.join(carpeta, f), 'utf8'));
+        if (doc.formato !== 'atanor-circulos' || !Array.isArray(doc.circulos)) {
+            throw new Error(`${f} no tiene el formato "atanor-circulos"`);
+        }
+        doc.circulos.forEach(c => lista.push({ ...c, grupo, carpeta }));
+    });
+    return lista;
+}
 
-// Los anillos de los combinados llevan el nombre de su tabla, para que Atanor los agregue al Módulo de Tablas
-const tablaPorSombras = new Map(circulos.filter(c => c.grupo === 'Tablas').map(t => [JSON.stringify(t.anillos[0].sombras), t.nombre]));
-circulos.filter(c => c.grupo === 'Combinados').forEach(c => c.anillos.forEach(a => {
-    const nombre = tablaPorSombras.get(JSON.stringify(a.sombras));
-    if (nombre && !a.nombre) a.nombre = nombre;
-}));
+// ---------- Leer las carpetas ----------
+// Categorías: ordenadas por número de sombras y luego por nombre
+const categorias = leerCarpeta(CARPETA, 'Categorías')
+    .sort((a, b) => a.anillos[0].sombras.length - b.anillos[0].sombras.length || a.nombre.localeCompare(b.nombre, 'es'));
+const porNombre = new Map(categorias.map(c => [c.nombre, c]));
+
+// Combinados: cada referencia toma las sombras y el giro de su categoría
+const combinados = leerCarpeta(COMBINADOS, 'Combinados').map(c => ({
+    ...c,
+    anillos: c.anillos.map(a => {
+        if (!a.categoria) return a;
+        const cat = porNombre.get(a.categoria);
+        if (!cat) throw new Error(`${c.nombre}: no existe la categoría «${a.categoria}»`);
+        const base = cat.anillos[0];
+        return { nombre: cat.nombre, radio: a.radio, anguloInicial: a.anguloInicial ?? base.anguloInicial, sombras: base.sombras };
+    })
+})).sort((a, b) => Math.min(...a.anillos.map(x => x.sombras.length)) - Math.min(...b.anillos.map(x => x.sombras.length))
+    || a.nombre.localeCompare(b.nombre, 'es'));
+
+// Lo que va a Atanor (sin la carpeta de origen)
+const circulos = [...categorias, ...combinados];
+const paraAtanor = c => { const { carpeta, ...resto } = c; return resto; };
 
 // ---------- 1. Atanor.html ----------
 let html = fs.readFileSync(ATANOR, 'utf8');
 const marcas = /(\/\*INICIO-CIRCULOS-LIBRO\*\/)[\s\S]*?(\/\*FIN-CIRCULOS-LIBRO\*\/)/;
 if (!marcas.test(html)) throw new Error('No se encontraron las marcas de CIRCULOS_LIBRO en Atanor.html');
 const salto = html.includes('\r\n') ? '\r\n' : '\n';
-const datos = JSON.stringify(circulos, null, 4).replace(/\n/g, salto);
+const datos = JSON.stringify(circulos.map(paraAtanor), null, 4).replace(/\n/g, salto);
 html = html.replace(marcas, (_, ini, fin) => ini + datos + fin);
 fs.writeFileSync(ATANOR, html, 'utf8');
-console.log(`Atanor.html: ${circulos.length} círculos del libro`);
+console.log(`Atanor.html: ${categorias.length} categorías y ${combinados.length} combinados`);
 
 // ---------- 2. Copia .html por círculo ----------
 // Mismo código que Atanor; el estado embebido (state-data) trae solo ese círculo y pide encuadrarlo.
 function escaparHTML(s) {
     return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
-salidasHTML.forEach(({ circulo, carpeta }) => {
-    const estado = { circulos: [], formas: [], trazos: [], dibujosLibres: [], plantillas: [circulo], encuadrar: true };
+circulos.forEach(circulo => {
+    const estado = { circulos: [], formas: [], trazos: [], dibujosLibres: [], plantillas: [paraAtanor(circulo)], encuadrar: true };
     const b64 = Buffer.from(JSON.stringify(estado), 'utf8').toString('base64');
     const copia = html
         .replace(/(<script id="state-data" type="application\/json">)[\s\S]*?(<\/script>)/, (_, ini, fin) => ini + b64 + fin)
         .replace(/<title>[\s\S]*?<\/title>/, `<title>${escaparHTML(circulo.nombre)} - Atanor</title>`);
-    const archivo = path.join(carpeta, nombreBase(circulo) + '.html');
+    const archivo = path.join(circulo.carpeta, nombreBase(circulo) + '.html');
     fs.writeFileSync(archivo, copia, 'utf8');
     console.log('HTML:', path.relative(RAIZ, archivo));
 });
@@ -120,10 +128,18 @@ function circuloASVG(circulo) {
     circulo.anillos.forEach(anillo => {
         const n = anillo.sombras.length;
         const inicio = (anillo.anguloInicial || 0) * Math.PI / 180;
+        // Las imágenes ocupan el 80 % del espacio de su posición en el anillo
+        const ladoImagen = Math.min(120, 0.8 * 2 * Math.PI * anillo.radio / n);
         anillo.sombras.forEach((sombra, i) => {
             const angulo = inicio + (i * 2 * Math.PI / n) - Math.PI / 2;
             const x = centro + Math.cos(angulo) * anillo.radio;
             const y = centro + Math.sin(angulo) * anillo.radio;
+            if (esImagen(sombra)) {
+                if (sombra.startsWith('data:image')) {
+                    partes.push(`<image href="${sombra}" x="${(x - ladoImagen / 2).toFixed(1)}" y="${(y - ladoImagen / 2).toFixed(1)}" width="${ladoImagen.toFixed(1)}" height="${ladoImagen.toFixed(1)}"/>`);
+                }
+                return;
+            }
             // Igual que anguloTexto() en Atanor: radial (volteado a la izquierda), derecho o tangente
             const rad = circulo.textoRadial ? (Math.cos(angulo) < 0 ? angulo + Math.PI : angulo) : circulo.textoRecto ? 0 : angulo + Math.PI / 2;
             const giro = rad === 0 ? '' : ` transform="rotate(${(rad * 180 / Math.PI).toFixed(2)} ${x.toFixed(1)} ${y.toFixed(1)})"`;
@@ -137,81 +153,94 @@ function circuloASVG(circulo) {
 
 fs.mkdirSync(DESTINO_SVG, { recursive: true });
 const svgCreados = new Set();
-const tablasSueltas = circulos.filter(c => c.grupo === 'Tablas');
-tablasSueltas.forEach(circulo => {
+categorias.forEach(circulo => {
     const nombre = nombreBase(circulo) + '.svg';
     fs.writeFileSync(path.join(DESTINO_SVG, nombre), circuloASVG(circulo), 'utf8');
     svgCreados.add(nombre);
     console.log('SVG:', path.join('MetodoIcaro', 'Círculos', nombre));
 });
-// Borrar imágenes que ya no corresponden a ninguna tabla
+// Borrar imágenes que ya no corresponden a ninguna categoría
 fs.readdirSync(DESTINO_SVG).filter(f => f.toLowerCase().endsWith('.svg') && !svgCreados.has(f)).forEach(f => {
     fs.unlinkSync(path.join(DESTINO_SVG, f));
-    console.log('Borrada imagen sin tabla:', f);
+    console.log('Borrada imagen sin categoría:', f);
 });
 
-// ---------- 4. Notas de Obsidian: solo tablas y sus sombras ----------
+// ---------- 4. Notas de Obsidian: categorías y sus sombras ----------
 const BOVEDA = path.join(RAIZ, 'MetodoIcaro');
-const DIR_TABLAS = path.join(BOVEDA, 'Tablas');
+const DIR_CATEGORIAS = path.join(BOVEDA, 'Categorías');
 const DIR_SOMBRAS = path.join(BOVEDA, 'Sombras');
-const LIBRO = 'Libro - El Método Ícaro';
+const INDICE = 'Índice';
 const AVISO = '%% Nota generada por herramientas/sincronizar-circulos.js: los cambios aquí se pierden al sincronizar. %%';
 
 const enlace = n => `[[${n}]]`;
 // Si la sombra visible es «símbolo + nombre» (🐉 Dragón), en las notas basta el símbolo
 function soloSimbolo(visible, nota) {
-    const v = visible.trim(), nombre = nota.replace(/ \(constelación\)$/, '');
-    return v.endsWith(' ' + nombre) ? v.slice(0, -nombre.length).trim() : v;
+    const v = visible.trim(), nombre = nota ? nota.replace(/ \(constelación\)$/, '') : '';
+    return nombre && v.endsWith(' ' + nombre) ? v.slice(0, -nombre.length).trim() : v;
 }
 const celda = s => s.replace(/\|/g, '\\|');
 function enlaceAtanor(circulo) {
-    const salida = salidasHTML.find(s => s.circulo === circulo);
-    const ruta = path.join(salida.carpeta, nombreBase(circulo) + '.html').replace(/\\/g, '/');
+    const ruta = path.join(circulo.carpeta, nombreBase(circulo) + '.html').replace(/\\/g, '/');
     return `[🌀 Abrir en Atanor para girarlo](${encodeURI('file:///' + ruta).replace(/\(/g, '%28').replace(/\)/g, '%29')})`;
 }
+// Símbolo y significado de una sombra; las imágenes se muestran como imagen en la nota
+function partesDeSombra(sombra, nota, enTabla) {
+    if (esImagen(sombra)) {
+        return { simbolo: enTabla && sombra.startsWith('data:image') ? `![\\|48](${sombra})` : '🖼️', significado: '' };
+    }
+    const partes = sombra.split(':');
+    return { simbolo: soloSimbolo(partes[0], nota), significado: partes.length > 1 ? partes.slice(1).join(':').trim() : '' };
+}
 
-// Sombras de cada tabla
-const apariciones = new Map();   // nota → [{ tabla, posicion, total, simbolo, significado, orientacion }]
-tablasSueltas.forEach(t => {
-    const anillo = t.anillos[0];
+// Sombras de cada categoría
+const apariciones = new Map();   // nota → [{ categoria, posicion, total, simbolo, significado, orientacion }]
+categorias.forEach(cat => {
+    const anillo = cat.anillos[0];
     (anillo.items || []).forEach((item, i) => {
-        const partes = anillo.sombras[i].split(':');
+        if (!item) return;
         if (!apariciones.has(item.nota)) apariciones.set(item.nota, []);
         apariciones.get(item.nota).push({
-            tabla: t.nombre, posicion: i + 1, total: anillo.sombras.length, orientacion: item.orientacion,
-            simbolo: soloSimbolo(partes[0], item.nota), significado: partes.length > 1 ? partes.slice(1).join(':').trim() : ''
+            categoria: cat.nombre, posicion: i + 1, total: anillo.sombras.length, orientacion: item.orientacion,
+            ...partesDeSombra(anillo.sombras[i], item.nota, false)
         });
     });
 });
 
-// 4a. Tablas/ (se reescriben siempre)
-fs.mkdirSync(DIR_TABLAS, { recursive: true });
-const notasTablas = new Set();
-tablasSueltas.filter(t => t.anillos[0].items).forEach(t => {
-    const anillo = t.anillos[0];
-    const filas = anillo.items.map((item, i) => {
-        const partes = anillo.sombras[i].split(':');
-        const significado = partes.length > 1 ? partes.slice(1).join(':').trim() : '';
-        return `| ${i + 1} | ${celda(soloSimbolo(partes[0], item.nota))} | ${enlace(item.nota)} | ${item.orientacion} | ${celda(significado)} |`;
+// 4a. Categorías/ (se reescriben siempre)
+fs.mkdirSync(DIR_CATEGORIAS, { recursive: true });
+const notasCategorias = new Set();
+categorias.forEach(cat => {
+    const anillo = cat.anillos[0];
+    const n = anillo.sombras.length;
+    const filas = anillo.sombras.map((sombra, i) => {
+        const item = anillo.items ? anillo.items[i] : null;
+        const { simbolo, significado } = partesDeSombra(sombra, item && item.nota, true);
+        return `| ${i + 1} | ${esImagen(sombra) ? simbolo : celda(simbolo)} | ${item ? enlace(item.nota) : '?'} | ${item ? item.orientacion : ''} | ${celda(significado)} |`;
     });
-    fs.writeFileSync(path.join(DIR_TABLAS, t.nombre + '.md'), [
-        '---', 'tags: [tabla]', `sombras: ${anillo.sombras.length}`, '---', AVISO, `# ${t.nombre}`, '',
-        (!t.fuente || t.fuente.startsWith('El Método Ícaro')
-            ? `Tabla de **${anillo.sombras.length} sombras** del libro ${enlace(LIBRO)}.`
-            : `Tabla de **${anillo.sombras.length} sombras** para usar con el ${enlace(LIBRO)}.`) + (t.fuente ? ` Fuente: ${t.fuente}.` : ''), '',
-        enlaceAtanor(t), '',
-        `![[${nombreBase(t)}.svg|${anillo.sombras.length > 30 ? 720 : 360}]]`, '',
+    fs.writeFileSync(path.join(DIR_CATEGORIAS, cat.nombre + '.md'), [
+        '---', 'tags: [categoría]', `sombras: ${n}`, '---', AVISO, `# ${cat.nombre}`, '',
+        `Categoría de **${n} sombras** (${enlace(INDICE)}).` + (cat.fuente ? ` Fuente: ${cat.fuente}.` : ''), '',
+        enlaceAtanor(cat), '',
+        `![[${nombreBase(cat)}.svg|${n > 30 ? 720 : 360}]]`, '',
         '## Sombras', 'En el orden del círculo: la primera y las demás en sentido horario.', '',
         '| # | Símbolo | Sombra | Orientación | Significado |', '|---|---|---|---|---|', ...filas, ''
     ].join('\n'), 'utf8');
-    notasTablas.add(t.nombre + '.md');
+    notasCategorias.add(cat.nombre + '.md');
 });
-fs.readdirSync(DIR_TABLAS).filter(f => f.endsWith('.md') && !notasTablas.has(f)).forEach(f => {
-    fs.unlinkSync(path.join(DIR_TABLAS, f));
-    console.log('Borrada nota de tabla sin círculo:', f);
+fs.readdirSync(DIR_CATEGORIAS).filter(f => f.endsWith('.md') && !notasCategorias.has(f)).forEach(f => {
+    fs.unlinkSync(path.join(DIR_CATEGORIAS, f));
+    console.log('Borrada nota de categoría sin círculo:', f);
 });
 
-// 4b. Sombras/: solo la parte automática (la descripción es del usuario)
+// 4b. Índice: categorías agrupadas por número de sombras, como el Módulo de Tablas de Atanor
+const tamanos = [...new Set(categorias.map(c => c.anillos[0].sombras.length))];
+fs.writeFileSync(path.join(BOVEDA, INDICE + '.md'), [
+    '---', 'tags: [índice]', '---', AVISO, `# ${INDICE}`, '',
+    'Todas las categorías, agrupadas por número de sombras como en el Módulo de Tablas de Atanor.', '',
+    ...tamanos.flatMap(t => [`## Círculo de ${t}`, ...categorias.filter(c => c.anillos[0].sombras.length === t).map(c => `- ${enlace(c.nombre)}`), ''])
+].join('\n'), 'utf8');
+
+// 4c. Sombras/: solo la parte automática (la descripción es del usuario)
 fs.mkdirSync(DIR_SOMBRAS, { recursive: true });
 const AUTO = /%% auto-inicio[^%]*%%[\s\S]*?%% auto-fin %%/;
 for (const [nota, datos] of apariciones) {
@@ -219,7 +248,7 @@ for (const [nota, datos] of apariciones) {
     const auto = [
         '%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%',
         '## En el Método Ícaro',
-        ...datos.map(d => `- Sombra ${d.posicion} de ${d.total} de ${d.tabla.endsWith('s') ? 'las' : 'la'} ${enlace(d.tabla)} · ${d.simbolo} · hacia el ${d.orientacion.toLowerCase()}` + (d.significado ? ` · ${d.significado}` : '')),
+        ...datos.map(d => `- Posición ${d.posicion} de ${d.total} en ${enlace(d.categoria)} · ${d.simbolo} · hacia el ${d.orientacion.toLowerCase()}` + (d.significado ? ` · ${d.significado}` : '')),
         '%% auto-fin %%'
     ].join('\n');
     let texto = fs.existsSync(archivo) ? fs.readFileSync(archivo, 'utf8')
@@ -227,4 +256,4 @@ for (const [nota, datos] of apariciones) {
     texto = AUTO.test(texto) ? texto.replace(AUTO, () => auto) : texto.trimEnd() + '\n\n' + auto + '\n';
     fs.writeFileSync(archivo, texto, 'utf8');
 }
-console.log(`Obsidian: ${notasTablas.size} tablas, ${apariciones.size} sombras`);
+console.log(`Obsidian: ${notasCategorias.size} categorías, ${apariciones.size} sombras`);

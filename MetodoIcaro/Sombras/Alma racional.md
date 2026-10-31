@@ -9,5 +9,5 @@ Tus notas a lápiz: **Yo**.
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Sombra 1 de 3 de la [[Tríada]] · ☿ · hacia el noreste · Mercurio · Alma racional (Noreste)
+- Posición 1 de 3 en [[Tríada]] · ☿ · hacia el noreste · Mercurio · Alma racional (Noreste)
 %% auto-fin %%

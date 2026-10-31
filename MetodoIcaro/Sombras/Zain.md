@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Sombra 7 de 22 de la [[Icosíada]] · ז · hacia el oeste · Zain
+- Posición 7 de 22 en [[Icosíada]] · ז · hacia el oeste · Zain
 %% auto-fin %%

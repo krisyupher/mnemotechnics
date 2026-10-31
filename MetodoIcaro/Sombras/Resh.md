@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Sombra 20 de 22 de la [[Icosíada]] · ר · hacia el sureste · Resh
+- Posición 20 de 22 en [[Icosíada]] · ר · hacia el sureste · Resh
 %% auto-fin %%

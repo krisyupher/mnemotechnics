@@ -7,5 +7,5 @@ tags: [sombra, constelación]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Sombra 47 de 88 de la [[Octacontaóctada]] · 💇 · hacia el este · Coma Berenices · Com
+- Posición 47 de 88 en [[Octacontaóctada]] · 💇 · hacia el este · Coma Berenices · Com
 %% auto-fin %%

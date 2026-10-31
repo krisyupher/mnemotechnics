@@ -1,0 +1,28 @@
+{
+  "formato": "atanor-circulos",
+  "version": 1,
+  "descripcion": "anguloInicial: grados en sentido horario desde el norte (arriba) donde va la primera sombra; las demás siguen en sentido horario. En cada sombra solo se dibuja el texto antes de \":\"; lo demás es su significado.",
+  "circulos": [
+    {
+      "nombre": "Octacontaóctada y Caballeros del Zodiaco",
+      "fuente": "Cada constelación con el nombre y la imagen de su caballero de Saint Seiya",
+      "estilo": "normal",
+      "textoRadial": true,
+      "tamanoFuente": 12,
+      "anillos": [
+        {
+          "categoria": "Octacontaóctada",
+          "radio": 600
+        },
+        {
+          "categoria": "Nombres de los Caballeros",
+          "radio": 760
+        },
+        {
+          "categoria": "Caballeros del Zodiaco",
+          "radio": 920
+        }
+      ]
+    }
+  ]
+}

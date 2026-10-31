@@ -7,5 +7,5 @@ tags: [sombra, constelación]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Sombra 32 de 88 de la [[Octacontaóctada]] · ♋︎ · hacia el noreste · Cancer · Cnc
+- Posición 32 de 88 en [[Octacontaóctada]] · ♋︎ · hacia el noreste · Cancer · Cnc
 %% auto-fin %%
