@@ -7,6 +7,5 @@ Caballero de Oro de [[Piscis (constelación)|Piscis]] en Saint Seiya (Los Caball
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 2 de 88 en [[Caballeros del Zodiaco]] · ? · hacia el oeste
-- Posición 2 de 88 en [[Nombres de los Caballeros]] · Afrodita · hacia el oeste · Caballero de Oro
+- Posición 2 de 88 en [[Caballeros del Zodiaco]] · Afrodita · hacia el oeste · Caballero de Oro
 %% auto-fin %%

@@ -44,5 +44,4 @@ Todas las categorías, agrupadas por número de sombras como en el Módulo de Ta
 
 ## Círculo de 88
 - [[Caballeros del Zodiaco]]
-- [[Nombres de los Caballeros]]
 - [[Octacontaóctada]]

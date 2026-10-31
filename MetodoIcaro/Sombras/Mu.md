@@ -7,6 +7,5 @@ Caballero de Oro de [[Aries (constelación)|Aries]] en Saint Seiya (Los Caballer
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 9 de 88 en [[Caballeros del Zodiaco]] · ? · hacia el noroeste
-- Posición 9 de 88 en [[Nombres de los Caballeros]] · Mu · hacia el noroeste · Caballero de Oro
+- Posición 9 de 88 en [[Caballeros del Zodiaco]] · Mu · hacia el noroeste · Caballero de Oro
 %% auto-fin %%

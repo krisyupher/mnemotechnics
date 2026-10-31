@@ -3,8 +3,9 @@
 //           node herramientas/poner-imagen.js "Caballeros del Zodiaco" "Shiryu" ruta/dragon.jpg
 // - La categoría es un .json de Gran Atanor/Círculos/.
 // - La posición se busca por el nombre de una sombra (su nota en Obsidian) en esa categoría o en
-//   cualquier otra del mismo tamaño: «Dragón» (Octacontaóctada) o «Shiryu» (Nombres de los Caballeros).
-// - La imagen (JPEG o PNG, ya recortada a unos 160 px) se guarda como data URI.
+//   cualquier otra del mismo tamaño: «Shiryu» (Caballeros del Zodiaco) o «Dragón» (Octacontaóctada).
+// - La imagen (JPEG o PNG, ya recortada a unos 160 px) se guarda como data URI y reemplaza el texto
+//   de esa sombra; lo que había después de ":" (su significado) pasa a item.significado.
 // Después ejecuta sincronizar-circulos.js.
 const fs = require('fs');
 const path = require('path');
@@ -33,6 +34,11 @@ for (const f of archivos) {
 }
 if (posicion < 0) { console.error(`No encontré «${nota}» en ninguna categoría de ${n} sombras`); process.exit(1); }
 
+const anterior = destino.sombras[posicion];
+const item = destino.items && destino.items[posicion];
+if (item && typeof anterior === 'string' && !anterior.startsWith('data:') && anterior.includes(':')) {
+    item.significado = anterior.split(':').slice(1).join(':').trim();
+}
 const tipo = /\.png$/i.test(rutaImagen) ? 'png' : 'jpeg';
 destino.sombras[posicion] = `data:image/${tipo};base64,` + fs.readFileSync(rutaImagen).toString('base64');
 fs.writeFileSync(path.join(CARPETA, archivo), JSON.stringify(doc, null, 2) + '\n', 'utf8');

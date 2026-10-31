@@ -5,7 +5,7 @@
   "circulos": [
     {
       "nombre": "Octacontaóctada y Caballeros del Zodiaco",
-      "fuente": "Cada constelación con el nombre y la imagen de su caballero de Saint Seiya",
+      "fuente": "Cada constelación con su caballero de Saint Seiya",
       "estilo": "normal",
       "textoRadial": true,
       "tamanoFuente": 12,
@@ -15,12 +15,8 @@
           "radio": 600
         },
         {
-          "categoria": "Nombres de los Caballeros",
-          "radio": 760
-        },
-        {
           "categoria": "Caballeros del Zodiaco",
-          "radio": 920
+          "radio": 760
         }
       ]
     }

@@ -1,5 +1,5 @@
 // Sincroniza los círculos a partir de su fuente, un archivo .json por círculo en
-//   Gran Atanor/Círculos/             (una categoría por círculo: Díada, Octacontaóctada, Nombres de los Caballeros...)
+//   Gran Atanor/Círculos/             (una categoría por círculo: Díada, Octacontaóctada, Caballeros del Zodiaco...)
 //   Gran Atanor/Círculos/Combinados/  (varias categorías en anillos concéntricos)
 // Todas las categorías se tratan igual, vengan de donde vengan.
 // Un anillo de un combinado es una referencia { categoria, radio, anguloInicial? } a una categoría.
@@ -184,9 +184,11 @@ function enlaceAtanor(circulo) {
     return `[🌀 Abrir en Atanor para girarlo](${encodeURI('file:///' + ruta).replace(/\(/g, '%28').replace(/\)/g, '%29')})`;
 }
 // Símbolo y significado de una sombra; las imágenes se muestran como imagen en la nota
-function partesDeSombra(sombra, nota, enTabla) {
+// y su significado, si lo tienen, va en item.significado
+function partesDeSombra(sombra, item, enTabla) {
+    const nota = item && item.nota;
     if (esImagen(sombra)) {
-        return { simbolo: enTabla && sombra.startsWith('data:image') ? `![\\|48](${sombra})` : '🖼️', significado: '' };
+        return { simbolo: enTabla && sombra.startsWith('data:image') ? `![\\|48](${sombra})` : '🖼️', significado: (item && item.significado) || '' };
     }
     const partes = sombra.split(':');
     return { simbolo: soloSimbolo(partes[0], nota), significado: partes.length > 1 ? partes.slice(1).join(':').trim() : '' };
@@ -201,7 +203,7 @@ categorias.forEach(cat => {
         if (!apariciones.has(item.nota)) apariciones.set(item.nota, []);
         apariciones.get(item.nota).push({
             categoria: cat.nombre, posicion: i + 1, total: anillo.sombras.length, orientacion: item.orientacion,
-            ...partesDeSombra(anillo.sombras[i], item.nota, false)
+            ...partesDeSombra(anillo.sombras[i], item, false)
         });
     });
 });
@@ -214,7 +216,7 @@ categorias.forEach(cat => {
     const n = anillo.sombras.length;
     const filas = anillo.sombras.map((sombra, i) => {
         const item = anillo.items ? anillo.items[i] : null;
-        const { simbolo, significado } = partesDeSombra(sombra, item && item.nota, true);
+        const { simbolo, significado } = partesDeSombra(sombra, item, true);
         return `| ${i + 1} | ${esImagen(sombra) ? simbolo : celda(simbolo)} | ${item ? enlace(item.nota) : '?'} | ${item ? item.orientacion : ''} | ${celda(significado)} |`;
     });
     fs.writeFileSync(path.join(DIR_CATEGORIAS, cat.nombre + '.md'), [

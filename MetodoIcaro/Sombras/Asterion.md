@@ -7,6 +7,5 @@ Caballero de Plata de [[Lebreles|Lebreles]] en Saint Seiya (Los Caballeros del Z
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 49 de 88 en [[Caballeros del Zodiaco]] · ? · hacia el sureste
-- Posición 49 de 88 en [[Nombres de los Caballeros]] · Asterion · hacia el sureste · Caballero de Plata
+- Posición 49 de 88 en [[Caballeros del Zodiaco]] · Asterion · hacia el sureste · Caballero de Plata
 %% auto-fin %%

@@ -7,6 +7,5 @@ Caballero de Oro de [[Capricornio (constelación)|Capricornio]] en Saint Seiya (
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 77 de 88 en [[Caballeros del Zodiaco]] · ? · hacia el suroeste
-- Posición 77 de 88 en [[Nombres de los Caballeros]] · Shura · hacia el suroeste · Caballero de Oro
+- Posición 77 de 88 en [[Caballeros del Zodiaco]] · Shura · hacia el suroeste · Caballero de Oro
 %% auto-fin %%
