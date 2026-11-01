@@ -7,5 +7,5 @@ Caballero de Bronce de [[Andrómeda|Andrómeda]] en Saint Seiya (Los Caballeros 
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 3 de 88 en [[Caballeros del Zodiaco]] · Shun · hacia el oeste · Caballero de Bronce
+- Posición 3 de 88 en [[Caballeros del Zodiaco]] · 🖼️ · hacia el oeste · Caballero de Bronce
 %% auto-fin %%

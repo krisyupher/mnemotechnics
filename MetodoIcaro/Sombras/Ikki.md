@@ -7,5 +7,5 @@ Caballero de Bronce de [[Fénix|Fénix]] en Saint Seiya (Los Caballeros del Zodi
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 4 de 88 en [[Caballeros del Zodiaco]] · Ikki · hacia el oeste · Caballero de Bronce
+- Posición 4 de 88 en [[Caballeros del Zodiaco]] · 🖼️ · hacia el oeste · Caballero de Bronce
 %% auto-fin %%

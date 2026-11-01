@@ -1,5 +1,5 @@
 ---
-tags: [índice]
+tags:
 ---
 %% Nota generada por herramientas/sincronizar-circulos.js: los cambios aquí se pierden al sincronizar. %%
 # Índice
