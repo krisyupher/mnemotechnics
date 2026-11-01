@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 9 de 12 en [[Dodécada]] · ♒︎ · hacia el oeste · Acuario (Oeste)
+- Posición 9 de 12 en [[Zodiaco]] · ♒︎ · hacia el oeste · Acuario (Oeste)
 %% auto-fin %%

@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 18 de 22 en [[Icosíada]] · צ · hacia el este · Tsadi
+- Posición 18 de 22 en [[Hebreo]] · צ · hacia el este · Tsadi
 %% auto-fin %%

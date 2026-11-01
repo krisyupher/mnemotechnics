@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 7 de 12 en [[Dodécada]] · ♐︎ · hacia el sur · Sagitario (Sur)
+- Posición 7 de 12 en [[Zodiaco]] · ♐︎ · hacia el sur · Sagitario (Sur)
 %% auto-fin %%

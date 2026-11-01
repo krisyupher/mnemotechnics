@@ -7,5 +7,5 @@ tags: [sombra, constelación]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 54 de 88 en [[Octacontaóctada]] · 🐉 · hacia el sureste · Draco · Dra
+- Posición 54 de 88 en [[Constelaciones]] · 🐉 · hacia el sureste · Draco · Dra
 %% auto-fin %%

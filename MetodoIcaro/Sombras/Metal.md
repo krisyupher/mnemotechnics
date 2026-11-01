@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 2 de 5 en [[Péntada]] · 金 · hacia el sureste · Metal (Sureste)
+- Posición 2 de 5 en [[Elementos Chinos]] · 金 · hacia el sureste · Metal (Sureste)
 %% auto-fin %%

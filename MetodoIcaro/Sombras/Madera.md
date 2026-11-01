@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 4 de 5 en [[Péntada]] · 木 · hacia el suroeste · Madera (Suroeste)
+- Posición 4 de 5 en [[Elementos Chinos]] · 木 · hacia el suroeste · Madera (Suroeste)
 %% auto-fin %%

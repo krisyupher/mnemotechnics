@@ -7,5 +7,5 @@ tags: [sombra, constelación]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 85 de 88 en [[Octacontaóctada]] · 🐊 · hacia el oeste · Lacerta · Lac
+- Posición 85 de 88 en [[Constelaciones]] · 🐊 · hacia el oeste · Lacerta · Lac
 %% auto-fin %%

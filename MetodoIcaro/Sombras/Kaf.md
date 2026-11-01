@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 11 de 22 en [[Icosíada]] · כ · hacia el norte · Kaf
+- Posición 11 de 22 en [[Hebreo]] · כ · hacia el norte · Kaf
 %% auto-fin %%

@@ -7,5 +7,5 @@ La Belleza o Armonía; sexta sefirá y centro del Árbol de la Vida.
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 1 de 10 en [[Década]] · Tiféret · hacia el norte · Norte
+- Posición 1 de 10 en [[Sefirot]] · Tiféret · hacia el norte · Norte
 %% auto-fin %%

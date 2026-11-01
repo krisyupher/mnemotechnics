@@ -7,5 +7,5 @@ tags: [sombra, constelación]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 65 de 88 en [[Octacontaóctada]] · ⚕️ · hacia el sur · Ophiuchus · Oph
+- Posición 65 de 88 en [[Constelaciones]] · ⚕️ · hacia el sur · Ophiuchus · Oph
 %% auto-fin %%

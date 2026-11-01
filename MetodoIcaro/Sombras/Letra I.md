@@ -7,5 +7,5 @@ I. Letra número 9 de las 28 sombras de la Icosióctada.
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 9 de 28 en [[Icosióctada]] · I · hacia el noroeste
+- Posición 9 de 28 en [[Alfabeto]] · I · hacia el noroeste
 %% auto-fin %%

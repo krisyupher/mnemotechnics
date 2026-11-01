@@ -7,5 +7,5 @@ tags: [sombra, constelación]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 57 de 88 en [[Octacontaóctada]] · 👑 · hacia el sureste · Corona Borealis · CrB
+- Posición 57 de 88 en [[Constelaciones]] · 👑 · hacia el sureste · Corona Borealis · CrB
 %% auto-fin %%

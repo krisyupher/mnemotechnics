@@ -1,47 +1,47 @@
 ---
-tags:
+tags: [índice]
 ---
 %% Nota generada por herramientas/sincronizar-circulos.js: los cambios aquí se pierden al sincronizar. %%
 # Índice
 
-Todas las categorías, agrupadas por número de sombras como en el Módulo de Tablas de Atanor.
+Todas las categorías, agrupadas por tabla (número de sombras) como en el Módulo de Tablas de Atanor.
 
-## Círculo de 2
-- [[Díada]]
+## Díada · 2 sombras
+- [[Valor de Verdad]]
 
-## Círculo de 3
-- [[Tríada]]
+## Tríada · 3 sombras
+- [[Tria Prima]]
 
-## Círculo de 4
-- [[Tétrada]]
+## Tétrada · 4 sombras
+- [[Elementos]]
 
-## Círculo de 5
-- [[Péntada]]
+## Péntada · 5 sombras
+- [[Elementos Chinos]]
 
-## Círculo de 6
-- [[Héxada]]
+## Héxada · 6 sombras
+- [[Emociones]]
 
-## Círculo de 7
-- [[Hebdómada]]
+## Hebdómada · 7 sombras
+- [[Astros]]
 
-## Círculo de 8
-- [[Ogdóada]]
+## Ogdóada · 8 sombras
+- [[Eones de Valentín]]
 
-## Círculo de 9
-- [[Enéada]]
+## Enéada · 9 sombras
+- [[Musas]]
 
-## Círculo de 10
-- [[Década]]
+## Década · 10 sombras
+- [[Sefirot]]
 
-## Círculo de 12
-- [[Dodécada]]
+## Dodécada · 12 sombras
+- [[Zodiaco]]
 
-## Círculo de 22
-- [[Icosíada]]
+## Icosíada · 22 sombras
+- [[Hebreo]]
 
-## Círculo de 28
-- [[Icosióctada]]
+## Icosióctada · 28 sombras
+- [[Alfabeto]]
 
-## Círculo de 88
+## Octacontaóctada · 88 sombras
 - [[Caballeros del Zodiaco]]
-- [[Octacontaóctada]]
+- [[Constelaciones]]

@@ -7,5 +7,5 @@ tags: [sombra, constelación]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 76 de 88 en [[Octacontaóctada]] · 🐬 · hacia el suroeste · Delphinus · Del
+- Posición 76 de 88 en [[Constelaciones]] · 🐬 · hacia el suroeste · Delphinus · Del
 %% auto-fin %%

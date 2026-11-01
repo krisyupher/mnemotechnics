@@ -7,5 +7,5 @@ tags: [sombra, constelación]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 34 de 88 en [[Octacontaóctada]] · 🧭 · hacia el noreste · Pyxis · Pyx
+- Posición 34 de 88 en [[Constelaciones]] · 🧭 · hacia el noreste · Pyxis · Pyx
 %% auto-fin %%

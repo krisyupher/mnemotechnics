@@ -3,7 +3,7 @@
 //           node herramientas/poner-imagen.js "Caballeros del Zodiaco" "Shiryu" ruta/dragon.jpg
 // - La categoría es un .json de Gran Atanor/Círculos/.
 // - La posición se busca por el nombre de una sombra (su nota en Obsidian) en esa categoría o en
-//   cualquier otra del mismo tamaño: «Shiryu» (Caballeros del Zodiaco) o «Dragón» (Octacontaóctada).
+//   cualquier otra del mismo tamaño: «Shiryu» (Caballeros del Zodiaco) o «Dragón» (Constelaciones).
 // - La imagen (JPEG o PNG, ya recortada a unos 160 px) se guarda como data URI y reemplaza el texto
 //   de esa sombra; lo que había después de ":" (su significado) pasa a item.significado.
 // Después ejecuta sincronizar-circulos.js.

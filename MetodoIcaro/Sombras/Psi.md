@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 28 de 28 en [[Icosióctada]] · ψ · hacia el sur · Última (Sur)
+- Posición 28 de 28 en [[Alfabeto]] · ψ · hacia el sur · Última (Sur)
 %% auto-fin %%

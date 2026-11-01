@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 3 de 12 en [[Dodécada]] · ♌︎ · hacia el este · Leo (Este)
+- Posición 3 de 12 en [[Zodiaco]] · ♌︎ · hacia el este · Leo (Este)
 %% auto-fin %%

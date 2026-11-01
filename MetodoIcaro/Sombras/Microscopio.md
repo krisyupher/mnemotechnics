@@ -7,5 +7,5 @@ tags: [sombra, constelación]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 78 de 88 en [[Octacontaóctada]] · 🔬 · hacia el suroeste · Microscopium · Mic
+- Posición 78 de 88 en [[Constelaciones]] · 🔬 · hacia el suroeste · Microscopium · Mic
 %% auto-fin %%

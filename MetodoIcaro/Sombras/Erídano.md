@@ -7,5 +7,5 @@ tags: [sombra, constelación]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 12 de 88 en [[Octacontaóctada]] · 🌊 · hacia el noroeste · Eridanus · Eri
+- Posición 12 de 88 en [[Constelaciones]] · 🌊 · hacia el noroeste · Eridanus · Eri
 %% auto-fin %%

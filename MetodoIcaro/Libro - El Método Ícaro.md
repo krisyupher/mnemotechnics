@@ -14,21 +14,21 @@ combinan en distintos patrones. Las fotos llegan desordenadas; aquí se ordenan 
 En todas las ilustraciones el **norte está arriba**, el oeste a la izquierda y el este a la derecha.
 
 ### Págs. 43–44 · «Dos, Cuatro, Seis y Ocho»
-Ilustración 1: la [[Díada]], la [[Tétrada]], la [[Héxada]] y la [[Ogdóada]] en anillos concéntricos.
+Ilustración 1: la [[Valor de Verdad|Díada]], la [[Elementos|Tétrada]], la [[Emociones|Héxada]] y la [[Eones de Valentín|Ogdóada]] en anillos concéntricos.
 El texto de la pág. 44 completa la Héxada: el miedo y el asco van del lado de lo práctico (oeste), y la
 curiosidad y la tristeza del lado de la alegría (este).
 
 ### Págs. 45–46 · «Tres, Cinco, Siete y Nueve»
-Ilustración 2: la [[Tríada]], la [[Péntada]], la [[Hebdómada]] y la [[Enéada]] en anillos concéntricos.
+Ilustración 2: la [[Tria Prima|Tríada]], la [[Elementos Chinos|Péntada]], la [[Astros|Hebdómada]] y la [[Musas|Enéada]] en anillos concéntricos.
 Tus notas a lápiz sobre la Tríada: pasional = Ello, racional = Yo, sensitiva = Superyó.
 
 ### Págs. 47–48 · «Cuatro, Diez, Doce y Veintiocho»
-Ilustración 3: la [[Tétrada]], la [[Década]], la [[Dodécada]] y la [[Icosióctada]] en anillos concéntricos
+Ilustración 3: la [[Elementos|Tétrada]], la [[Sefirot|Década]], la [[Zodiaco|Dodécada]] y la [[Alfabeto|Icosióctada]] en anillos concéntricos
 (en el centro dice «28»).
 En el texto de la pág. 47 dice «Netsaj, **Sod** y Yesod al este»: es una errata de **Hod**, como muestra la ilustración.
 
 ### Pág. 48 · Icosíada
-La [[Icosíada]] no tiene ilustración: el texto dice «desde la Aleph hasta Tav, ambas a la mitad en el sur,
+La [[Hebreo|Icosíada]] no tiene ilustración: el texto dice «desde la Aleph hasta Tav, ambas a la mitad en el sur,
 en el orden de las manecillas del reloj». Se dibujó con el sur exactamente entre Tav y Álef.
 
 ## Archivos fuera de Obsidian

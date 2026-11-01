@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 15 de 22 en [[Icosíada]] · ס · hacia el noreste · Sámej
+- Posición 15 de 22 en [[Hebreo]] · ס · hacia el noreste · Sámej
 %% auto-fin %%

@@ -1,5 +1,5 @@
 // Sincroniza los círculos a partir de su fuente, un archivo .json por círculo en
-//   Gran Atanor/Círculos/             (una categoría por círculo: Díada, Octacontaóctada, Caballeros del Zodiaco...)
+//   Gran Atanor/Círculos/             (una categoría por círculo: Tria Prima, Constelaciones, Caballeros del Zodiaco...)
 //   Gran Atanor/Círculos/Combinados/  (varias categorías en anillos concéntricos)
 // Todas las categorías se tratan igual, vengan de donde vengan.
 // Un anillo de un combinado es una referencia { categoria, radio, anguloInicial? } a una categoría.
@@ -27,6 +27,13 @@ function nombreBase(circulo) {
     return circulo.nombre.replace(/[\\/:*?"<>|]/g, '');
 }
 const esImagen = s => typeof s === 'string' && (s.startsWith('data:image') || s.startsWith('idb://'));
+// La tabla es el número de sombras (Díada, Tríada...); la categoría, lo que contiene (Tria Prima, Musas...).
+// Mismos nombres que NOMBRES_TABLAS en Atanor.html.
+const NOMBRES_TABLAS = {
+    1: 'Mónada', 2: 'Díada', 3: 'Tríada', 4: 'Tétrada', 5: 'Péntada', 6: 'Héxada', 7: 'Hebdómada', 8: 'Ogdóada',
+    9: 'Enéada', 10: 'Década', 12: 'Dodécada', 22: 'Icosíada', 28: 'Icosióctada', 88: 'Octacontaóctada'
+};
+const nombreTabla = n => NOMBRES_TABLAS[n] || `Tabla de ${n}`;
 
 function leerCarpeta(carpeta, grupo) {
     if (!fs.existsSync(carpeta)) return [];
@@ -49,8 +56,9 @@ function leerCarpeta(carpeta, grupo) {
 }
 
 // ---------- Leer las carpetas ----------
-// Categorías: ordenadas por número de sombras y luego por nombre
-const categorias = leerCarpeta(CARPETA, 'Categorías')
+// Categorías: agrupadas en el selector de Atanor por su tabla, ordenadas por número de sombras y luego por nombre
+const categorias = leerCarpeta(CARPETA, '')
+    .map(c => { const n = c.anillos[0].sombras.length; return { ...c, grupo: `${nombreTabla(n)} (${n})` }; })
     .sort((a, b) => a.anillos[0].sombras.length - b.anillos[0].sombras.length || a.nombre.localeCompare(b.nombre, 'es'));
 const porNombre = new Map(categorias.map(c => [c.nombre, c]));
 
@@ -62,7 +70,7 @@ const combinados = leerCarpeta(COMBINADOS, 'Combinados').map(c => ({
         const cat = porNombre.get(a.categoria);
         if (!cat) throw new Error(`${c.nombre}: no existe la categoría «${a.categoria}»`);
         const base = cat.anillos[0];
-        return { nombre: cat.nombre, radio: a.radio, anguloInicial: a.anguloInicial ?? base.anguloInicial, sombras: base.sombras };
+        return { nombre: cat.nombre, nombresAnteriores: cat.nombresAnteriores, radio: a.radio, anguloInicial: a.anguloInicial ?? base.anguloInicial, sombras: base.sombras };
     })
 })).sort((a, b) => Math.min(...a.anillos.map(x => x.sombras.length)) - Math.min(...b.anillos.map(x => x.sombras.length))
     || a.nombre.localeCompare(b.nombre, 'es'));
@@ -221,7 +229,7 @@ categorias.forEach(cat => {
     });
     fs.writeFileSync(path.join(DIR_CATEGORIAS, cat.nombre + '.md'), [
         '---', 'tags: [categoría]', `sombras: ${n}`, '---', AVISO, `# ${cat.nombre}`, '',
-        `Categoría de **${n} sombras** (${enlace(INDICE)}).` + (cat.fuente ? ` Fuente: ${cat.fuente}.` : ''), '',
+        `Categoría de la **${nombreTabla(n)}**, la tabla de ${n} sombras (${enlace(INDICE)}).` + (cat.fuente ? ` Fuente: ${cat.fuente}.` : ''), '',
         enlaceAtanor(cat), '',
         `![[${nombreBase(cat)}.svg|${n > 30 ? 720 : 360}]]`, '',
         '## Sombras', 'En el orden del círculo: la primera y las demás en sentido horario.', '',
@@ -234,12 +242,12 @@ fs.readdirSync(DIR_CATEGORIAS).filter(f => f.endsWith('.md') && !notasCategorias
     console.log('Borrada nota de categoría sin círculo:', f);
 });
 
-// 4b. Índice: categorías agrupadas por número de sombras, como el Módulo de Tablas de Atanor
+// 4b. Índice: categorías agrupadas por tabla (número de sombras), como el Módulo de Tablas de Atanor
 const tamanos = [...new Set(categorias.map(c => c.anillos[0].sombras.length))];
 fs.writeFileSync(path.join(BOVEDA, INDICE + '.md'), [
     '---', 'tags: [índice]', '---', AVISO, `# ${INDICE}`, '',
-    'Todas las categorías, agrupadas por número de sombras como en el Módulo de Tablas de Atanor.', '',
-    ...tamanos.flatMap(t => [`## Círculo de ${t}`, ...categorias.filter(c => c.anillos[0].sombras.length === t).map(c => `- ${enlace(c.nombre)}`), ''])
+    'Todas las categorías, agrupadas por tabla (número de sombras) como en el Módulo de Tablas de Atanor.', '',
+    ...tamanos.flatMap(t => [`## ${nombreTabla(t)} · ${t} sombras`, ...categorias.filter(c => c.anillos[0].sombras.length === t).map(c => `- ${enlace(c.nombre)}`), ''])
 ].join('\n'), 'utf8');
 
 // 4c. Sombras/: solo la parte automática (la descripción es del usuario)

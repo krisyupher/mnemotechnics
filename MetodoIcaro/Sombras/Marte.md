@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 2 de 7 en [[Hebdómada]] · ♂︎ · hacia el noreste · Marte (Noreste)
+- Posición 2 de 7 en [[Astros]] · ♂︎ · hacia el noreste · Marte (Noreste)
 %% auto-fin %%

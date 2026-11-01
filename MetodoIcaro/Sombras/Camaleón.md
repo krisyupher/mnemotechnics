@@ -7,5 +7,5 @@ tags: [sombra, constelación]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 39 de 88 en [[Octacontaóctada]] · 🦎 · hacia el este · Chamaeleon · Cha
+- Posición 39 de 88 en [[Constelaciones]] · 🦎 · hacia el este · Chamaeleon · Cha
 %% auto-fin %%

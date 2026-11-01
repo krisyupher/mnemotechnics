@@ -7,5 +7,5 @@ tags: [sombra, constelación]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 28 de 88 en [[Octacontaóctada]] · 🚢 · hacia el noreste · Puppis · Pup
+- Posición 28 de 88 en [[Constelaciones]] · 🚢 · hacia el noreste · Puppis · Pup
 %% auto-fin %%

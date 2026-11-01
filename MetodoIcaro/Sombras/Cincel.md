@@ -7,5 +7,5 @@ tags: [sombra, constelación]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 15 de 88 en [[Octacontaóctada]] · 🔨 · hacia el noroeste · Caelum · Cae
+- Posición 15 de 88 en [[Constelaciones]] · 🔨 · hacia el noroeste · Caelum · Cae
 %% auto-fin %%

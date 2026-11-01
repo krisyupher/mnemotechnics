@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 1 de 22 en [[Icosíada]] · א · hacia el sur · Álef
+- Posición 1 de 22 en [[Hebreo]] · א · hacia el sur · Álef
 %% auto-fin %%

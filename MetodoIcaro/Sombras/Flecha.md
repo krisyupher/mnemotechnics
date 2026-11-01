@@ -7,5 +7,5 @@ tags: [sombra, constelación]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 73 de 88 en [[Octacontaóctada]] · ↗️ · hacia el suroeste · Sagitta · Sge
+- Posición 73 de 88 en [[Constelaciones]] · ↗️ · hacia el suroeste · Sagitta · Sge
 %% auto-fin %%

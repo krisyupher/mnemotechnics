@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 12 de 12 en [[Dodécada]] · ♉︎ · hacia el norte · Tauro (Norte)
+- Posición 12 de 12 en [[Zodiaco]] · ♉︎ · hacia el norte · Tauro (Norte)
 %% auto-fin %%

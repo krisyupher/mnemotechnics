@@ -1,0 +1,31 @@
+{
+  "formato": "atanor-circulos",
+  "version": 1,
+  "descripcion": "anguloInicial: grados en sentido horario desde el norte (arriba) donde va la primera sombra; las demás siguen en sentido horario. En cada sombra solo se dibuja el texto antes de \":\"; lo demás es su significado.",
+  "circulos": [
+    {
+      "nombre": "Elementos, Sefirot, Zodiaco y Alfabeto",
+      "fuente": "El Método Ícaro, págs. 47–48 (Ilustración 3)",
+      "estilo": "normal",
+      "textoRecto": true,
+      "anillos": [
+        {
+          "categoria": "Elementos",
+          "radio": 120
+        },
+        {
+          "categoria": "Sefirot",
+          "radio": 195
+        },
+        {
+          "categoria": "Zodiaco",
+          "radio": 270
+        },
+        {
+          "categoria": "Alfabeto",
+          "radio": 345
+        }
+      ]
+    }
+  ]
+}

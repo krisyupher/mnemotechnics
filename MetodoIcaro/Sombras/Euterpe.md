@@ -7,5 +7,5 @@ Musa de la música y de la poesía lírica acompañada de flauta.
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 1 de 9 en [[Enéada]] · Euterpe · hacia el norte · Norte
+- Posición 1 de 9 en [[Musas]] · Euterpe · hacia el norte · Norte
 %% auto-fin %%

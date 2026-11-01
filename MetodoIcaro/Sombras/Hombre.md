@@ -7,5 +7,5 @@ Anthropos, el Hombre. Forma pareja con la [[Iglesia]] en la Ogdóada valentinian
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 3 de 8 en [[Ogdóada]] · Hombre · hacia el este
+- Posición 3 de 8 en [[Eones de Valentín]] · Hombre · hacia el este
 %% auto-fin %%

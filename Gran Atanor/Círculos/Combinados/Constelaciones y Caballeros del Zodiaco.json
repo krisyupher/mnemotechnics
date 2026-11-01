@@ -1,0 +1,24 @@
+{
+  "formato": "atanor-circulos",
+  "version": 1,
+  "descripcion": "anguloInicial: grados en sentido horario desde el norte (arriba) donde va la primera sombra; las demás siguen en sentido horario. En cada sombra solo se dibuja el texto antes de \":\"; lo demás es su significado.",
+  "circulos": [
+    {
+      "nombre": "Constelaciones y Caballeros del Zodiaco",
+      "fuente": "Cada constelación con su caballero de Saint Seiya",
+      "estilo": "normal",
+      "textoRadial": true,
+      "tamanoFuente": 12,
+      "anillos": [
+        {
+          "categoria": "Constelaciones",
+          "radio": 600
+        },
+        {
+          "categoria": "Caballeros del Zodiaco",
+          "radio": 760
+        }
+      ]
+    }
+  ]
+}

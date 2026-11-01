@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 2 de 12 en [[Dodécada]] · ♋︎ · hacia el este · Cáncer (Este)
+- Posición 2 de 12 en [[Zodiaco]] · ♋︎ · hacia el este · Cáncer (Este)
 %% auto-fin %%

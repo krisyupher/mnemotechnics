@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 10 de 22 en [[Icosíada]] · י · hacia el noroeste · Yod
+- Posición 10 de 22 en [[Hebreo]] · י · hacia el noroeste · Yod
 %% auto-fin %%

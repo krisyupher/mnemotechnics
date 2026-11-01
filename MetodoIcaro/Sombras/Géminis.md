@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 1 de 12 en [[Dodécada]] · ♊︎ · hacia el norte · Géminis (Norte)
+- Posición 1 de 12 en [[Zodiaco]] · ♊︎ · hacia el norte · Géminis (Norte)
 %% auto-fin %%

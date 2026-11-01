@@ -7,5 +7,5 @@ tags: [sombra, constelación]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 66 de 88 en [[Octacontaóctada]] · 🏵️ · hacia el sur · Corona Australis · CrA
+- Posición 66 de 88 en [[Constelaciones]] · 🏵️ · hacia el sur · Corona Australis · CrA
 %% auto-fin %%

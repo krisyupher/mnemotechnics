@@ -1,0 +1,24 @@
+{
+  "formato": "atanor-circulos",
+  "version": 1,
+  "descripcion": "anguloInicial: grados en sentido horario desde el norte (arriba) donde va la primera sombra; las demás siguen en sentido horario. En cada sombra solo se dibuja el texto antes de \":\"; lo demás es su significado.",
+  "circulos": [
+    {
+      "nombre": "Zodiaco y Constelaciones",
+      "fuente": "La Zodiaco dentro de las 88 constelaciones ordenadas por ascensión recta, para comparar cada signo con su constelación",
+      "estilo": "normal",
+      "textoRadial": true,
+      "tamanoFuente": 12,
+      "anillos": [
+        {
+          "categoria": "Zodiaco",
+          "radio": 330
+        },
+        {
+          "categoria": "Constelaciones",
+          "radio": 600
+        }
+      ]
+    }
+  ]
+}

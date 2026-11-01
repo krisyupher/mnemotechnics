@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 5 de 12 en [[Dodécada]] · ♎︎ · hacia el este · Libra (Este)
+- Posición 5 de 12 en [[Zodiaco]] · ♎︎ · hacia el este · Libra (Este)
 %% auto-fin %%

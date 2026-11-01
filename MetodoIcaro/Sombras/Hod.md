@@ -7,5 +7,5 @@ El Esplendor o la Gloria; octava sefirá. En el texto de la pág. 47 aparece com
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 3 de 10 en [[Década]] · Hod · hacia el este · Este
+- Posición 3 de 10 en [[Sefirot]] · Hod · hacia el este · Este
 %% auto-fin %%

@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 22 de 22 en [[Icosíada]] · ת · hacia el sur · Tav
+- Posición 22 de 22 en [[Hebreo]] · ת · hacia el sur · Tav
 %% auto-fin %%

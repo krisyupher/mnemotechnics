@@ -7,5 +7,5 @@ Impulso de explorar y conocer. En el círculo aparece como «Cur». Va al sur, d
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 3 de 6 en [[Héxada]] · Cur · hacia el sur · Curiosidad
+- Posición 3 de 6 en [[Emociones]] · Cur · hacia el sur · Curiosidad
 %% auto-fin %%

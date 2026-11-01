@@ -9,5 +9,5 @@ Tus notas a lápiz: **Ello**.
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 3 de 3 en [[Tríada]] · 🜔 · hacia el noroeste · Sal · Alma pasional (Noroeste)
+- Posición 3 de 3 en [[Tria Prima]] · 🜔 · hacia el noroeste · Sal · Alma pasional (Noroeste)
 %% auto-fin %%

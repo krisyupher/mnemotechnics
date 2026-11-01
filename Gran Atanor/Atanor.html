@@ -374,9 +374,19 @@ function obtenerTamanosDisponibles() {
     return Object.keys(db).map(Number).sort((a,b) => a - b);
 }
 
+// La tabla es el número de sombras; sus categorías dicen lo que contienen (Tria Prima, Musas...).
+// Mismos nombres que NOMBRES_TABLAS en herramientas/sincronizar-circulos.js.
+const NOMBRES_TABLAS = {
+    1: 'Mónada', 2: 'Díada', 3: 'Tríada', 4: 'Tétrada', 5: 'Péntada', 6: 'Héxada', 7: 'Hebdómada', 8: 'Ogdóada',
+    9: 'Enéada', 10: 'Década', 12: 'Dodécada', 22: 'Icosíada', 28: 'Icosióctada', 88: 'Octacontaóctada'
+};
+function nombreTabla(n) {
+    return NOMBRES_TABLAS[n] ? `${NOMBRES_TABLAS[n]} (${n})` : `Tabla de ${n}`;
+}
+
 function actualizarSelectoresTamano() {
     let tamanos = obtenerTamanosDisponibles();
-    let optionsHTML = tamanos.map(s => `<option value="${s}">Tabla de ${s}</option>`).join('');
+    let optionsHTML = tamanos.map(s => `<option value="${s}">${nombreTabla(s)}</option>`).join('');
     
     let selCrear = document.getElementById('sel-tamano-crear');
     if(selCrear) {
@@ -403,7 +413,7 @@ function cerrarModalDB() {
 function renderizarPestañasDB() {
     let tamanos = obtenerTamanosDisponibles();
     document.getElementById('db-tabs').innerHTML = tamanos.map(s => 
-        `<div class="tab ${s === dbTamanoActual ? 'active' : ''}" onclick="cambiarPestanaDB(${s})">Círculo de ${s}</div>`
+        `<div class="tab ${s === dbTamanoActual ? 'active' : ''}" onclick="cambiarPestanaDB(${s})">${nombreTabla(s)}</div>`
     ).join('');
 }
 
@@ -759,7 +769,10 @@ function añadirAnillo(circulo, size, tipo, customStr) {
 // No editar a mano: se regenera con  node herramientas/sincronizar-circulos.js
 const CIRCULOS_LIBRO = /*INICIO-CIRCULOS-LIBRO*/[
     {
-        "nombre": "Díada",
+        "nombre": "Valor de Verdad",
+        "nombresAnteriores": [
+            "Díada"
+        ],
         "fuente": "El Método Ícaro, págs. 43–44 (Ilustración 1)",
         "estilo": "normal",
         "textoRecto": true,
@@ -783,10 +796,13 @@ const CIRCULOS_LIBRO = /*INICIO-CIRCULOS-LIBRO*/[
                 ]
             }
         ],
-        "grupo": "Categorías"
+        "grupo": "Díada (2)"
     },
     {
-        "nombre": "Tríada",
+        "nombre": "Tria Prima",
+        "nombresAnteriores": [
+            "Tríada"
+        ],
         "fuente": "El Método Ícaro, págs. 45–46 (Ilustración 2)",
         "estilo": "normal",
         "textoRecto": true,
@@ -815,10 +831,13 @@ const CIRCULOS_LIBRO = /*INICIO-CIRCULOS-LIBRO*/[
                 ]
             }
         ],
-        "grupo": "Categorías"
+        "grupo": "Tríada (3)"
     },
     {
-        "nombre": "Tétrada",
+        "nombre": "Elementos",
+        "nombresAnteriores": [
+            "Tétrada"
+        ],
         "fuente": "El Método Ícaro, págs. 43 y 47 (Ilustraciones 1 y 3)",
         "estilo": "normal",
         "textoRecto": true,
@@ -852,10 +871,13 @@ const CIRCULOS_LIBRO = /*INICIO-CIRCULOS-LIBRO*/[
                 ]
             }
         ],
-        "grupo": "Categorías"
+        "grupo": "Tétrada (4)"
     },
     {
-        "nombre": "Péntada",
+        "nombre": "Elementos Chinos",
+        "nombresAnteriores": [
+            "Péntada"
+        ],
         "fuente": "El Método Ícaro, págs. 45–46 (Ilustración 2)",
         "estilo": "normal",
         "textoRecto": true,
@@ -894,10 +916,13 @@ const CIRCULOS_LIBRO = /*INICIO-CIRCULOS-LIBRO*/[
                 ]
             }
         ],
-        "grupo": "Categorías"
+        "grupo": "Péntada (5)"
     },
     {
-        "nombre": "Héxada",
+        "nombre": "Emociones",
+        "nombresAnteriores": [
+            "Héxada"
+        ],
         "fuente": "El Método Ícaro, págs. 43–44 (Ilustración 1)",
         "estilo": "normal",
         "textoRecto": true,
@@ -941,10 +966,13 @@ const CIRCULOS_LIBRO = /*INICIO-CIRCULOS-LIBRO*/[
                 ]
             }
         ],
-        "grupo": "Categorías"
+        "grupo": "Héxada (6)"
     },
     {
-        "nombre": "Hebdómada",
+        "nombre": "Astros",
+        "nombresAnteriores": [
+            "Hebdómada"
+        ],
         "fuente": "El Método Ícaro, págs. 45–46 (Ilustración 2)",
         "estilo": "normal",
         "textoRecto": true,
@@ -993,10 +1021,13 @@ const CIRCULOS_LIBRO = /*INICIO-CIRCULOS-LIBRO*/[
                 ]
             }
         ],
-        "grupo": "Categorías"
+        "grupo": "Hebdómada (7)"
     },
     {
-        "nombre": "Ogdóada",
+        "nombre": "Eones de Valentín",
+        "nombresAnteriores": [
+            "Ogdóada"
+        ],
         "fuente": "El Método Ícaro, págs. 43–44 (Ilustración 1)",
         "estilo": "normal",
         "textoRecto": true,
@@ -1050,10 +1081,13 @@ const CIRCULOS_LIBRO = /*INICIO-CIRCULOS-LIBRO*/[
                 ]
             }
         ],
-        "grupo": "Categorías"
+        "grupo": "Ogdóada (8)"
     },
     {
-        "nombre": "Enéada",
+        "nombre": "Musas",
+        "nombresAnteriores": [
+            "Enéada"
+        ],
         "fuente": "El Método Ícaro, págs. 45–46 (Ilustración 2)",
         "estilo": "normal",
         "textoRecto": true,
@@ -1112,10 +1146,13 @@ const CIRCULOS_LIBRO = /*INICIO-CIRCULOS-LIBRO*/[
                 ]
             }
         ],
-        "grupo": "Categorías"
+        "grupo": "Enéada (9)"
     },
     {
-        "nombre": "Década",
+        "nombre": "Sefirot",
+        "nombresAnteriores": [
+            "Década"
+        ],
         "fuente": "El Método Ícaro, págs. 47–48 (Ilustración 3)",
         "estilo": "normal",
         "textoRecto": true,
@@ -1179,10 +1216,13 @@ const CIRCULOS_LIBRO = /*INICIO-CIRCULOS-LIBRO*/[
                 ]
             }
         ],
-        "grupo": "Categorías"
+        "grupo": "Década (10)"
     },
     {
-        "nombre": "Dodécada",
+        "nombre": "Zodiaco",
+        "nombresAnteriores": [
+            "Dodécada"
+        ],
         "fuente": "El Método Ícaro, págs. 47–48 (Ilustración 3)",
         "estilo": "normal",
         "textoRecto": true,
@@ -1256,10 +1296,13 @@ const CIRCULOS_LIBRO = /*INICIO-CIRCULOS-LIBRO*/[
                 ]
             }
         ],
-        "grupo": "Categorías"
+        "grupo": "Dodécada (12)"
     },
     {
-        "nombre": "Icosíada",
+        "nombre": "Hebreo",
+        "nombresAnteriores": [
+            "Icosíada"
+        ],
         "fuente": "El Método Ícaro, pág. 48 (solo texto, sin ilustración)",
         "estilo": "normal",
         "textoRecto": true,
@@ -1383,10 +1426,13 @@ const CIRCULOS_LIBRO = /*INICIO-CIRCULOS-LIBRO*/[
                 ]
             }
         ],
-        "grupo": "Categorías"
+        "grupo": "Icosíada (22)"
     },
     {
-        "nombre": "Icosióctada",
+        "nombre": "Alfabeto",
+        "nombresAnteriores": [
+            "Icosióctada"
+        ],
         "fuente": "El Método Ícaro, págs. 47–48 (Ilustración 3)",
         "estilo": "normal",
         "textoRecto": true,
@@ -1540,7 +1586,7 @@ const CIRCULOS_LIBRO = /*INICIO-CIRCULOS-LIBRO*/[
                 ]
             }
         ],
-        "grupo": "Categorías"
+        "grupo": "Icosióctada (28)"
     },
     {
         "nombre": "Caballeros del Zodiaco",
@@ -1874,11 +1920,14 @@ const CIRCULOS_LIBRO = /*INICIO-CIRCULOS-LIBRO*/[
                 ]
             }
         ],
-        "grupo": "Categorías"
+        "grupo": "Octacontaóctada (88)"
     },
     {
-        "nombre": "Octacontaóctada",
-        "fuente": "Las 88 constelaciones oficiales de la Unión Astronómica Internacional, ordenadas por la ascensión recta de su centro y alineadas con la Dodécada",
+        "nombre": "Constelaciones",
+        "nombresAnteriores": [
+            "Octacontaóctada"
+        ],
+        "fuente": "Las 88 constelaciones oficiales de la Unión Astronómica Internacional, ordenadas por la ascensión recta de su centro y alineadas con el Zodiaco",
         "estilo": "normal",
         "tamanoFuente": 12,
         "anillos": [
@@ -2334,16 +2383,19 @@ const CIRCULOS_LIBRO = /*INICIO-CIRCULOS-LIBRO*/[
         "textoRadial": true,
         "radioCentral": 300,
         "mostrarLineasLulianas": true,
-        "grupo": "Categorías"
+        "grupo": "Octacontaóctada (88)"
     },
     {
-        "nombre": "Díada, Tétrada, Héxada y Ogdóada",
+        "nombre": "Valor de Verdad, Elementos, Emociones y Eones de Valentín",
         "fuente": "El Método Ícaro, págs. 43–44 (Ilustración 1)",
         "estilo": "normal",
         "textoRecto": true,
         "anillos": [
             {
-                "nombre": "Díada",
+                "nombre": "Valor de Verdad",
+                "nombresAnteriores": [
+                    "Díada"
+                ],
                 "radio": 120,
                 "anguloInicial": 0,
                 "sombras": [
@@ -2352,7 +2404,10 @@ const CIRCULOS_LIBRO = /*INICIO-CIRCULOS-LIBRO*/[
                 ]
             },
             {
-                "nombre": "Tétrada",
+                "nombre": "Elementos",
+                "nombresAnteriores": [
+                    "Tétrada"
+                ],
                 "radio": 195,
                 "anguloInicial": 0,
                 "sombras": [
@@ -2363,7 +2418,10 @@ const CIRCULOS_LIBRO = /*INICIO-CIRCULOS-LIBRO*/[
                 ]
             },
             {
-                "nombre": "Héxada",
+                "nombre": "Emociones",
+                "nombresAnteriores": [
+                    "Héxada"
+                ],
                 "radio": 270,
                 "anguloInicial": 30,
                 "sombras": [
@@ -2376,7 +2434,10 @@ const CIRCULOS_LIBRO = /*INICIO-CIRCULOS-LIBRO*/[
                 ]
             },
             {
-                "nombre": "Ogdóada",
+                "nombre": "Eones de Valentín",
+                "nombresAnteriores": [
+                    "Ogdóada"
+                ],
                 "radio": 345,
                 "anguloInicial": 0,
                 "sombras": [
@@ -2394,13 +2455,16 @@ const CIRCULOS_LIBRO = /*INICIO-CIRCULOS-LIBRO*/[
         "grupo": "Combinados"
     },
     {
-        "nombre": "Tríada, Péntada, Hebdómada y Enéada",
+        "nombre": "Tria Prima, Elementos Chinos, Astros y Musas",
         "fuente": "El Método Ícaro, págs. 45–46 (Ilustración 2)",
         "estilo": "normal",
         "textoRecto": true,
         "anillos": [
             {
-                "nombre": "Tríada",
+                "nombre": "Tria Prima",
+                "nombresAnteriores": [
+                    "Tríada"
+                ],
                 "radio": 120,
                 "anguloInicial": 60,
                 "sombras": [
@@ -2410,7 +2474,10 @@ const CIRCULOS_LIBRO = /*INICIO-CIRCULOS-LIBRO*/[
                 ]
             },
             {
-                "nombre": "Péntada",
+                "nombre": "Elementos Chinos",
+                "nombresAnteriores": [
+                    "Péntada"
+                ],
                 "radio": 195,
                 "anguloInicial": 36,
                 "sombras": [
@@ -2422,7 +2489,10 @@ const CIRCULOS_LIBRO = /*INICIO-CIRCULOS-LIBRO*/[
                 ]
             },
             {
-                "nombre": "Hebdómada",
+                "nombre": "Astros",
+                "nombresAnteriores": [
+                    "Hebdómada"
+                ],
                 "radio": 270,
                 "anguloInicial": 0,
                 "sombras": [
@@ -2436,7 +2506,10 @@ const CIRCULOS_LIBRO = /*INICIO-CIRCULOS-LIBRO*/[
                 ]
             },
             {
-                "nombre": "Enéada",
+                "nombre": "Musas",
+                "nombresAnteriores": [
+                    "Enéada"
+                ],
                 "radio": 345,
                 "anguloInicial": 0,
                 "sombras": [
@@ -2455,13 +2528,16 @@ const CIRCULOS_LIBRO = /*INICIO-CIRCULOS-LIBRO*/[
         "grupo": "Combinados"
     },
     {
-        "nombre": "Tétrada, Década, Dodécada e Icosióctada",
+        "nombre": "Elementos, Sefirot, Zodiaco y Alfabeto",
         "fuente": "El Método Ícaro, págs. 47–48 (Ilustración 3)",
         "estilo": "normal",
         "textoRecto": true,
         "anillos": [
             {
-                "nombre": "Tétrada",
+                "nombre": "Elementos",
+                "nombresAnteriores": [
+                    "Tétrada"
+                ],
                 "radio": 120,
                 "anguloInicial": 0,
                 "sombras": [
@@ -2472,7 +2548,10 @@ const CIRCULOS_LIBRO = /*INICIO-CIRCULOS-LIBRO*/[
                 ]
             },
             {
-                "nombre": "Década",
+                "nombre": "Sefirot",
+                "nombresAnteriores": [
+                    "Década"
+                ],
                 "radio": 195,
                 "anguloInicial": 18,
                 "sombras": [
@@ -2489,7 +2568,10 @@ const CIRCULOS_LIBRO = /*INICIO-CIRCULOS-LIBRO*/[
                 ]
             },
             {
-                "nombre": "Dodécada",
+                "nombre": "Zodiaco",
+                "nombresAnteriores": [
+                    "Dodécada"
+                ],
                 "radio": 270,
                 "anguloInicial": 15,
                 "sombras": [
@@ -2508,7 +2590,10 @@ const CIRCULOS_LIBRO = /*INICIO-CIRCULOS-LIBRO*/[
                 ]
             },
             {
-                "nombre": "Icosióctada",
+                "nombre": "Alfabeto",
+                "nombresAnteriores": [
+                    "Icosióctada"
+                ],
                 "radio": 345,
                 "anguloInicial": 192.857143,
                 "sombras": [
@@ -2546,14 +2631,17 @@ const CIRCULOS_LIBRO = /*INICIO-CIRCULOS-LIBRO*/[
         "grupo": "Combinados"
     },
     {
-        "nombre": "Dodécada y Octacontaóctada",
-        "fuente": "La Dodécada dentro de las 88 constelaciones ordenadas por ascensión recta, para comparar cada signo con su constelación",
+        "nombre": "Zodiaco y Constelaciones",
+        "fuente": "La Zodiaco dentro de las 88 constelaciones ordenadas por ascensión recta, para comparar cada signo con su constelación",
         "estilo": "normal",
         "textoRadial": true,
         "tamanoFuente": 12,
         "anillos": [
             {
-                "nombre": "Dodécada",
+                "nombre": "Zodiaco",
+                "nombresAnteriores": [
+                    "Dodécada"
+                ],
                 "radio": 330,
                 "anguloInicial": 15,
                 "sombras": [
@@ -2572,7 +2660,10 @@ const CIRCULOS_LIBRO = /*INICIO-CIRCULOS-LIBRO*/[
                 ]
             },
             {
-                "nombre": "Octacontaóctada",
+                "nombre": "Constelaciones",
+                "nombresAnteriores": [
+                    "Octacontaóctada"
+                ],
                 "radio": 600,
                 "anguloInicial": 277,
                 "sombras": [
@@ -2670,14 +2761,17 @@ const CIRCULOS_LIBRO = /*INICIO-CIRCULOS-LIBRO*/[
         "grupo": "Combinados"
     },
     {
-        "nombre": "Octacontaóctada y Caballeros del Zodiaco",
+        "nombre": "Constelaciones y Caballeros del Zodiaco",
         "fuente": "Cada constelación con su caballero de Saint Seiya",
         "estilo": "normal",
         "textoRadial": true,
         "tamanoFuente": 12,
         "anillos": [
             {
-                "nombre": "Octacontaóctada",
+                "nombre": "Constelaciones",
+                "nombresAnteriores": [
+                    "Octacontaóctada"
+                ],
                 "radio": 600,
                 "anguloInicial": 277,
                 "sombras": [
@@ -2936,6 +3030,16 @@ function registrarTablasDeCirculo(p) {
         let size = a.sombras.length;
         if(!db[size]) db[size] = [];
         let existente = db[size].find(t => t.nombre === nombre);
+        // Si la categoría cambió de nombre, la copia importada antes con el nombre viejo se renombra
+        // (o se quita si ya hay una tabla con el nombre nuevo). Solo si su contenido es igual: las tuyas no se tocan.
+        let anteriores = a.nombresAnteriores || (p.anillos.length === 1 && p.nombresAnteriores) || [];
+        let copiaVieja = db[size].find(t => t !== existente && anteriores.includes(t.nombre)
+            && t.sombras.every((s, i) => s === a.sombras[i] || !s || s === '?'));
+        if(copiaVieja) {
+            if(existente) db[size].splice(db[size].indexOf(copiaVieja), 1);
+            else { copiaVieja.nombre = nombre; existente = copiaVieja; }
+            nuevas++;
+        }
         if(existente) {
             // En categorías de imágenes, completa solo las celdas vacías o con «?» (las tuyas no se tocan);
             // una celda con texto se cambia por la imagen que llegue para ella
@@ -3830,7 +3934,7 @@ function actualizarPanelPropiedades() {
         html += `<h3>Añadir Anillo Concéntrico</h3>
                  <div style="display:flex; gap:5px; margin-bottom:5px;">
                     <select id="prop-sel-tamano">
-                        ${obtenerTamanosDisponibles().map(s => `<option value="${s}">${s}</option>`).join('')}
+                        ${obtenerTamanosDisponibles().map(s => `<option value="${s}">${nombreTabla(s)}</option>`).join('')}
                         <option value="custom">Secuencia Libre</option>
                     </select>
                     <button onclick="ejecutarAñadirAnillo()">Añadir</button>

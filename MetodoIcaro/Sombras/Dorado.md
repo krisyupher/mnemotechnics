@@ -7,5 +7,5 @@ tags: [sombra, constelación]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 17 de 88 en [[Octacontaóctada]] · 🐠 · hacia el norte · Dor
+- Posición 17 de 88 en [[Constelaciones]] · 🐠 · hacia el norte · Dor
 %% auto-fin %%

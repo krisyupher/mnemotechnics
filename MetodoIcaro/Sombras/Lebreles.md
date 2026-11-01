@@ -7,5 +7,5 @@ tags: [sombra, constelación]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 49 de 88 en [[Octacontaóctada]] · 🐾 · hacia el sureste · Canes Venatici · CVn
+- Posición 49 de 88 en [[Constelaciones]] · 🐾 · hacia el sureste · Canes Venatici · CVn
 %% auto-fin %%

@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 19 de 22 en [[Icosíada]] · ק · hacia el sureste · Kuf
+- Posición 19 de 22 en [[Hebreo]] · ק · hacia el sureste · Kuf
 %% auto-fin %%

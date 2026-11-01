@@ -7,5 +7,5 @@ tags: [sombra]
 
 %% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
 ## En el Método Ícaro
-- Posición 2 de 22 en [[Icosíada]] · ב · hacia el suroeste · Bet
+- Posición 2 de 22 en [[Hebreo]] · ב · hacia el suroeste · Bet
 %% auto-fin %%
