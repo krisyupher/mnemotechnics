@@ -9,7 +9,7 @@ for symbolic, numeric, linguistic and mnemonic study (gematria, Boolean logic ge
 "shadow" translation of ideas into words, a spatial memory world). All content and the user
 interface are in **Spanish**. Keep new text, comments and variable names in Spanish to match.
 
-There is no build system, no package manager, no tests and no version control here.
+There is no build system, no package manager and no tests here. Version control is at the repository root, one folder up.
 Each tool is **one self-contained `.html` file** (HTML + CSS + JavaScript inline).
 To run a tool, open the file in a browser (double click). To "deploy", copy the file.
 
@@ -63,7 +63,7 @@ Rules:
 
 ## Working conventions
 
-- Edit with small, targeted changes. These files are large (35 to 100 kilobytes) and mostly dense,
+- Edit with small, targeted changes. These files are large (35 to 100 kilobytes, and over 300 for `Atanor.html`) and mostly dense,
   so read the specific function before changing it.
 - Keep file names exactly as they are (they contain accents and spaces).
 - Preserve `<meta charset="UTF-8">` and the Spanish `lang="es"` attribute; text includes Hebrew,
