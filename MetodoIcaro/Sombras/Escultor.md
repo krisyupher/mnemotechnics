@@ -5,7 +5,7 @@ tags: [sombra, constelación]
 
 *Sculptor.* El taller del escultor. Contiene el polo sur galáctico. Creada por Nicolas-Louis de Lacaille (1756), al cartografiar el cielo austral.
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 1 de 88 en [[Constelaciones]] · 🗿 · hacia el oeste · Sculptor · Scl
 %% auto-fin %%

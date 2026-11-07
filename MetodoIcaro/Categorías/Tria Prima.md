@@ -2,12 +2,12 @@
 tags: [categoría]
 sombras: 3
 ---
-%% Nota generada por herramientas/sincronizar-circulos.js: los cambios aquí se pierden al sincronizar. %%
+%% Nota generada por herramientas/sincronizar-circulos.ts: los cambios aquí se pierden al sincronizar. %%
 # Tria Prima
 
 Categoría de la **Tríada**, la tabla de 3 sombras ([[Índice]]). Fuente: El Método Ícaro, págs. 45–46 (Ilustración 2).
 
-[🌀 Abrir en Atanor para girarlo](file:///C:/Users/crist/OneDrive/Documentos/MetodoIcaro/Gran%20Atanor/C%C3%ADrculos/Tria%20Prima.html)
+[🌀 Abrir en Atanor para girarlo](http://localhost:8090/?circulo=Tria%20Prima)
 
 ![[Tria Prima.svg|360]]
 

@@ -40,7 +40,7 @@ con la [[Valor de Verdad|Díada]], la [[Tria Prima|Tríada]], la [[Elementos|Té
 En Atanor se hace con «☉ Alineación Astral».
 
 ## Archivos fuera de Obsidian
-Cada categoría tiene un `.json` (sus datos) y un `.html` (Atanor con el círculo listo para girar) en
-`Gran Atanor/Círculos/`. Los círculos con varias categorías en anillos concéntricos están en la subcarpeta
-`Combinados/` y solo se usan en Atanor. Después de cambiar un `.json`, ejecuta
-`node herramientas/sincronizar-circulos.js` para actualizar Atanor, las imágenes y las notas.
+Cada categoría tiene un `.json` en `Gran Atanor/Círculos/` y cada idea uno en `Gran Atanor/Alineaciones/`.
+Los círculos con varias categorías en anillos concéntricos están en la subcarpeta `Combinados/` y solo se
+usan en Atanor, que se abre con `npm run dev` o `docker compose up` en http://localhost:8090. Después de
+cambiar un `.json`, ejecuta `npm run sync` para actualizar las imágenes y las notas.

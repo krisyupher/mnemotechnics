@@ -5,7 +5,7 @@ tags: [sombra, constelación]
 
 *Ara.* El altar donde los dioses juraron alianza antes de luchar contra los titanes. Una de las 48 constelaciones de Ptolomeo (siglo II).
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 63 de 88 en [[Constelaciones]] · 🕯️ · hacia el sur · Ara
 %% auto-fin %%

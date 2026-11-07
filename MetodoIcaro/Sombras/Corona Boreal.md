@@ -5,7 +5,7 @@ tags: [sombra, constelación]
 
 *Corona Borealis.* La corona de Ariadna, en forma de semicírculo. Una de las 48 constelaciones de Ptolomeo (siglo II).
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 57 de 88 en [[Constelaciones]] · 👑 · hacia el sureste · Corona Borealis · CrB
 %% auto-fin %%

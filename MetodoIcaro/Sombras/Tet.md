@@ -5,7 +5,7 @@ tags: [sombra]
 
 ט. Letra hebrea número 9 de 22, con valor numérico 9. Su nombre se asocia tradicionalmente a «serpiente».
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 9 de 22 en [[Hebreo]] · ט · hacia el noroeste · Tet
 %% auto-fin %%

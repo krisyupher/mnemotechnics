@@ -2,12 +2,12 @@
 tags: [categoría]
 sombras: 5
 ---
-%% Nota generada por herramientas/sincronizar-circulos.js: los cambios aquí se pierden al sincronizar. %%
+%% Nota generada por herramientas/sincronizar-circulos.ts: los cambios aquí se pierden al sincronizar. %%
 # Elementos Chinos
 
 Categoría de la **Péntada**, la tabla de 5 sombras ([[Índice]]). Fuente: El Método Ícaro, págs. 45–46 (Ilustración 2).
 
-[🌀 Abrir en Atanor para girarlo](file:///C:/Users/crist/OneDrive/Documentos/MetodoIcaro/Gran%20Atanor/C%C3%ADrculos/Elementos%20Chinos.html)
+[🌀 Abrir en Atanor para girarlo](http://localhost:8090/?circulo=Elementos%20Chinos)
 
 ![[Elementos Chinos.svg|360]]
 

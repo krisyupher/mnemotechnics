@@ -2,12 +2,12 @@
 tags: [categoría]
 sombras: 7
 ---
-%% Nota generada por herramientas/sincronizar-circulos.js: los cambios aquí se pierden al sincronizar. %%
+%% Nota generada por herramientas/sincronizar-circulos.ts: los cambios aquí se pierden al sincronizar. %%
 # Astros
 
 Categoría de la **Hebdómada**, la tabla de 7 sombras ([[Índice]]). Fuente: El Método Ícaro, págs. 45–46 (Ilustración 2).
 
-[🌀 Abrir en Atanor para girarlo](file:///C:/Users/crist/OneDrive/Documentos/MetodoIcaro/Gran%20Atanor/C%C3%ADrculos/Astros.html)
+[🌀 Abrir en Atanor para girarlo](http://localhost:8090/?circulo=Astros)
 
 ![[Astros.svg|360]]
 

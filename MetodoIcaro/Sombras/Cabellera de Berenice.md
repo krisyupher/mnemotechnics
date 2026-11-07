@@ -5,7 +5,7 @@ tags: [sombra, constelación]
 
 *Coma Berenices.* La cabellera que la reina Berenice ofrendó a los dioses. Era un grupo de estrellas antiguo; se volvió constelación con Mercator y Tycho Brahe (siglo XVI).
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 47 de 88 en [[Constelaciones]] · 💇 · hacia el este · Coma Berenices · Com
 %% auto-fin %%

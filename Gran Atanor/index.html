@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atanor</title>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- MENÚ FLOTANTE DE DIBUJO LIBRE -->
+    <div id="panel-dibujo" style="display:none; position:absolute; top:20px; right:20px; background:var(--bg-panel); border:2px solid #6a3a7a; border-radius:5px; z-index:50; width:190px; box-shadow:0 0 25px rgba(0,0,0,0.8);">
+        <div id="panel-dibujo-header" style="background:#222; padding:8px; cursor:move; display:flex; justify-content:space-between; align-items:center; font-size:0.85em; font-weight:bold; border-bottom:1px solid #444;">
+            <span style="color:#e0e0e0;">🎨 Herramientas</span>
+            <div>
+                <button class="btn-small" style="background:#333;" onclick="document.getElementById('panel-dibujo-content').style.display = document.getElementById('panel-dibujo-content').style.display==='none'?'flex':'none'">_</button>
+                <button class="btn-small" style="background:#522;" onclick="document.getElementById('panel-dibujo').style.display='none'">X</button>
+            </div>
+        </div>
+        <div id="panel-dibujo-content" style="padding:10px; display:flex; flex-direction:column; gap:5px;">
+            <label style="color:#aaa;">Color / Grosor</label>
+            <div style="display:flex; gap:5px; margin-bottom:10px;">
+                <input type="color" id="dibujo-color" value="#ffffff" style="margin:0; padding:2px; height:35px; width:40%;">
+                <input type="number" id="dibujo-grosor" value="2" min="1" max="100" style="margin:0; width:60%;">
+            </div>
+            
+            <button id="btn-herr-cursor" class="btn-activo" onclick="setModoHerramienta('cursor')">👆 Cursor / Girar</button>
+            <button id="btn-herr-lapiz" onclick="setModoHerramienta('lapiz')">✏️ Lápiz Libre</button>
+            <button id="btn-herr-linea" onclick="setModoHerramienta('linea')">📏 Línea Recta</button>
+            <button id="btn-herr-circulo" onclick="setModoHerramienta('circulo')">⭕ Círculo Vacío</button>
+            <button id="btn-herr-texto" onclick="setModoHerramienta('texto')">🔤 Escribir Texto</button>
+            <button id="btn-herr-seleccionar" onclick="setModoHerramienta('seleccionar')" style="background:#2a4a6a;">🎯 Editar / Mover</button>
+            
+            <hr style="border-color:#444; width:100%; margin:8px 0;">
+            <button id="btn-herr-borrador" onclick="setModoHerramienta('borrador')" style="background:#7a3a3a; border-color:#955;">🧹 Borrador (Todo)</button>
+        </div>
+    </div>
+
+    <!-- VENTANA VISOR SIMBÓLICO -->
+    <div id="ventana-visor">
+        <div id="ventana-visor-header" style="background:#222; padding:8px; cursor:move; display:flex; justify-content:space-between; align-items:center; font-size:0.85em; font-weight:bold; border-bottom:1px solid #444;">
+            <span style="color:#e0e0e0;">👁️ Visor Simbólico</span>
+            <button class="btn-small" style="background:#522;" onclick="document.getElementById('ventana-visor').style.display='none'">X</button>
+        </div>
+        <div id="ventana-visor-content" style="padding:15px; display:flex; flex-direction:column; align-items:center; gap:15px; flex-grow:1; overflow-y:auto; background:#111;">
+            <!-- Contenido dinámico inyectado aquí -->
+        </div>
+    </div>
+
+    <!-- VENTANA ALINEACIÓN ASTRAL -->
+    <div id="ventana-alineacion">
+        <div id="ventana-alineacion-header" style="background:#2a2410; padding:8px; cursor:move; display:flex; justify-content:space-between; align-items:center; font-size:0.85em; font-weight:bold; border-bottom:1px solid #6a5a2a;">
+            <span style="color:#f0d070;">☉ Alineación Astral</span>
+            <button class="btn-small" style="background:#522;" onclick="document.getElementById('ventana-alineacion').style.display='none'">X</button>
+        </div>
+        <div id="ventana-alineacion-content">
+            <div id="alin-config"></div>
+            <div id="alin-trabajo"></div>
+        </div>
+    </div>
+
+    <!-- Botón flotante para restaurar el panel -->
+    <button id="btn-mostrar-panel" onclick="togglePanelIzquierdo()" style="display:none; position:absolute; top:15px; left:15px; z-index:100; width:auto; background:#2a3a4a; padding:8px 12px; border:1px solid #4a6a8a; border-radius:4px; box-shadow: 0 0 15px rgba(0,0,0,0.8); cursor: pointer;">☰ Mostrar Menú</button>
+
+    <div id="panel-izquierdo">
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--table-border); padding-bottom: 10px; margin-bottom: 15px;">
+            <h1 style="border:none; margin:0; padding:0; flex-grow:1; text-align:left;">Atanor Numérico</h1>
+            <button onclick="togglePanelIzquierdo()" style="width: auto; background: #633; padding: 5px 10px; margin: 0; border: 1px solid #844; border-radius: 3px; cursor: pointer;" title="Minimizar panel">◀</button>
+        </div>
+
+        <div class="seccion">
+            <h2>Apariencia Visual</h2>
+            <label>Fuente de los Símbolos</label>
+            <select id="sel-fuente-global" onchange="dibujar()">
+                <option value="'Palatino Linotype', 'Book Antiqua', Palatino">Clásica (Palatino)</option>
+                <option value="'Manufacturing Consent', cursive">Medieval (Gótica)</option>
+                <option value="'Great Vibes', cursive">Cursiva Elegante</option>
+                <option value="'Times New Roman', Times, serif">Times New Roman</option>
+                <option value="'Cambria Math', Cambria, serif">Cambria Math</option>
+            </select>
+        </div>
+
+        <script>
+            function togglePanelIzquierdo() {
+                let panel = document.getElementById('panel-izquierdo');
+                let btn = document.getElementById('btn-mostrar-panel');
+                if(panel.style.display === 'none') {
+                    panel.style.display = 'flex';
+                    btn.style.display = 'none';
+                } else {
+                    panel.style.display = 'none';
+                    btn.style.display = 'block';
+                }
+                setTimeout(ajustarCanvas, 50);
+            }
+        </script>
+
+        <div id="panel-creacion" class="seccion">
+            <h2>Creación General</h2>
+            <button onclick="abrirModalDB()" style="background: #2a3a4a; margin-bottom: 10px; border-color: #4a6a8a;">Abrir Módulo de Tablas</button>
+            <button onclick="document.getElementById('panel-dibujo').style.display='block'" style="background: #4a2a5a; margin-bottom: 10px; border-color: #6a4a8a;">🎨 Abrir Paleta de Dibujo</button>
+            <button onclick="document.getElementById('ventana-visor').style.display='flex'" style="background: #2a5a5a; margin-bottom: 10px; border-color: #4a8a8a;">👁️ Abrir Visor Simbólico</button>
+            <button onclick="abrirVentanaAlineacion()" style="background: #4a3e14; margin-bottom: 15px; border-color: #8a7a3a;">☉ Alineación Astral</button>
+
+            <label>Añadir Círculo Nuevo</label>
+            <div style="display: flex; gap: 5px;">
+                <select id="sel-tamano-crear"></select>
+                <button onclick="crearCirculo()">Crear</button>
+            </div>
+
+            <label>Círculos (Método Ícaro)</label>
+            <div style="display: flex; gap: 5px;">
+                <select id="sel-circulo-libro"></select>
+                <button onclick="insertarCirculoLibro()">Insertar</button>
+            </div>
+
+            <label>Añadir Geometría</label>
+            <div style="display: flex; gap: 5px;">
+                <select id="sel-geo-crear">
+                    <option value="3">Triángulo (3)</option><option value="4">Cuadrado (4)</option>
+                    <option value="5">Pentágono (5)</option><option value="6">Hexágono (6)</option>
+                    <option value="7">Heptágono (7)</option><option value="8">Octágono (8)</option>
+                    <option value="9">Eneágono (9)</option><option value="10">Decágono (10)</option>
+                    <option value="12">Dodecágono (12)</option>
+                </select>
+                <button onclick="crearForma()">Insertar</button>
+            </div>
+        </div>
+
+        <div class="seccion">
+            <h2>Trazos y Enlaces</h2>
+            <label>Tipo de Anclaje</label>
+            <select id="trazo-anclaje">
+                <option value="dinamico">Gira con el símbolo (Dinámico)</option>
+                <option value="estatico">No gira (Anclado al centro)</option>
+            </select>
+            <label>Extremos (Flechas)</label>
+            <select id="trazo-flecha">
+                <option value="ninguna">Sin flecha</option>
+                <option value="fin">Flecha al final</option>
+                <option value="ambas">Flechas en ambos lados</option>
+            </select>
+            <label>Grosor del trazo</label>
+            <input type="number" id="trazo-grosor" value="2" min="1" max="10">
+            <button id="btn-iniciar-trazo" onclick="toggleModoTrazo()">Iniciar Trazo Continuo</button>
+        </div>
+
+        <div class="seccion">
+            <h2>Sistema y Memoria</h2>
+            <button onclick="tomarCaptura(false)">📸 Captura (Oscura)</button>
+            <button onclick="tomarCaptura(true)">📸 Captura (Fondo Blanco)</button>
+            <button onclick="guardarEspacioJSON()" style="background:#2a4a2a; margin-top: 10px;">💾 Guardar Espacio (JSON)</button>
+            <button onclick="document.getElementById('input-espacio').click()" style="background:#2a4a2a;" title="También abre las memorias .html de la versión sin servidor">📂 Abrir Espacio</button>
+            <input type="file" id="input-espacio" accept=".json,.html,.htm" style="display:none" onchange="abrirEspacio(this)">
+            <button onclick="guardarCirculosJSON()" style="background:#2a3a5a; margin-top: 10px;">💾 Guardar Círculos (JSON)</button>
+            <button onclick="document.getElementById('input-circulos-json').click()" style="background:#2a3a5a;">📂 Abrir Círculos (JSON)</button>
+            <input type="file" id="input-circulos-json" accept=".json,application/json" style="display:none" onchange="abrirCirculosJSON(this)">
+        </div>
+
+        <div id="panel-propiedades" class="seccion" style="display: none;"></div>
+        
+        <div class="instrucciones" style="text-align: justify; color: #555;">
+            <b>Controles Básicos:</b><br>
+            • <b>Clic Izq Sostenido:</b> Girar anillos o Mover.<br>
+            • <b>Clic Der Sostenido (Fondo):</b> Mover cámara.<br>
+            • <b>Doble Clic Izq (Símbolo):</b> Girar arriba + Música (círculo 12/28).<br>
+            • <b>Rueda Ratón:</b> Zoom.
+        </div>
+    </div>
+
+    <div id="contenedor-atanor">
+        <canvas id="lienzo"></canvas>
+    </div>
+
+    <div id="modal-db" style="display: none;">
+        <div class="modal-header">
+            <h2>Módulo Independiente de Tablas (Global)</h2>
+            <button onclick="cerrarModalDB()" style="width: auto; background: #2a4a2a; border: 1px solid #4a8a4a;">Guardar y Cerrar</button>
+        </div>
+        <div class="modal-body">
+            
+            <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 15px; background: #222; padding: 10px; border-radius: 5px; border: 1px solid #444;">
+                <label style="margin:0;">Crear Nueva Magnitud de Círculo:</label>
+                <input type="number" id="db-nuevo-tamano" placeholder="Ej: 30" style="width: 100px; margin:0;" min="1">
+                <button onclick="crearNuevaTablaDB()" style="width: auto; margin:0; background: #3a5a7a;">Crear Tabla</button>
+                <button onclick="importarTablasLibro()" style="width: auto; margin:0 0 0 auto; background: #4a3a6a;">📚 Importar Todas las Categorías</button>
+            </div>
+
+            <div class="tabs" id="db-tabs"></div>
+            <div id="db-content"></div>
+        </div>
+    </div>
+
+<script type="module" src="/src/main.ts"></script>
+<script defer src="/legacy/atanor.js"></script>
+
+
+</body></html>

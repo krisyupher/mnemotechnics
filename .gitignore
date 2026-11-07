@@ -1,2 +1,8 @@
 # Estado de la interfaz de Obsidian (cambia cada vez que se abre)
 MetodoIcaro/.obsidian/workspace.json
+
+# Dependencias y resultados de compilación y pruebas
+node_modules/
+dist/
+test-results/
+playwright-report/

@@ -5,7 +5,7 @@ tags: [sombra, constelación]
 
 *Norma.* La escuadra y la regla del dibujante. Creada por Nicolas-Louis de Lacaille (1756), al cartografiar el cielo austral.
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 58 de 88 en [[Constelaciones]] · 📐 · hacia el sureste · Norma · Nor
 %% auto-fin %%

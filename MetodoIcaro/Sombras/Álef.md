@@ -5,7 +5,7 @@ tags: [sombra]
 
 א. Letra hebrea número 1 de 22, con valor numérico 1. Su nombre se asocia tradicionalmente a «buey».
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 1 de 22 en [[Hebreo]] · א · hacia el sur · Álef
 %% auto-fin %%

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This file provides guidance to Codex (claude.ai/code) when working with code in this repository.
+This file provides guidance to Codex when working with code in this repository.
 
 ## What this is
 
@@ -9,60 +9,65 @@ Tools and notes for the **Método Ícaro**, a way of memorizing books with conce
 
 | Path | Content |
 |---|---|
-| `Gran Atanor/` | Standalone HTML tools. `Gran Atanor/AGENTS.md` covers their architecture and browser storage. |
-| `Gran Atanor/Círculos/` | **Source of truth:** one `.json` per category, plus `Combinados/` |
+| `Gran Atanor/` | Vite root. `index.html` is **Atanor**; the other `*.html` are standalone tools (see `Gran Atanor/CLAUDE.md`). |
+| `Gran Atanor/src/core/` | Pure, typed, tested logic: catalog, tables, geometry, columns. No DOM. |
+| `Gran Atanor/src/main.ts` | Entry: loads styles and data, exposes `window.Nucleo`, `CIRCULOS_LIBRO`, `ALINEACIONES`, `ESTADO_INICIAL` |
+| `Gran Atanor/public/legacy/atanor.js` | Legacy Atanor UI (classic script, runs after `main.ts`), being migrated into `src/` |
+| `Gran Atanor/Círculos/`, `Alineaciones/` | **Source of truth:** one `.json` per category (plus `Combinados/`) and per idea |
+| `Gran Atanor/legado/` | The last offline build, only to export old browser data (see below) |
 | `MetodoIcaro/` | Obsidian vault (generated notes plus hand-written descriptions) |
-| `herramientas/` | Node scripts that connect the two |
-| `Tablas Atanor.md` | Old reference snapshot of the module's tables; nothing reads it |
+| `herramientas/` | Node scripts: Obsidian sync and images |
+| `tests/unit/`, `tests/e2e/` | Vitest (core, against the real data) and Playwright (Atanor in Chromium) |
+| `.claude/agents/`, `.claude/skills/orquestar/` | Specialist agents and the `/orquestar` playbook |
 
 ## Commands
 
-There is no build step, package manager, linter or test suite. Run from the repository root:
-
 ```bash
-node herramientas/sincronizar-circulos.js
+npm run dev          # Vite with reload → http://localhost:8090
+npm run typecheck    # tsc
+npm test             # Vitest; one file: npx vitest run tests/unit/geometria.test.ts
+npm run e2e          # Playwright (builds and serves on :4173); one test: npx playwright test -g "Fe"
+npm run check        # all of the above plus the build
+npm run sync         # regenerate the Obsidian notes after changing Círculos/ or Alineaciones/
+npm run poner-imagen -- "<categoría>" "<sombra>" <imagen>   # then npm run sync
+docker compose up -d --build    # tested build served by nginx → http://localhost:8090
 ```
 
-Run it after changing any `Círculos/**/*.json` **or** `Gran Atanor/Atanor.html`.
-
-```bash
-node herramientas/poner-imagen.js "<categoría>" "<sombra>" <imagen>
-```
-
-Puts an image into a category cell, then run the sync. Crop to about 160 px first; PIL is not
-available here, so use PowerShell `System.Drawing`.
-
-To check a change, serve the repository and test in a browser, since there are no automated tests:
-
-```bash
-python -m http.server 8765
-```
-
-The Browser pane shows `file://` pages as static snapshots without running their scripts.
+Port 8080 belongs to another project of the user; Atanor uses **8090**. Crop images to about 160 px first;
+PIL is not available here, so use PowerShell `System.Drawing`. The tools need a server now: opening
+`index.html` from disk does not work.
 
 ## How the data flows
 
-`sincronizar-circulos.js` reads `Círculos/*.json`, `Combinados/*.json` and `Alineaciones/*.json` and generates everything else:
+- Atanor reads `Círculos/*.json`, `Combinados/*.json` and `Alineaciones/*.json` itself
+  (`import.meta.glob` in `src/main.ts`) through `src/core/catalogo.ts`; nothing is embedded or copied.
+  A circle or an idea opens by URL: `/?circulo=Tria%20Prima`, `/?idea=Fe`.
+- `herramientas/sincronizar-circulos.ts` uses the same catalog and only writes Obsidian:
+  `MetodoIcaro/Círculos/*.svg`, `Categorías/*.md`, `Ideas/*.md`, `Índice.md`, and the block between
+  `%% auto-inicio %%` and `%% auto-fin %%` in each `Sombras/*.md`. It stops if `revisarCatalogo()`
+  finds problems. Never hand-edit generated notes; CI fails if they are out of date.
+- Text outside the auto block in `Sombras/` is the user's description and is never overwritten.
+- The Módulo de Tablas lives in `localStorage` → `atanor_db`; an empty one is seeded from
+  `src/datos/estado-inicial.json`. `registrarTablasDeCirculo()` copies named rings into it and never
+  overwrites the user's tables, so a module table and a category can share a name and differ.
+- «💾 Guardar Espacio (JSON)» / «📂 Abrir Espacio» save and load the whole workspace. «Abrir Espacio» also
+  reads the `.html` memories of the old offline version, which is how data from `file://` moves to the
+  server: open `Gran Atanor/legado/Atanor sin servidor.html` in the old browser, «Guardar Espacio (HTML)»,
+  then open that file in the new Atanor.
 
-- the `CIRCULOS_LIBRO` block inside `Atanor.html`, between the `/*INICIO-CIRCULOS-LIBRO*/` markers;
-- one `.html` copy of Atanor per circle, next to its `.json`, opening with that circle centered;
-- `MetodoIcaro/Círculos/*.svg`, `MetodoIcaro/Categorías/*.md`, `MetodoIcaro/Ideas/*.md` and `MetodoIcaro/Índice.md`;
-- the block between `%% auto-inicio %%` and `%% auto-fin %%` in each `MetodoIcaro/Sombras/*.md`.
+## Architecture and agents
 
-Never hand-edit any of those. The `.html` copies embed all of `Atanor.html`, so a code change
-appears in every copy only after a sync, and a large diff across them is normal.
-
-Text outside the auto block in `Sombras/` is the user's description and is never overwritten. A new
-note gets «Descripción pendiente»; write its description by hand.
-
-Inside Atanor, `registrarTablasDeCirculo()` copies each named ring into the Módulo de Tablas
-(`atanor_db` in `localStorage`). It never overwrites the user's tables, so a module table and a
-category can share a name and differ in content or order.
+- Strangler migration: move one cohesive block at a time from `public/legacy/atanor.js` to
+  `src/core` (pure, with a test) and `src/ui` (DOM). Anything the HTML calls via `onclick` must stay on
+  `window`. Top-level `let`s of the legacy script are not `window` properties.
+- For tasks that span layers, use `/orquestar`: the main session plans and delegates to
+  `nucleo-y-datos`, `frontend-atanor`, `devops` and `tester`, with `arquitecto` reviewing.
+- CI (`.github/workflows/ci.yml`): types, unit tests, Obsidian in sync, Playwright, Docker image.
 
 ## Data model
 
 - A **table** is a number of sombras with a Greek name (Díada = 2 … Octacontaóctada = 88). The list
-  is `NOMBRES_TABLAS`, duplicated in `Atanor.html` and `sincronizar-circulos.js`: keep both in sync.
+  is `NOMBRES_TABLAS` in `src/core/tablas.ts`, shared by Atanor and the sync.
 - A **category** is named after what it contains (Tria Prima, Constelaciones). A table can hold
   several categories. When renaming one, add the old name to `nombresAnteriores`.
 - **Never classify categories by origin** (book or not) in names, folders, JSON or notes. Group them

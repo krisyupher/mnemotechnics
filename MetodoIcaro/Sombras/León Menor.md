@@ -5,7 +5,7 @@ tags: [sombra, constelación]
 
 *Leo Minor.* Pequeña y tenue, junto a [[Leo (constelación)|Leo]]. Creada por Johannes Hevelius (1690).
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 36 de 88 en [[Constelaciones]] · 🦁 · hacia el noreste · Leo Minor · LMi
 %% auto-fin %%

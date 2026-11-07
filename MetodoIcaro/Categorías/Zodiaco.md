@@ -2,12 +2,12 @@
 tags: [categoría]
 sombras: 12
 ---
-%% Nota generada por herramientas/sincronizar-circulos.js: los cambios aquí se pierden al sincronizar. %%
+%% Nota generada por herramientas/sincronizar-circulos.ts: los cambios aquí se pierden al sincronizar. %%
 # Zodiaco
 
 Categoría de la **Dodécada**, la tabla de 12 sombras ([[Índice]]). Fuente: El Método Ícaro, págs. 47–48 (Ilustración 3).
 
-[🌀 Abrir en Atanor para girarlo](file:///C:/Users/crist/OneDrive/Documentos/MetodoIcaro/Gran%20Atanor/C%C3%ADrculos/Zodiaco.html)
+[🌀 Abrir en Atanor para girarlo](http://localhost:8090/?circulo=Zodiaco)
 
 ![[Zodiaco.svg|360]]
 

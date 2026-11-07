@@ -2,12 +2,12 @@
 tags: [categoría]
 sombras: 22
 ---
-%% Nota generada por herramientas/sincronizar-circulos.js: los cambios aquí se pierden al sincronizar. %%
+%% Nota generada por herramientas/sincronizar-circulos.ts: los cambios aquí se pierden al sincronizar. %%
 # Hebreo
 
 Categoría de la **Icosíada**, la tabla de 22 sombras ([[Índice]]). Fuente: El Método Ícaro, pág. 48 (solo texto, sin ilustración).
 
-[🌀 Abrir en Atanor para girarlo](file:///C:/Users/crist/OneDrive/Documentos/MetodoIcaro/Gran%20Atanor/C%C3%ADrculos/Hebreo.html)
+[🌀 Abrir en Atanor para girarlo](http://localhost:8090/?circulo=Hebreo)
 
 ![[Hebreo.svg|360]]
 

@@ -5,7 +5,7 @@ tags: [sombra]
 
 Y. Letra número 25 de las 28 sombras de la Icosióctada.
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 25 de 28 en [[Alfabeto]] · Y · hacia el sureste
 %% auto-fin %%

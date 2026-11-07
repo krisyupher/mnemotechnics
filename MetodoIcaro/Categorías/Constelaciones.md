@@ -2,12 +2,12 @@
 tags: [categoría]
 sombras: 88
 ---
-%% Nota generada por herramientas/sincronizar-circulos.js: los cambios aquí se pierden al sincronizar. %%
+%% Nota generada por herramientas/sincronizar-circulos.ts: los cambios aquí se pierden al sincronizar. %%
 # Constelaciones
 
 Categoría de la **Octacontaóctada**, la tabla de 88 sombras ([[Índice]]). Fuente: Las 88 constelaciones oficiales de la Unión Astronómica Internacional, ordenadas por la ascensión recta de su centro y alineadas con el Zodiaco.
 
-[🌀 Abrir en Atanor para girarlo](file:///C:/Users/crist/OneDrive/Documentos/MetodoIcaro/Gran%20Atanor/C%C3%ADrculos/Constelaciones.html)
+[🌀 Abrir en Atanor para girarlo](http://localhost:8090/?circulo=Constelaciones)
 
 ![[Constelaciones.svg|720]]
 

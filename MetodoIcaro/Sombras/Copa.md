@@ -5,7 +5,7 @@ tags: [sombra, constelación]
 
 *Crater.* La copa de Apolo, sobre el lomo de la [[Hidra]]. Una de las 48 constelaciones de Ptolomeo (siglo II).
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 42 de 88 en [[Constelaciones]] · 🏆 · hacia el este · Crater · Crt
 %% auto-fin %%

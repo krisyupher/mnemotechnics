@@ -5,7 +5,7 @@ tags: [sombra]
 
 U. Letra número 21 de las 28 sombras de la Icosióctada.
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 21 de 28 en [[Alfabeto]] · U · hacia el este
 %% auto-fin %%

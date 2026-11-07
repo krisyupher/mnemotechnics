@@ -5,7 +5,7 @@ tags: [sombra, constelación]
 
 *Sextans.* El instrumento astronómico de Hevelius. Creada por Johannes Hevelius (1690).
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 38 de 88 en [[Constelaciones]] · 📏 · hacia el este · Sextans · Sex
 %% auto-fin %%

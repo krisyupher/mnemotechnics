@@ -5,7 +5,7 @@ tags: [sombra, constelación]
 
 *Grus.* Ave del cielo austral. Creada por Keyser y de Houtman a partir de sus observaciones del cielo austral (hacia 1600).
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 84 de 88 en [[Constelaciones]] · 🦩 · hacia el oeste · Grus · Gru
 %% auto-fin %%

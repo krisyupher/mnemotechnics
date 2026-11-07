@@ -5,7 +5,7 @@ tags: [sombra]
 
 ז. Letra hebrea número 7 de 22, con valor numérico 7. Su nombre se asocia tradicionalmente a «espada».
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 7 de 22 en [[Hebreo]] · ז · hacia el oeste · Zain
 %% auto-fin %%

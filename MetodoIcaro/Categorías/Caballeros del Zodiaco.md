@@ -2,12 +2,12 @@
 tags: [categoría]
 sombras: 88
 ---
-%% Nota generada por herramientas/sincronizar-circulos.js: los cambios aquí se pierden al sincronizar. %%
+%% Nota generada por herramientas/sincronizar-circulos.ts: los cambios aquí se pierden al sincronizar. %%
 # Caballeros del Zodiaco
 
 Categoría de la **Octacontaóctada**, la tabla de 88 sombras ([[Índice]]). Fuente: Caballeros de Saint Seiya (Los Caballeros del Zodiaco, serie clásica), en la posición de su constelación: su imagen cuando la hay y, si no, su nombre; «?» donde la constelación no tiene caballero.
 
-[🌀 Abrir en Atanor para girarlo](file:///C:/Users/crist/OneDrive/Documentos/MetodoIcaro/Gran%20Atanor/C%C3%ADrculos/Caballeros%20del%20Zodiaco.html)
+[🌀 Abrir en Atanor para girarlo](http://localhost:8090/?circulo=Caballeros%20del%20Zodiaco)
 
 ![[Caballeros del Zodiaco.svg|720]]
 

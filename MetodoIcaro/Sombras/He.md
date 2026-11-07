@@ -5,7 +5,7 @@ tags: [sombra]
 
 ה. Letra hebrea número 5 de 22, con valor numérico 5. Su nombre se asocia tradicionalmente a «ventana».
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 5 de 22 en [[Hebreo]] · ה · hacia el oeste · He
 %% auto-fin %%

@@ -1,0 +1,433 @@
+{
+  "db": {
+    "2": [
+      {
+        "nombre": "Zonas del Judaísmo",
+        "sombras": [
+          "Bajo",
+          "Alto"
+        ]
+      },
+      {
+        "nombre": "Schopenhauer",
+        "sombras": [
+          "Voluntad",
+          "Representación"
+        ]
+      },
+      {
+        "nombre": "Platón",
+        "sombras": [
+          "M. Sensibilis",
+          "M. Idearum"
+        ]
+      },
+      {
+        "nombre": "Semántica de Bunge",
+        "sombras": [
+          "Ω: Representado",
+          "Σ: Representante"
+        ]
+      },
+      {
+        "nombre": "Subprocesos del Metabolismo",
+        "sombras": [
+          "Catabolismo",
+          "Anabolismo"
+        ]
+      },
+      {
+        "nombre": "Valor de Verdad",
+        "sombras": [
+          "F",
+          "V"
+        ]
+      }
+    ],
+    "3": [
+      {
+        "nombre": "Tria Prima",
+        "sombras": [
+          "🜍: Azufre",
+          "🜔: Sal",
+          "☿: Mercurio"
+        ]
+      },
+      {
+        "nombre": "Tópica Freudiana",
+        "sombras": [
+          "Inconsciente: reprimido e innato",
+          "Preconsciente: asequible de consciencia",
+          "Consciente: consciente actualmente"
+        ]
+      },
+      {
+        "nombre": "Aparato Psíquico",
+        "sombras": [
+          "Ello: Id",
+          "Superyó: Superego",
+          "Yo: Ego"
+        ]
+      },
+      {
+        "nombre": "Leyes de Newton",
+        "sombras": [
+          "Inercia",
+          "Dinámica",
+          "Reacción"
+        ]
+      },
+      {
+        "nombre": "Tres Facultades de Bruno 1",
+        "sombras": [
+          "Fantasía",
+          "Imaginación",
+          "Intelecto"
+        ]
+      }
+    ],
+    "4": [
+      {
+        "nombre": "Dioses",
+        "sombras": [
+          "Tradición",
+          "Belleza",
+          "Creatividad",
+          "Practicidad"
+        ]
+      },
+      {
+        "nombre": "Causas Aristotélicas",
+        "sombras": [
+          "Formal",
+          "Final",
+          "Material",
+          "Eficiente"
+        ]
+      },
+      {
+        "nombre": "Humores Hipocráticos",
+        "sombras": [
+          "B. Negra: Melancólico y Obsesivo",
+          "Sanguíneo: Narcisista",
+          "Flemático",
+          "B. Amarilla: Colérico"
+        ]
+      },
+      {
+        "nombre": "Procesos Mentales",
+        "sombras": [
+          "Desplazar",
+          "Unir",
+          "Invertir",
+          "Separar"
+        ]
+      }
+    ],
+    "5": [
+      {
+        "nombre": "Retórica",
+        "sombras": [
+          "Inventio",
+          "Dispositio",
+          "Elocutio",
+          "Memoria",
+          "Actio"
+        ]
+      },
+      {
+        "nombre": "Reinos Biológicos",
+        "sombras": [
+          "Animalia",
+          "Fungi",
+          "Chromista",
+          "Protozoa",
+          "Plantæ"
+        ]
+      },
+      {
+        "nombre": "Poliedros del Timeo",
+        "sombras": [
+          "Dodecaedro",
+          "Hexaedro",
+          "Icosaedro",
+          "Tetraedro",
+          "Octaedro"
+        ]
+      }
+    ],
+    "6": [
+      {
+        "nombre": "Emociones",
+        "sombras": [
+          "Miedo",
+          "Ira",
+          "Asco",
+          "Tristeza",
+          "Alegría",
+          "Curiosidad"
+        ]
+      },
+      {
+        "nombre": "Función Adaptativa de la Emoción",
+        "sombras": [
+          "Protección",
+          "Autodefensa",
+          "Rechazo",
+          "Reintegración",
+          "Filiación",
+          "Exploración"
+        ]
+      }
+    ],
+    "7": [
+      {
+        "nombre": "Astros",
+        "sombras": [
+          "☽: Luna",
+          "☿: Mercurio",
+          "♀: Venus",
+          "⊙: Sol",
+          "♂: Marte",
+          "♃: Júpiter",
+          "♄: Saturno"
+        ]
+      },
+      {
+        "nombre": "Magnitudes Físicas Fundamentales",
+        "sombras": [
+          "Luz",
+          "Espacio",
+          "Sustancia",
+          "Tiempo",
+          "Temperatura",
+          "Electricidad",
+          "Masa"
+        ]
+      },
+      {
+        "nombre": "Artes Liberales",
+        "sombras": [
+          "Lógica",
+          "Gramática",
+          "Retórica",
+          "Astronomía",
+          "Aritmética",
+          "Geometría",
+          "Música"
+        ]
+      },
+      {
+        "nombre": "Pecados Capitales",
+        "sombras": [
+          "Gula",
+          "Pereza",
+          "Lujuria",
+          "Avaricia",
+          "Ira",
+          "Envidia",
+          "Soberbia"
+        ]
+      }
+    ],
+    "8": [
+      {
+        "nombre": "Eones de Valentín",
+        "sombras": [
+          "Bythos: Profundidad",
+          "Sige: Silencio",
+          "Nous: Inteligencia",
+          "Aletheia: Verdad",
+          "Logos: Palabra",
+          "Zoe: Vida",
+          "Anthropos: Hombre",
+          "Ecclesia: Iglesia"
+        ]
+      },
+      {
+        "nombre": "Ogdóada Egipcia",
+        "sombras": [
+          "Nun",
+          "Naunet",
+          "Heh",
+          "Hehet",
+          "Kuk",
+          "Kauket",
+          "Nia",
+          "Niat"
+        ]
+      }
+    ],
+    "9": [
+      {
+        "nombre": "Musas",
+        "sombras": [
+          "Klío: Historia",
+          "Melpómene: Tragedia",
+          "Polimnia: Música Sagrada y Lírica",
+          "Urania: Astronomía",
+          "Euterpe: Música",
+          "Terpssicore: Danza",
+          "Erato: Erótica",
+          "Talía: Comedia y botánica",
+          "Calíope: Épica"
+        ]
+      },
+      {
+        "nombre": "Ciencias",
+        "sombras": [
+          "F. Cuántica",
+          "F. y Química",
+          "Q. Orgánica",
+          "Ecología",
+          "Biología",
+          "Medicina",
+          "Psicología",
+          "Sociología",
+          "Ingenieria"
+        ]
+      }
+    ],
+    "10": [
+      {
+        "nombre": "Sefirot",
+        "sombras": [
+          "Kéter: Corona",
+          "Jojmá: Sabiduría",
+          "Biná: Inteligencia",
+          "Jésed: Grandeza",
+          "Gevurá: Fuerza",
+          "Tíferet: Belleza",
+          "Netsaj: Victoria",
+          "Hod: Gloria",
+          "Yesod: Fundamento",
+          "Maljut: Reino"
+        ]
+      },
+      {
+        "nombre": "Objeto",
+        "sombras": [
+          "Corona",
+          "Bastón",
+          "Telescopio",
+          "Regla",
+          "Candelabro",
+          "Cítara",
+          "Pincel",
+          "Huevo",
+          "Juguete",
+          "Velo"
+        ]
+      }
+    ],
+    "12": [
+      {
+        "nombre": "Zodiaco",
+        "sombras": [
+          "♐︎: Sagitario",
+          "♑︎: Capricornio",
+          "♒︎: Acuario",
+          "♓︎: Piscis",
+          "♈︎: Aries",
+          "♉︎: Tauro",
+          "♊︎: Geminis",
+          "♋︎: Cáncer",
+          "♌︎: Leo",
+          "♍︎: Virgo",
+          "♎︎: Libra",
+          "♏︎: Escorpio"
+        ]
+      },
+      {
+        "nombre": "Meses",
+        "sombras": [
+          "Enero",
+          "Febrero",
+          "Marzo",
+          "Abril",
+          "Mayo",
+          "Junio",
+          "Julio",
+          "Agosto",
+          "Septiembre",
+          "Octubre",
+          "Noviembre",
+          "Diciembre"
+        ]
+      }
+    ],
+    "22": [
+      {
+        "nombre": "Hebreo",
+        "sombras": [
+          "א: Alef",
+          "ב: Bet",
+          "ג: Gimel",
+          "ד: Dalet",
+          "ה: He",
+          "ו: Vav",
+          "ז: Zain",
+          "ח: Jet",
+          "ט: Tet",
+          "י: Yod",
+          "כ: Kaf",
+          "ל: Lamed",
+          "מ: Mem",
+          "נ: Nun",
+          "ס: Samej",
+          "ע: Ayin",
+          "פ: Pe",
+          "צ: Tsadik",
+          "ק: Kuf",
+          "ר: Resh",
+          "ש: Shin",
+          "ת: Tau"
+        ]
+      }
+    ],
+    "28": [
+      {
+        "nombre": "Sombras",
+        "sombras": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "M",
+          "N",
+          "O",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T",
+          "U",
+          "V",
+          "W",
+          "X",
+          "Y",
+          "Z",
+          "θ",
+          "ψ"
+        ]
+      }
+    ]
+  },
+  "circulos": [],
+  "formas": [],
+  "trazos": [],
+  "dibujosLibres": [],
+  "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  }
+}

@@ -5,7 +5,7 @@ tags: [sombra, constelación]
 
 *Ophiuchus.* El portador de la serpiente, Asclepio, que sostiene a la [[Serpiente]]. El Sol la cruza, aunque no es un signo del zodiaco. Una de las 48 constelaciones de Ptolomeo (siglo II).
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 65 de 88 en [[Constelaciones]] · ⚕️ · hacia el sur · Ophiuchus · Oph
 %% auto-fin %%

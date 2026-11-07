@@ -5,7 +5,7 @@ tags: [sombra]
 
 L. Letra número 12 de las 28 sombras de la Icosióctada.
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 12 de 28 en [[Alfabeto]] · L · hacia el noroeste
 %% auto-fin %%

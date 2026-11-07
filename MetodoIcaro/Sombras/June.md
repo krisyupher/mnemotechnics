@@ -5,7 +5,7 @@ tags: [sombra, caballero]
 
 Caballero de Bronce de [[Camaleón|Camaleón]] en Saint Seiya (Los Caballeros del Zodiaco). Amazona; compañera de entrenamiento de [[Shun]].
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 39 de 88 en [[Caballeros del Zodiaco]] · June · hacia el este · Caballero de Bronce
 %% auto-fin %%

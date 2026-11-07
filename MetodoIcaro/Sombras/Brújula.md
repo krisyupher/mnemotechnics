@@ -5,7 +5,7 @@ tags: [sombra, constelación]
 
 *Pyxis.* La brújula del navegante, junto a los restos de la nave Argo. Creada por Nicolas-Louis de Lacaille (1756), al cartografiar el cielo austral.
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 34 de 88 en [[Constelaciones]] · 🧭 · hacia el noreste · Pyxis · Pyx
 %% auto-fin %%

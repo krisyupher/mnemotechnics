@@ -1,10 +1,12 @@
 ---
 tags: [idea]
 ---
-%% Nota generada por herramientas/sincronizar-circulos.js: los cambios aquí se pierden al sincronizar. %%
+%% Nota generada por herramientas/sincronizar-circulos.ts: los cambios aquí se pierden al sincronizar. %%
 # Fe
 
-Imagen formada por alineación astral ([[Índice]]): una sombra de cada círculo, alineadas hacia el **sur**. Para girarla, ábrela en Atanor desde «☉ Alineación Astral» → «Ideas guardadas».
+Imagen formada por alineación astral ([[Índice]]): una sombra de cada círculo, alineadas hacia el **sur**.
+
+[☉ Abrir en Atanor para girarla](http://localhost:8090/?idea=Fe)
 
 ## Sombras alineadas
 | Tabla | Categoría | Sombra | Lo tomado |

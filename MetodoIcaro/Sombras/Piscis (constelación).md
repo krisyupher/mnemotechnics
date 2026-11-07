@@ -5,7 +5,7 @@ tags: [sombra, constelación]
 
 *Pisces.* Los dos peces unidos por una cuerda. Constelación del zodiaco que da nombre al signo [[Piscis]]. Una de las 48 constelaciones de Ptolomeo (siglo II).
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 2 de 88 en [[Constelaciones]] · ♓︎ · hacia el oeste · Pisces · Psc
 %% auto-fin %%

@@ -1,7 +1,7 @@
 ---
 tags: [índice]
 ---
-%% Nota generada por herramientas/sincronizar-circulos.js: los cambios aquí se pierden al sincronizar. %%
+%% Nota generada por herramientas/sincronizar-circulos.ts: los cambios aquí se pierden al sincronizar. %%
 # Índice
 
 Todas las categorías, agrupadas por tabla (número de sombras) como en el Módulo de Tablas de Atanor.

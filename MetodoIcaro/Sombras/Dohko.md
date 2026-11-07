@@ -5,7 +5,7 @@ tags: [sombra, caballero]
 
 Caballero de Oro de [[Libra (constelación)|Libra]] en Saint Seiya (Los Caballeros del Zodiaco). Maestro de [[Shiryu]].
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 55 de 88 en [[Caballeros del Zodiaco]] · Dohko · hacia el sureste · Caballero de Oro
 %% auto-fin %%

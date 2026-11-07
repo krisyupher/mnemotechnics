@@ -5,7 +5,7 @@ tags: [sombra, caballero]
 
 Caballero de Acero de [[Dorado|Dorado]] en Saint Seiya (Los Caballeros del Zodiaco). Caballero de Acero (armadura del mar); solo aparece en el anime.
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 17 de 88 en [[Caballeros del Zodiaco]] · Ushio · hacia el norte · Caballero de Acero
 %% auto-fin %%

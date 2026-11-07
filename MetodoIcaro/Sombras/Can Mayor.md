@@ -5,7 +5,7 @@ tags: [sombra, constelación]
 
 *Canis Major.* El perro mayor de [[Orión]]. Contiene a Sirio, la estrella más brillante del cielo nocturno. Una de las 48 constelaciones de Ptolomeo (siglo II).
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 25 de 88 en [[Constelaciones]] · 🐕 · hacia el norte · Canis Major · CMa
 %% auto-fin %%

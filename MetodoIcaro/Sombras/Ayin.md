@@ -5,7 +5,7 @@ tags: [sombra]
 
 ע. Letra hebrea número 16 de 22, con valor numérico 70. Su nombre se asocia tradicionalmente a «ojo».
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 16 de 22 en [[Hebreo]] · ע · hacia el este · Ayin
 %% auto-fin %%

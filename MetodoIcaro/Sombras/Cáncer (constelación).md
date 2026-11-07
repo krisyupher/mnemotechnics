@@ -5,7 +5,7 @@ tags: [sombra, constelación]
 
 *Cancer.* El cangrejo que mordió a [[Hércules]]. Constelación del zodiaco que da nombre al signo [[Cáncer]]; contiene el cúmulo del Pesebre. Una de las 48 constelaciones de Ptolomeo (siglo II).
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 32 de 88 en [[Constelaciones]] · ♋︎ · hacia el noreste · Cancer · Cnc
 %% auto-fin %%

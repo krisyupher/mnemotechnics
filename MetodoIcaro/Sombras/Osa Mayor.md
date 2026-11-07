@@ -5,7 +5,7 @@ tags: [sombra, constelación]
 
 *Ursa Major.* La osa Calisto. Su asterismo, el Carro, señala la estrella polar de la [[Osa Menor]]. Una de las 48 constelaciones de Ptolomeo (siglo II).
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 41 de 88 en [[Constelaciones]] · 🐻 · hacia el este · Ursa Major · UMa
 %% auto-fin %%

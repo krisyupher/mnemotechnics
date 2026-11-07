@@ -2,12 +2,12 @@
 tags: [categoría]
 sombras: 6
 ---
-%% Nota generada por herramientas/sincronizar-circulos.js: los cambios aquí se pierden al sincronizar. %%
+%% Nota generada por herramientas/sincronizar-circulos.ts: los cambios aquí se pierden al sincronizar. %%
 # Emociones
 
 Categoría de la **Héxada**, la tabla de 6 sombras ([[Índice]]). Fuente: El Método Ícaro, págs. 43–44 (Ilustración 1).
 
-[🌀 Abrir en Atanor para girarlo](file:///C:/Users/crist/OneDrive/Documentos/MetodoIcaro/Gran%20Atanor/C%C3%ADrculos/Emociones.html)
+[🌀 Abrir en Atanor para girarlo](http://localhost:8090/?circulo=Emociones)
 
 ![[Emociones.svg|360]]
 

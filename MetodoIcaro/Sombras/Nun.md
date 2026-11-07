@@ -5,7 +5,7 @@ tags: [sombra]
 
 נ. Letra hebrea número 14 de 22, con valor numérico 50. Su nombre se asocia tradicionalmente a «pez».
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 14 de 22 en [[Hebreo]] · נ · hacia el noreste · Nun
 %% auto-fin %%

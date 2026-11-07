@@ -7,7 +7,7 @@ Parte del alma de las sensaciones y la percepción. En el círculo se marca con 
 
 Tus notas a lápiz: **Superyó**.
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 2 de 3 en [[Tria Prima]] · 🜍 · hacia el sur · Azufre · Alma sensitiva (Sur)
 %% auto-fin %%

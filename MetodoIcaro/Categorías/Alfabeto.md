@@ -2,12 +2,12 @@
 tags: [categoría]
 sombras: 28
 ---
-%% Nota generada por herramientas/sincronizar-circulos.js: los cambios aquí se pierden al sincronizar. %%
+%% Nota generada por herramientas/sincronizar-circulos.ts: los cambios aquí se pierden al sincronizar. %%
 # Alfabeto
 
 Categoría de la **Icosióctada**, la tabla de 28 sombras ([[Índice]]). Fuente: El Método Ícaro, págs. 47–48 (Ilustración 3).
 
-[🌀 Abrir en Atanor para girarlo](file:///C:/Users/crist/OneDrive/Documentos/MetodoIcaro/Gran%20Atanor/C%C3%ADrculos/Alfabeto.html)
+[🌀 Abrir en Atanor para girarlo](http://localhost:8090/?circulo=Alfabeto)
 
 ![[Alfabeto.svg|360]]
 

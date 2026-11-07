@@ -11,14 +11,14 @@ interface are in **Spanish**. Keep new text, comments and variable names in Span
 
 There is no build system, no package manager and no tests here. Version control is at the repository root, one folder up.
 Each tool is **one self-contained `.html` file** (HTML + CSS + JavaScript inline).
-To run a tool, open the file in a browser (double click). To "deploy", copy the file.
-**Exception: `Atanor.html` is generated.** Its sources are in `src/`: `atanor.html` (template with `/*@css*/` and `/*@datos*/` placeholders), `atanor.css` and `datos-circulos.js` (the circle data). Edit those, then run `node ../herramientas/construir-atanor.js` (or the circle sync, which also runs it). Never edit `Atanor.html` directly.
+All tools are served by Vite (`npm run dev`, http://localhost:8090) or by Docker (`docker compose up -d --build`); see the root `CLAUDE.md`.
+**Atanor** is `index.html` plus `src/` (TypeScript: `main.ts`, `core/`, `estilos/`, `datos/`) and the legacy script `public/legacy/atanor.js`, which is being migrated into `src/`. There is no generated `index.html` any more.
 
 ## Files
 
 | File | Tool |
 |---|---|
-| `Atanor.html` | Main unified engine: free drawing, circles/rings, strokes and links, table database module, sound, image storage |
+| `index.html` (Atanor) | Main unified engine: free drawing, circles/rings, strokes and links, table database module, sound, image storage, Alineación Astral |
 | `Atanor Numérico.html` | Numeric version ("ARS MAGNA"): rings with numbers, strokes, screenshot and save-as-HTML |
 | `Clavis Universalis.html` | "Atanor Lógico": geometric simulator of the 16 Boolean functions (Valentinian and Sethian Ogdoad), rendered as SVG |
 | `De las Ideas a las Palabras.html` | "Atanor Lingüístico": translation of hidden meaning, alphabet and translation games, virtual keyboard, specialized dictionaries |
@@ -27,8 +27,8 @@ To run a tool, open the file in a browser (double click). To "deploy", copy the 
 
 ## Architecture notes
 
-- **Single file per tool.** The other tools stay one file; do not split them unless the user asks.
-  `Atanor.html` is built from `src/` but still has to work when opened directly from disk (no server).
+- **Single file per tool.** The five other tools stay one file each; do not split them unless the user asks.
+  Atanor is the exception: Vite + TypeScript, served (it no longer opens from disk).
 - **Layout pattern:** a left control panel (`#panel-izquierdo`, resizable or collapsible) plus a
   full-height `<canvas>` workspace. A `loop` / `dibujar` function redraws the canvas.
 - **Theming:** colors are CSS custom properties on `:root` (for example `--bg-body`, `--accent`,
@@ -39,7 +39,7 @@ To run a tool, open the file in a browser (double click). To "deploy", copy the 
   `ajustarCanvas`). There is no shared library, so **a fix in one file usually needs the same
   fix in the other files** that contain the same function. Search all six files before editing.
 - **External dependencies (loaded from the internet):**
-  `html2canvas` (screenshots, in `Atanor.html` and `Atanor Numérico.html`) and Google Fonts.
+  `html2canvas` (screenshots, in `index.html` and `Atanor Numérico.html`) and Google Fonts.
   Everything else is plain browser APIs.
 
 ## Data storage (important)
@@ -48,14 +48,14 @@ Data lives in the browser, not in the files:
 
 | Key / database | Used by | Content |
 |---|---|---|
-| `localStorage` → `atanor_db` | `Atanor.html`, `Gematrías.html`, `De las Ideas a las Palabras.html` | Shared table database (name → "shadows" lists). **Same key across tools: keep the data format identical.** |
-| IndexedDB → `AtanorImagenesDB` (v1) | `Atanor.html` | Images |
+| `localStorage` → `atanor_db` | `index.html`, `Gematrías.html`, `De las Ideas a las Palabras.html` | Shared table database (name → "shadows" lists). **Same key across tools: keep the data format identical.** |
+| IndexedDB → `AtanorImagenesDB` (v1) | `index.html` | Images |
 | IndexedDB → `AtanorMultimediaDB` (v2) | `Mundo de las Sombras.html` | Multimedia files |
-| `localStorage` → `atanor_desfases` | `Atanor.html` | Column offset per category for «☉ Alineación Astral» (category name → offset into the module tables) |
-| `Alineaciones/*.json`; format `atanor-alineacion` | `Atanor.html` | One astral alignment (an idea) per file; the sync embeds them as `ALINEACIONES` and writes `Ideas/` notes |
+| `localStorage` → `atanor_desfases` | `index.html` | Column offset per category for «☉ Alineación Astral» (category name → offset into the module tables) |
+| `Alineaciones/*.json`; format `atanor-alineacion` | `index.html` | One astral alignment (an idea) per file; Atanor lists them in «Ideas guardadas» (`ALINEACIONES`) and the sync writes their `Ideas/` notes |
 | `localStorage` → `bd_*`, `cfg_*` | `Mundo de las Sombras.html` | Citations, entities, entourage, inventory, map objects, avatar stats, favorite colors |
-| `<script id="state-data" type="application/json">` | `Atanor.html` | Base64-encoded JSON snapshot embedded in the file itself (used when saving the page as HTML) |
-| `Círculos/*.json` (one category per file) and `Círculos/Combinados/*.json`; format `atanor-circulos` | `Atanor.html` | Source of all categories. Treat every category the same, whatever its origin (book or not): never label or group them by origin. A table is a number of sombras with a Greek name (Díada = 2 … Octacontaóctada = 88; `NOMBRES_TABLAS`, same list in Atanor.html and the sync script); a category is named after what it contains (Tria Prima, Constelaciones…). When a category is renamed, list the old name in `nombresAnteriores` so Atanor renames the copy already imported into `atanor_db`. A combined circle's rings are references `{categoria, radio, anguloInicial?}`. `node ../herramientas/sincronizar-circulos.js` writes everything into `src/datos-circulos.js` (`CIRCULOS_LIBRO`) and rebuilds `Atanor.html` (never hand-edit the data), writes an `.html` copy of Atanor per circle next to each `.json`, and regenerates the Obsidian SVGs and notes (`Categorías/`, `Índice`, and the auto block of `Sombras/`). Each category ring has `items: [{nota, orientacion} | null]`, aligned with `sombras`. A category may mix image cells (`data:image` URIs) and text cells; set an image with `node ../herramientas/poner-imagen.js`, which replaces that cell's text and keeps its meaning in `item.significado`. Inserting or opening a circle registers its named rings in `atanor_db`. |
+| `src/datos/estado-inicial.json` | `index.html` (Atanor) | Seed for an empty Módulo de Tablas. The old `state-data` base64 snapshot only survives in saved `.html` memories, which «📂 Abrir Espacio» can import |
+| `Círculos/*.json` (one category per file) and `Círculos/Combinados/*.json`; format `atanor-circulos` | `index.html` | Source of all categories. Treat every category the same, whatever its origin (book or not): never label or group them by origin. A table is a number of sombras with a Greek name (Díada = 2 … Octacontaóctada = 88; `NOMBRES_TABLAS` in `src/core/tablas.ts`, shared by Atanor and the sync); a category is named after what it contains (Tria Prima, Constelaciones…). When a category is renamed, list the old name in `nombresAnteriores` so Atanor renames the copy already imported into `atanor_db`. A combined circle's rings are references `{categoria, radio, anguloInicial?}`. Atanor reads these files itself through `src/core/catalogo.ts`; `npm run sync` (`herramientas/sincronizar-circulos.ts`) regenerates the Obsidian SVGs and notes (`Categorías/`, `Ideas/`, `Índice`, and the auto block of `Sombras/`). Each category ring has `items: [{nota, orientacion} | null]`, aligned with `sombras`. A category may mix image cells (`data:image` URIs) and text cells; set an image with `npm run poner-imagen`, which replaces that cell's text and keeps its meaning in `item.significado`. Inserting or opening a circle registers its named rings in `atanor_db`. |
 
 Rules:
 - Never rename a storage key or change a stored data shape without a migration step. The user's
@@ -66,7 +66,7 @@ Rules:
 
 ## Working conventions
 
-- Edit with small, targeted changes. These files are large (35 to 100 kilobytes, and over 300 for `Atanor.html`) and mostly dense,
+- Edit with small, targeted changes. These files are large (35 to 100 kilobytes; the Atanor legacy script is over 2000 lines) and mostly dense,
   so read the specific function before changing it.
 - Keep file names exactly as they are (they contain accents and spaces).
 - Preserve `<meta charset="UTF-8">` and the Spanish `lang="es"` attribute; text includes Hebrew,

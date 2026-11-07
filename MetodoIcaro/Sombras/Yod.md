@@ -5,7 +5,7 @@ tags: [sombra]
 
 י. Letra hebrea número 10 de 22, con valor numérico 10. Su nombre se asocia tradicionalmente a «mano».
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 10 de 22 en [[Hebreo]] · י · hacia el noroeste · Yod
 %% auto-fin %%

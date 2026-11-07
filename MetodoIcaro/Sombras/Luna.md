@@ -5,7 +5,7 @@ tags: [sombra]
 
 ☽. Astro de la noche, de los ciclos y las mareas.
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 5 de 7 en [[Astros]] · ☽ · hacia el sur · Luna (Sur)
 %% auto-fin %%

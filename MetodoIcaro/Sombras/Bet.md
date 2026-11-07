@@ -5,7 +5,7 @@ tags: [sombra]
 
 ב. Letra hebrea número 2 de 22, con valor numérico 2. Su nombre se asocia tradicionalmente a «casa».
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 2 de 22 en [[Hebreo]] · ב · hacia el suroeste · Bet
 %% auto-fin %%

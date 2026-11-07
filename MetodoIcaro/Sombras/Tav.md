@@ -5,7 +5,7 @@ tags: [sombra]
 
 ת. Letra hebrea número 22 de 22, con valor numérico 400. Su nombre se asocia tradicionalmente a «marca o signo».
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 22 de 22 en [[Hebreo]] · ת · hacia el sur · Tav
 %% auto-fin %%

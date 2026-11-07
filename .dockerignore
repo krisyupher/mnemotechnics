@@ -1,0 +1,8 @@
+node_modules
+dist
+test-results
+playwright-report
+.git
+MetodoIcaro
+Gran Atanor/legado
+Tablas Atanor.md

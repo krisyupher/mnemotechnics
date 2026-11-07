@@ -5,7 +5,7 @@ tags: [sombra]
 
 פ. Letra hebrea número 17 de 22, con valor numérico 80. Su nombre se asocia tradicionalmente a «boca».
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 17 de 22 en [[Hebreo]] · פ · hacia el este · Pe
 %% auto-fin %%

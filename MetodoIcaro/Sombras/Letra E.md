@@ -5,7 +5,7 @@ tags: [sombra]
 
 E. Letra número 5 de las 28 sombras de la Icosióctada.
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 5 de 28 en [[Alfabeto]] · E · hacia el suroeste
 %% auto-fin %%

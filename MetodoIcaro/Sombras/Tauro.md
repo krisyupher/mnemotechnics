@@ -5,7 +5,7 @@ tags: [sombra]
 
 ♉. Signo de [[Tierra]] regido tradicionalmente por [[Venus]]. Corresponde, aproximadamente, a los nacidos entre el 20 de abril y el 20 de mayo.
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 12 de 12 en [[Zodiaco]] · ♉︎ · hacia el norte · Tauro (Norte)
 %% auto-fin %%

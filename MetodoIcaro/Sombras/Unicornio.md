@@ -5,7 +5,7 @@ tags: [sombra, constelación]
 
 *Monoceros.* Entre [[Orión]] y el [[Can Menor]], sobre la Vía Láctea. Creada por Petrus Plancius (1612).
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 27 de 88 en [[Constelaciones]] · 🦄 · hacia el noreste · Monoceros · Mon
 %% auto-fin %%

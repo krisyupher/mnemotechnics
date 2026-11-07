@@ -5,7 +5,7 @@ tags: [sombra]
 
 Musa de la comedia y de la poesía bucólica.
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 4 de 9 en [[Musas]] · Talía · hacia el este · Este
 %% auto-fin %%

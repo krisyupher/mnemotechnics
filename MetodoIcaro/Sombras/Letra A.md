@@ -5,7 +5,7 @@ tags: [sombra]
 
 A. Letra número 1 de las 28 sombras de la Icosióctada.
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 1 de 28 en [[Alfabeto]] · A · hacia el sur
 %% auto-fin %%

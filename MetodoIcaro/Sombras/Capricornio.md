@@ -5,7 +5,7 @@ tags: [sombra]
 
 ♑. Signo de [[Tierra]] regido tradicionalmente por [[Saturno]]. Corresponde, aproximadamente, a los nacidos entre el 22 de diciembre y el 19 de enero.
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 8 de 12 en [[Zodiaco]] · ♑︎ · hacia el oeste · Capricornio (Oeste)
 %% auto-fin %%

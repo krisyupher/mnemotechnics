@@ -5,7 +5,7 @@ tags: [sombra]
 
 H. Letra número 8 de las 28 sombras de la Icosióctada.
 
-%% auto-inicio: lo de abajo lo genera sincronizar-circulos.js %%
+%% auto-inicio: lo de abajo lo genera sincronizar-circulos.ts %%
 ## En el Método Ícaro
 - Posición 8 de 28 en [[Alfabeto]] · H · hacia el oeste
 %% auto-fin %%
