@@ -31,6 +31,14 @@ En el texto de la pág. 47 dice «Netsaj, **Sod** y Yesod al este»: es una erra
 La [[Hebreo|Icosíada]] no tiene ilustración: el texto dice «desde la Aleph hasta Tav, ambas a la mitad en el sur,
 en el orden de las manecillas del reloj». Se dibujó con el sur exactamente entre Tav y Álef.
 
+### Págs. 56–59 · Creación de Sombras por Alineación Astral
+Para formar la imagen de una idea: la idea va al centro (el Sol), se eligen los círculos útiles y de cada
+uno la sombra más cercana a la idea; alineadas, se entra en cada una, se toma lo que tenga más parecido
+y en el Ágora del Templo se compone con todo ello una imagen extraña, difícil de olvidar.
+La **reflexión astral** lee las sombras que quedan alineadas en otros rumbos. Ilustración 6: la [[Fe]],
+con la [[Valor de Verdad|Díada]], la [[Tria Prima|Tríada]], la [[Elementos|Tétrada]], la [[Emociones|Héxada]] y la [[Astros|Hebdómada]] alineadas al sur.
+En Atanor se hace con «☉ Alineación Astral».
+
 ## Archivos fuera de Obsidian
 Cada categoría tiene un `.json` (sus datos) y un `.html` (Atanor con el círculo listo para girar) en
 `Gran Atanor/Círculos/`. Los círculos con varias categorías en anillos concéntricos están en la subcarpeta

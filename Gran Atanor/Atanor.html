@@ -94,6 +94,28 @@
         .fila-anillo { display: flex; flex-direction: column; background: #1a1a1a; padding: 8px; margin-bottom: 8px; border: 1px solid #333; border-radius: 4px;}
         .controles-orden { display: flex; gap: 3px; align-items: center; justify-content: center; }
 
+        /* Ventana Alineación Astral */
+        #ventana-alineacion {
+            display: none; position: absolute; top: 20px; right: 20px;
+            width: 360px; height: calc(100vh - 60px); min-width: 260px; min-height: 250px;
+            background: var(--bg-panel); border: 2px solid #6a5a2a; border-radius: 5px;
+            z-index: 61; box-shadow: 0 0 25px rgba(0,0,0,0.8); resize: both; overflow: hidden;
+            flex-direction: column; font-size: 0.85em;
+        }
+        #ventana-alineacion-content { padding: 10px; overflow-y: auto; flex-grow: 1; background: #111; }
+        #ventana-alineacion h3 { color: #f0d070; font-size: 1em; margin: 14px 0 6px; border-bottom: 1px solid #333; padding-bottom: 3px; }
+        #ventana-alineacion textarea { width: 100%; box-sizing: border-box; min-height: 60px; background: #1a1a1a; color: var(--text-color); border: 1px solid #444; font-family: inherit; }
+        .alin-tabla { margin-bottom: 4px; }
+        .alin-tabla > span { color: #888; font-size: 0.85em; margin-right: 4px; }
+        .alin-check { text-transform: none; letter-spacing: normal; display: inline-flex; align-items: center; gap: 3px; margin: 0 8px 0 0; font-size: 0.95em; color: var(--text-color); cursor: pointer; }
+        .alin-check input { width: auto; margin: 0; }
+        .alin-anillo { background: #1a1a1a; border: 1px solid #333; border-radius: 4px; padding: 6px; margin-bottom: 6px; }
+        .alin-anillo select { margin: 4px 0; }
+        .alin-columna { margin: 4px 0 0 6px; padding-left: 6px; border-left: 2px solid #6a5a2a; }
+        .alin-columna .alin-check { display: flex; margin: 2px 0; }
+        .alin-nota { color: #888; font-size: 0.85em; }
+        .alin-grupo { border-left: 4px solid; padding-left: 6px; margin-bottom: 10px; }
+
         /* Ventana Visor Simbólico */
         #ventana-visor {
             display: none; position: absolute; top: 20px; left: 400px; 
@@ -145,6 +167,18 @@
         </div>
     </div>
 
+    <!-- VENTANA ALINEACIÓN ASTRAL -->
+    <div id="ventana-alineacion">
+        <div id="ventana-alineacion-header" style="background:#2a2410; padding:8px; cursor:move; display:flex; justify-content:space-between; align-items:center; font-size:0.85em; font-weight:bold; border-bottom:1px solid #6a5a2a;">
+            <span style="color:#f0d070;">☉ Alineación Astral</span>
+            <button class="btn-small" style="background:#522;" onclick="document.getElementById('ventana-alineacion').style.display='none'">X</button>
+        </div>
+        <div id="ventana-alineacion-content">
+            <div id="alin-config"></div>
+            <div id="alin-trabajo"></div>
+        </div>
+    </div>
+
     <!-- Botón flotante para restaurar el panel -->
     <button id="btn-mostrar-panel" onclick="togglePanelIzquierdo()" style="display:none; position:absolute; top:15px; left:15px; z-index:100; width:auto; background:#2a3a4a; padding:8px 12px; border:1px solid #4a6a8a; border-radius:4px; box-shadow: 0 0 15px rgba(0,0,0,0.8); cursor: pointer;">☰ Mostrar Menú</button>
 
@@ -186,7 +220,8 @@
             <h2>Creación General</h2>
             <button onclick="abrirModalDB()" style="background: #2a3a4a; margin-bottom: 10px; border-color: #4a6a8a;">Abrir Módulo de Tablas</button>
             <button onclick="document.getElementById('panel-dibujo').style.display='block'" style="background: #4a2a5a; margin-bottom: 10px; border-color: #6a4a8a;">🎨 Abrir Paleta de Dibujo</button>
-            <button onclick="document.getElementById('ventana-visor').style.display='flex'" style="background: #2a5a5a; margin-bottom: 15px; border-color: #4a8a8a;">👁️ Abrir Visor Simbólico</button>
+            <button onclick="document.getElementById('ventana-visor').style.display='flex'" style="background: #2a5a5a; margin-bottom: 10px; border-color: #4a8a8a;">👁️ Abrir Visor Simbólico</button>
+            <button onclick="abrirVentanaAlineacion()" style="background: #4a3e14; margin-bottom: 15px; border-color: #8a7a3a;">☉ Alineación Astral</button>
 
             <label>Añadir Círculo Nuevo</label>
             <div style="display: flex; gap: 5px;">
@@ -302,6 +337,7 @@ function hacerArrastrable(panelId, headerId) {
 
 hacerArrastrable('panel-dibujo', 'panel-dibujo-header');
 hacerArrastrable('ventana-visor', 'ventana-visor-header');
+hacerArrastrable('ventana-alineacion', 'ventana-alineacion-header');
 
 // ==========================================
 // 1. MÓDULO DE BASE DE DATOS (LOCALSTORAGE)
@@ -767,7 +803,8 @@ function añadirAnillo(circulo, size, tipo, customStr) {
 // Copia de los .json de la carpeta "Círculos" y su subcarpeta "Combinados" (la fuente),
 // para que funcione sin servidor.
 // No editar a mano: se regenera con  node herramientas/sincronizar-circulos.js
-const CIRCULOS_LIBRO = /*INICIO-CIRCULOS-LIBRO*/[
+// Generado por herramientas/sincronizar-circulos.js: no editar a mano.
+const CIRCULOS_LIBRO = [
     {
         "nombre": "Valor de Verdad",
         "nombresAnteriores": [
@@ -2963,7 +3000,116 @@ const CIRCULOS_LIBRO = /*INICIO-CIRCULOS-LIBRO*/[
         ],
         "grupo": "Combinados"
     }
-]/*FIN-CIRCULOS-LIBRO*/;
+];
+const ALINEACIONES = [
+    {
+        "formato": "atanor-alineacion",
+        "version": 1,
+        "idea": "Fe",
+        "eje": 180,
+        "circulos": [
+            {
+                "categoria": "Valor de Verdad",
+                "sombra": "Lo verdadero e inmutable",
+                "tomado": [
+                    "Lo ideal",
+                    "Lo eterno",
+                    "El paraíso",
+                    "El Mundo de las Ideas"
+                ]
+            },
+            {
+                "categoria": "Tria Prima",
+                "sombra": "Alma pasional",
+                "tomado": [
+                    "El sistema límbico",
+                    "El superyó",
+                    "La sal",
+                    "2.ª Ley de Newton",
+                    "El número φ"
+                ]
+            },
+            {
+                "categoria": "Elementos",
+                "sombra": "Fuego",
+                "tomado": [
+                    "La belleza",
+                    "El Bien",
+                    "La cognición",
+                    "El tejido nervioso",
+                    "El sentimiento"
+                ]
+            },
+            {
+                "categoria": "Emociones",
+                "sombra": "Curiosidad",
+                "tomado": [
+                    "La química",
+                    "La reproducción",
+                    "Los números fraccionarios"
+                ]
+            },
+            {
+                "categoria": "Astros",
+                "sombra": "Venus",
+                "tomado": [
+                    "El fraude del deseo",
+                    "El mol",
+                    "La retórica"
+                ]
+            }
+        ],
+        "imagen": "Una muchacha casi niña, pelirroja, que parece dulce y no lo es. Alas de ángel tan pequeñas que no vuela, vestido blanco impecable, bolso de piel y los pies descalzos. Con una lámpara antigua y palabras dulces atrae a los desdichados a un lugar solitario; allí les saca los ojos con una cuchara y los devora con una boca de tiburón. Sus bolsos están hechos con la piel de quienes murieron por ella. Vive en pantanos, cementerios, trincheras, iglesias, templos y hospitales, y huye si le lees a Schopenhauer en voz alta.",
+        "reflexiones": [
+            {
+                "grados": 0,
+                "sombras": [
+                    {
+                        "categoria": "Valor de Verdad",
+                        "sombra": "Lo falso y variable"
+                    },
+                    {
+                        "categoria": "Elementos",
+                        "sombra": "Aire"
+                    },
+                    {
+                        "categoria": "Emociones",
+                        "sombra": "Asco"
+                    }
+                ],
+                "sintesis": "La fe es un asco hacia lo real y lo práctico: prefiere perseguir fantasías ideales e irreales."
+            },
+            {
+                "grados": 60,
+                "sombras": [
+                    {
+                        "categoria": "Tria Prima",
+                        "sombra": "Alma sensitiva"
+                    },
+                    {
+                        "categoria": "Emociones",
+                        "sombra": "Tristeza"
+                    }
+                ],
+                "sintesis": "Al seguir la fe, las funciones orgánicas básicas (impulsos, instintos) caen en tristeza: se somete al cuerpo a cambio de lo que se espera de la otra vida."
+            },
+            {
+                "grados": 300,
+                "sombras": [
+                    {
+                        "categoria": "Tria Prima",
+                        "sombra": "Alma racional"
+                    },
+                    {
+                        "categoria": "Emociones",
+                        "sombra": "Ira"
+                    }
+                ],
+                "sintesis": "Quien tiene fe pone todo su intelecto a defenderla, incluso con ira: la fe avasalla al intelecto."
+            }
+        ]
+    }
+];
 
 function poblarSelectorLibro() {
     let sel = document.getElementById('sel-circulo-libro');
@@ -3516,10 +3662,12 @@ function dibujar() {
         ctx.setLineDash([5, 5]); ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(posRatonMundo.x, posRatonMundo.y); ctx.stroke();
         ctx.setLineDash([]);
     }
+    dibujarAlineacion();
     ctx.restore();
 
     // Actualiza en vivo la ventana flotante mágica si está abierta
     actualizarVisorSimbolico();
+    actualizarPanelAlineacion();
 }
 
 function calcularPuntoTrazo(ref) {
@@ -4111,6 +4259,422 @@ function guardarEstadoHTML() {
     a.click();
     
     dataEl.textContent = ""; 
+}
+
+// ==========================================
+// ALINEACIÓN ASTRAL (El Método Ícaro, págs. 56–59)
+// La idea va al centro, como el Sol. De cada círculo elegido se alinea una sombra en el eje.
+// Al entrar en ella se toma lo que guarda: su columna, la misma posición en las demás categorías de
+// su tabla. Con lo tomado se compone la imagen de la idea. Las sombras que quedan alineadas en otros
+// rumbos dan la reflexión astral. Se guarda como archivo .json con formato "atanor-alineacion":
+// { formato, version, idea, eje, circulos: [{ categoria, sombra, tomado }], imagen,
+//   reflexiones: [{ grados, sombras: [{ categoria, sombra }], sintesis }] }
+// eje y grados: rumbo en grados en sentido horario desde el norte (180 = sur).
+// ==========================================
+const RUMBOS = ['Norte', 'Noreste', 'Este', 'Sureste', 'Sur', 'Suroeste', 'Oeste', 'Noroeste'];
+const COLORES_REFLEXION = ['#d05050', '#5090d0', '#50b070', '#b070d0', '#d09040', '#40b0b0'];
+// { idea, eje, circulo, anillos: [{ indice, tomado: [] }], imagen, sintesis: { grados: texto }, tolerancia, abierta }
+let alineacion = null;
+let firmaAlineacion = '';
+
+const escAlin = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const distanciaAngular = (a, b) => Math.abs(((a - b) % 360 + 540) % 360 - 180);
+const nombreRumbo = g => `${RUMBOS[Math.round(((g % 360) + 360) % 360 / 45) % 8]} (${Math.round(g) % 360}°)`;
+const esCeldaImagen = s => typeof s === 'string' && (s.startsWith('data:image') || s.startsWith('idb://'));
+
+function categoriasParaAlinear() {
+    return CIRCULOS_LIBRO.filter(p => p.grupo !== 'Combinados' && p.anillos.length === 1);
+}
+function categoriaPorNombre(nombre) {
+    return categoriasParaAlinear().find(p => p.nombre === nombre);
+}
+// Nombre de la sombra i: su nota en Obsidian o, si no tiene, el texto antes de ':'
+function nombreSombra(cat, i) {
+    let a = cat.anillos[0], item = a.items && a.items[i];
+    return item && item.nota ? item.nota : String(a.sombras[i]).split(':')[0].trim();
+}
+
+// Palabras de una sombra sin tildes ni mayúsculas, para reconocerla en otra tabla
+function clavesTexto(s) {
+    if(typeof s !== 'string' || esCeldaImagen(s)) return [];
+    return s.normalize('NFD').replace(/[̀-ͯ︎️]/g, '').toLowerCase()
+        .split(/[:·(),]/).map(x => x.trim()).filter(x => x && x !== '?');
+}
+function cargarDesfases() {
+    try { return JSON.parse(localStorage.getItem('atanor_desfases')) || {}; } catch(e) { return {}; }
+}
+// Las tablas del Módulo pueden empezar en otra sombra que la categoría: la columna de la sombra i
+// es (i + desfase) % n. Se deduce de la tabla del módulo que más sombras comparte con la categoría
+// y puede corregirse a mano (se guarda en localStorage → atanor_desfases).
+function desfaseColumnas(cat) {
+    let guardados = cargarDesfases();
+    if(guardados[cat.nombre] !== undefined) return { desfase: guardados[cat.nombre], seguro: true };
+    let sombras = cat.anillos[0].sombras, n = sombras.length, mejor = { desfase: 0, aciertos: 0 };
+    (db[n] || []).forEach(t => {
+        for(let o = 0; o < n; o++) {
+            let aciertos = 0;
+            for(let i = 0; i < n; i++) {
+                let A = clavesTexto(sombras[i]), B = clavesTexto(t.sombras[(i + o) % n]);
+                if(A.some(x => B.includes(x))) aciertos++;
+            }
+            if(aciertos > mejor.aciertos) mejor = { desfase: o, aciertos: aciertos };
+        }
+    });
+    return { desfase: mejor.desfase, seguro: mejor.aciertos >= Math.min(2, n - 1) && mejor.aciertos > 0 };
+}
+function correrColumnas(nombreCategoria) {
+    let cat = categoriaPorNombre(nombreCategoria), n = cat.anillos[0].sombras.length;
+    let guardados = cargarDesfases();
+    guardados[nombreCategoria] = (desfaseColumnas(cat).desfase + 1) % n;
+    localStorage.setItem('atanor_desfases', JSON.stringify(guardados));
+    firmaAlineacion = '';
+}
+
+// Lo que guarda la sombra i: su posición en las demás categorías de la tabla y en el Módulo de Tablas
+function contenidoDeSombra(cat, i) {
+    let n = cat.anillos[0].sombras.length, filas = [];
+    let mismaTabla = categoriasParaAlinear().filter(p => p.anillos[0].sombras.length === n);
+    // Una celda con imagen se toma por su nombre (y su significado), no por la imagen
+    mismaTabla.filter(p => p !== cat).forEach(p => {
+        let s = p.anillos[0].sombras[i], item = p.anillos[0].items && p.anillos[0].items[i];
+        if(esCeldaImagen(s)) s = item ? item.nota + (item.significado ? ': ' + item.significado : '') : '?';
+        filas.push({ tabla: p.nombre, texto: s });
+    });
+    let { desfase, seguro } = desfaseColumnas(cat);
+    if(seguro) (db[n] || []).filter(t => !mismaTabla.some(p => p.nombre === t.nombre))
+        .forEach(t => filas.push({ tabla: t.nombre, texto: t.sombras[(i + desfase) % n] }));
+    return { filas: filas.filter(f => typeof f.texto === 'string' && f.texto.trim() && f.texto !== '?' && !esCeldaImagen(f.texto)), seguro: seguro };
+}
+
+// Rumbo (grados desde el norte, en sentido horario) de la sombra k de un anillo
+function rumboDeSombra(anillo, k) {
+    let g = (anillo.rotacion * 180 / Math.PI + k * 360 / anillo.size) % 360;
+    return g < 0 ? g + 360 : g;
+}
+function sombraEnEje(anillo) {
+    let mejor = 0, dmin = 999;
+    for(let k = 0; k < anillo.size; k++) {
+        let d = distanciaAngular(rumboDeSombra(anillo, k), alineacion.eje);
+        if(d < dmin) { dmin = d; mejor = k; }
+    }
+    return { indice: mejor, alineada: dmin < 1 };
+}
+function girarSombraAlEje(aIdx, k) {
+    let anillo = alineacion.circulo.anillos[aIdx];
+    let destino = (alineacion.eje - k * 360 / anillo.size) * Math.PI / 180;
+    let dif = ((destino - anillo.rotacion) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI;   // camino más corto
+    animaciones.push({ anillo: anillo, origen: anillo.rotacion, destino: anillo.rotacion + dif, progreso: 0 });
+}
+
+// Sombras de anillos distintos que caen en el mismo rumbo (± tolerancia), fuera del eje
+function calcularReflexion() {
+    let c = alineacion.circulo, tol = alineacion.tolerancia, puntos = [], grupos = [];
+    c.anillos.forEach((a, aIdx) => { for(let k = 0; k < a.size; k++) puntos.push({ aIdx: aIdx, k: k, g: rumboDeSombra(a, k) }); });
+    puntos.sort((x, y) => x.g - y.g).forEach(p => {
+        let grupo = grupos.find(gr => distanciaAngular(gr.g, p.g) <= tol && !gr.puntos.some(q => q.aIdx === p.aIdx));
+        if(grupo) grupo.puntos.push(p); else grupos.push({ g: p.g, puntos: [p] });
+    });
+    return grupos.filter(gr => gr.puntos.length >= 2 && distanciaAngular(gr.g, alineacion.eje) > tol)
+        .map(gr => ({ grados: Math.round(gr.g) % 360, puntos: gr.puntos.sort((x, y) => x.aIdx - y.aIdx) }))
+        .sort((x, y) => x.grados - y.grados);
+}
+
+// Forma en el lienzo el círculo de la idea, con un anillo por categoría (del centro hacia afuera)
+// datos: { idea, eje, circulos: [{ categoria, sombra?, tomado? }], imagen?, reflexiones? }
+function crearAlineacion(datos) {
+    let faltan = datos.circulos.filter(d => !categoriaPorNombre(d.categoria)).map(d => d.categoria);
+    if(faltan.length) alert('No existen estas categorías y se omiten: ' + faltan.join(', '));
+    let elegidos = datos.circulos.filter(d => categoriaPorNombre(d.categoria));
+    if(!elegidos.length) return;
+    if(alineacion && circulos.includes(alineacion.circulo)) circulos.splice(circulos.indexOf(alineacion.circulo), 1);
+    let cats = elegidos.map(d => categoriaPorNombre(d.categoria));
+    let grande = cats.some(p => p.anillos[0].sombras.length > 30);
+    let radio = 150;
+    let plantilla = {
+        nombre: datos.idea, estilo: 'normal', textoRecto: !grande, textoRadial: grande, tamanoFuente: grande ? 12 : 18, radioCentral: 70,
+        anillos: cats.map((p, k) => {
+            let n = p.anillos[0].sombras.length;
+            if(k > 0) radio += n > 30 ? 160 : 90;
+            if(n > 30) radio = Math.max(radio, 600);
+            return { nombre: p.nombre, radio: radio, anguloInicial: p.anillos[0].anguloInicial, sombras: p.anillos[0].sombras };
+        })
+    };
+    let c = plantillaACirculo(plantilla, (canvas.width/2 - cam.x)/cam.zoom, (canvas.height/2 - cam.y)/cam.zoom);
+    circulos.push(c);
+    let sintesis = {};
+    (datos.reflexiones || []).forEach(r => { if(r.sintesis) sintesis[Math.round(r.grados) % 360] = r.sintesis; });
+    alineacion = {
+        idea: datos.idea, eje: datos.eje ?? 180, circulo: c, imagen: datos.imagen || '', sintesis: sintesis,
+        tolerancia: alineacion ? alineacion.tolerancia : 1, abierta: null,
+        anillos: elegidos.map(() => ({ indice: null, tomado: [] }))
+    };
+    // Cada sombra elegida queda en el eje
+    elegidos.forEach((d, aIdx) => {
+        let cat = cats[aIdx], n = cat.anillos[0].sombras.length;
+        let k = d.sombra ? [...Array(n).keys()].find(i => nombreSombra(cat, i) === d.sombra) : undefined;
+        if(k === undefined) return;
+        c.anillos[aIdx].rotacion = (alineacion.eje - k * 360 / n) * Math.PI / 180;
+        alineacion.anillos[aIdx] = { indice: k, tomado: [...(d.tomado || [])] };
+    });
+    encuadrarCirculos();
+    renderizarConfigAlineacion();
+    firmaAlineacion = '';
+}
+
+function formarCirculoAlineacion() {
+    let elegidas = [...document.querySelectorAll('#alin-categorias input:checked')].map(x => x.value);
+    if(!elegidas.length) { alert('Elige al menos un círculo.'); return; }
+    let idea = document.getElementById('alin-idea').value.trim() || 'Idea';
+    let eje = parseFloat(document.getElementById('alin-eje').value);
+    // Conserva la sombra y lo tomado de los círculos que ya estaban
+    let previos = alineacion ? alineacion.circulo.anillos.map((a, aIdx) => {
+        let cat = categoriaPorNombre(a.nombre), en = sombraEnEje(a);
+        return { categoria: a.nombre, sombra: en.alineada ? nombreSombra(cat, en.indice) : null, tomado: alineacion.anillos[aIdx].tomado };
+    }) : [];
+    crearAlineacion({
+        idea: idea, eje: eje, imagen: alineacion ? alineacion.imagen : '',
+        reflexiones: alineacion ? Object.entries(alineacion.sintesis).map(([g, s]) => ({ grados: +g, sintesis: s })) : [],
+        circulos: elegidas.map(nombre => previos.find(p => p.categoria === nombre) || { categoria: nombre })
+    });
+}
+
+function cambiarEjeAlineacion(valor) {
+    if(!alineacion) return;
+    let indices = alineacion.circulo.anillos.map(a => sombraEnEje(a));
+    alineacion.eje = parseFloat(valor);
+    indices.forEach((en, aIdx) => { if(en.alineada) girarSombraAlEje(aIdx, en.indice); });
+}
+
+function elegirSombraAlineacion(aIdx, valor) {
+    if(valor === '') return;
+    alineacion.anillos[aIdx] = { indice: parseInt(valor), tomado: [] };
+    alineacion.abierta = aIdx;
+    girarSombraAlEje(aIdx, parseInt(valor));
+}
+
+function alternarTomado(aIdx, texto, marcado) {
+    let lista = alineacion.anillos[aIdx].tomado;
+    if(marcado && !lista.includes(texto)) lista.push(texto);
+    if(!marcado && lista.includes(texto)) lista.splice(lista.indexOf(texto), 1);
+    firmaAlineacion = '';
+}
+function agregarTomadoPropio(aIdx) {
+    let input = document.getElementById('alin-propio-' + aIdx);
+    let texto = input.value.trim();
+    if(texto) alternarTomado(aIdx, texto, true);
+}
+
+function abrirVentanaAlineacion() {
+    document.getElementById('ventana-alineacion').style.display = 'flex';
+    renderizarConfigAlineacion();
+    firmaAlineacion = '';
+}
+
+function renderizarConfigAlineacion() {
+    let porTabla = {};
+    categoriasParaAlinear().forEach(p => { let n = p.anillos[0].sombras.length; (porTabla[n] = porTabla[n] || []).push(p.nombre); });
+    let elegidas = alineacion ? alineacion.circulo.anillos.map(a => a.nombre) : [];
+    let eje = alineacion ? alineacion.eje : 180;
+    let guardadas = typeof ALINEACIONES !== 'undefined' ? ALINEACIONES : [];
+    document.getElementById('alin-config').innerHTML = `
+        <label>Idea (el Sol, en el centro)</label>
+        <input type="text" id="alin-idea" value="${escAlin(alineacion ? alineacion.idea : '')}" placeholder="Ej: Fe" oninput="if(alineacion){ alineacion.idea = this.value; alineacion.circulo.nombre = this.value; }">
+        <label>Eje de la alineación</label>
+        <select id="alin-eje" onchange="cambiarEjeAlineacion(this.value)">
+            ${RUMBOS.map((r, i) => `<option value="${i * 45}" ${i * 45 === eje ? 'selected' : ''}>${r}</option>`).join('')}
+        </select>
+        <label>Círculos (del centro hacia afuera)</label>
+        <div id="alin-categorias">
+            ${Object.keys(porTabla).map(Number).sort((a, b) => a - b).map(n => `<div class="alin-tabla"><span>${nombreTabla(n)}</span>
+                ${porTabla[n].map(nombre => `<label class="alin-check"><input type="checkbox" value="${escAlin(nombre)}" ${elegidas.includes(nombre) ? 'checked' : ''}>${escAlin(nombre)}</label>`).join('')}
+            </div>`).join('')}
+        </div>
+        <button onclick="formarCirculoAlineacion()" style="margin-top:8px; background:#4a3e14; border-color:#8a7a3a;">🌀 Formar círculo</button>
+        <h3>Ideas guardadas</h3>
+        <div style="display:flex; gap:5px;">
+            <select id="alin-guardadas">${guardadas.map((a, i) => `<option value="${i}">${escAlin(a.idea)}</option>`).join('') || '<option value="">(ninguna)</option>'}</select>
+            <button onclick="abrirAlineacionGuardada()" style="width:auto;">Abrir</button>
+        </div>
+        <button onclick="guardarAlineacionJSON()" style="background:#2a3a5a; margin-top:6px;">💾 Guardar alineación (JSON)</button>
+        <button onclick="document.getElementById('input-alineacion-json').click()" style="background:#2a3a5a;">📂 Abrir alineación (JSON)</button>
+        <input type="file" id="input-alineacion-json" accept=".json,application/json" style="display:none" onchange="abrirAlineacionJSON(this)">`;
+}
+
+// Se vuelve a dibujar solo cuando cambia lo que se ve (sombras en el eje, reflexión...), para no
+// interrumpir lo que estás escribiendo
+function actualizarPanelAlineacion() {
+    let ventana = document.getElementById('ventana-alineacion');
+    if(ventana.style.display !== 'flex') return;
+    if(alineacion && !circulos.includes(alineacion.circulo)) { alineacion = null; renderizarConfigAlineacion(); firmaAlineacion = ''; }
+    let firma = 'vacía';
+    if(alineacion) {
+        // Si giras un anillo a mano hasta otra sombra, lo tomado de la anterior ya no vale
+        let ejes = alineacion.circulo.anillos.map((a, aIdx) => {
+            let en = sombraEnEje(a), estado = alineacion.anillos[aIdx];
+            if(en.alineada && estado.indice !== en.indice) { estado.indice = en.indice; estado.tomado = []; }
+            return en.alineada ? en.indice : -1;
+        });
+        firma = JSON.stringify([ejes, calcularReflexion().map(g => [g.grados, g.puntos.map(p => p.aIdx + '.' + p.k)]),
+            alineacion.tolerancia, alineacion.abierta, alineacion.anillos.map(a => a.tomado.length)]);
+    }
+    if(firma === firmaAlineacion) return;
+    firmaAlineacion = firma;
+    renderizarTrabajoAlineacion();
+}
+
+function textoSombraHTML(texto) {
+    if(esCeldaImagen(texto)) return '🖼️';
+    // Sin el rumbo de origen entre paréntesis, que al girar el anillo ya no es el suyo
+    let partes = texto.replace(/\s*\((Norte|Sur|Este|Oeste|Noreste|Noroeste|Sureste|Suroeste)\)$/, '').split(':');
+    return `<b>${escAlin(partes[0].trim())}</b>` + (partes.length > 1 ? ` <span class="alin-nota">${escAlin(partes.slice(1).join(':').trim())}</span>` : '');
+}
+
+function renderizarTrabajoAlineacion() {
+    let caja = document.getElementById('alin-trabajo');
+    if(!alineacion) {
+        caja.innerHTML = `<p class="alin-nota" style="margin-top:12px;">Escribe la idea, marca los círculos que te parezcan útiles y pulsa «Formar círculo».</p>`;
+        return;
+    }
+    let c = alineacion.circulo, html = `<h3>Sombras en el eje (${RUMBOS[Math.round(alineacion.eje / 45) % 8].toLowerCase()})</h3>`;
+    c.anillos.forEach((a, aIdx) => {
+        let cat = categoriaPorNombre(a.nombre), en = sombraEnEje(a), estado = alineacion.anillos[aIdx];
+        html += `<div class="alin-anillo"><div><span class="alin-nota">${nombreTabla(a.size)} ·</span> <b>${escAlin(a.nombre)}</b></div>
+            <select onchange="elegirSombraAlineacion(${aIdx}, this.value)">
+                <option value="" ${en.alineada ? '' : 'selected'}>— elige una sombra —</option>
+                ${a.customArr.map((s, k) => `<option value="${k}" ${en.alineada && en.indice === k ? 'selected' : ''}>${escAlin(nombreSombra(cat, k))}</option>`).join('')}
+            </select>`;
+        if(en.alineada) {
+            let abierta = alineacion.abierta === aIdx;
+            html += `<button class="btn-small" style="width:auto;" onclick="alineacion.abierta = ${abierta ? 'null' : aIdx}; firmaAlineacion='';">${abierta ? '▲ Salir de la sombra' : '🚪 Entrar en la sombra'}</button>
+                ${estado.tomado.length ? `<span class="alin-nota"> ${estado.tomado.length} tomada(s)</span>` : ''}`;
+            if(abierta) {
+                let { filas, seguro } = contenidoDeSombra(cat, en.indice);
+                let textos = filas.map(f => f.texto);
+                html += `<div class="alin-columna">
+                    <div class="alin-nota">Lo que guarda esta sombra en su tabla. Marca lo que más se parezca a la idea:</div>
+                    ${filas.map(f => `<label class="alin-check"><input type="checkbox" ${estado.tomado.includes(f.texto) ? 'checked' : ''}
+                        onchange="alternarTomado(${aIdx}, ${escAlin(JSON.stringify(f.texto))}, this.checked)"> <span><span class="alin-nota">${escAlin(f.tabla)}:</span> ${textoSombraHTML(f.texto)}</span></label>`).join('')
+                        || '<div class="alin-nota">Esta tabla aún no tiene otras categorías.</div>'}
+                    ${estado.tomado.filter(t => !textos.includes(t)).map(t => `<label class="alin-check"><input type="checkbox" checked
+                        onchange="alternarTomado(${aIdx}, ${escAlin(JSON.stringify(t))}, this.checked)"> ${escAlin(t)}</label>`).join('')}
+                    ${seguro ? '' : '<div class="alin-nota">Ninguna tabla del Módulo coincide con esta categoría, así que no sé qué columna le corresponde.</div>'}
+                    <button class="btn-small" style="width:auto;" onclick="correrColumnas(${escAlin(JSON.stringify(a.nombre))})" title="Si las columnas del Módulo no corresponden a esta sombra">⟳ Correr columnas del Módulo</button>
+                    <div style="display:flex; gap:4px; margin-top:4px;">
+                        <input type="text" id="alin-propio-${aIdx}" placeholder="Otra cosa que guardes aquí" style="margin:0;" onkeydown="if(event.key==='Enter') agregarTomadoPropio(${aIdx})">
+                        <button class="btn-small" style="width:auto;" onclick="agregarTomadoPropio(${aIdx})">+</button>
+                    </div>
+                </div>`;
+            }
+        }
+        html += `</div>`;
+    });
+
+    // Ágora del Templo: todo lo tomado, para componer la imagen
+    let tomados = c.anillos.flatMap((a, aIdx) => alineacion.anillos[aIdx].tomado.map(t => ({ categoria: a.nombre, texto: t })));
+    html += `<h3>🏛️ Ágora del Templo</h3>
+        ${tomados.length ? tomados.map(t => `<div><span class="alin-nota">${escAlin(t.categoria)}:</span> ${textoSombraHTML(t.texto)}</div>`).join('')
+            : '<div class="alin-nota">Entra en cada sombra y toma lo que más se parezca a la idea.</div>'}
+        <label style="margin-top:8px;">Imagen de «${escAlin(alineacion.idea)}»</label>
+        <textarea id="alin-imagen" oninput="alineacion.imagen = this.value" placeholder="Compón con todo lo tomado una imagen extraña, difícil de olvidar">${escAlin(alineacion.imagen)}</textarea>`;
+
+    // Reflexión astral
+    let grupos = calcularReflexion();
+    html += `<h3>Reflexión astral</h3>
+        <label>Tolerancia: ${alineacion.tolerancia}°</label>
+        <input type="range" min="1" max="15" step="1" value="${alineacion.tolerancia}" onchange="alineacion.tolerancia = parseInt(this.value)">`;
+    html += grupos.length ? grupos.map((gr, i) => `<div class="alin-grupo" style="border-color:${COLORES_REFLEXION[i % COLORES_REFLEXION.length]};">
+            <b style="color:${COLORES_REFLEXION[i % COLORES_REFLEXION.length]};">${nombreRumbo(gr.grados)}</b>
+            ${gr.puntos.map(p => {
+                let a = c.anillos[p.aIdx], cat = categoriaPorNombre(a.nombre);
+                let guarda = contenidoDeSombra(cat, p.k).filas.slice(0, 4).map(f => esCeldaImagen(f.texto) ? '' : f.texto.split(':')[0].trim()).filter(Boolean);
+                return `<div><span class="alin-nota">${escAlin(a.nombre)}:</span> ${textoSombraHTML(a.customArr[p.k])}
+                    ${guarda.length ? `<div class="alin-nota" style="margin-left:8px;">guarda: ${escAlin(guarda.join(', '))}</div>` : ''}</div>`;
+            }).join('')}
+            <textarea placeholder="Síntesis de esta alineación" oninput="alineacion.sintesis[${gr.grados}] = this.value">${escAlin(alineacion.sintesis[gr.grados] || '')}</textarea>
+        </div>`).join('')
+        : '<div class="alin-nota">Ninguna sombra queda alineada fuera del eje. Sube la tolerancia o elige otras sombras.</div>';
+    document.getElementById('alin-trabajo').innerHTML = html;
+}
+
+// Ejes, reflexiones e idea en el centro, dentro de la transformación de la cámara
+function dibujarAlineacion() {
+    if(!alineacion || !circulos.includes(alineacion.circulo)) return;
+    let c = alineacion.circulo, R = Math.max(...c.anillos.map(a => a.radio)) + 50, r0 = c.radioCentral;
+    let isPrint = document.body.classList.contains('printing-mode');
+    const linea = (grados, color, ancho, rayas) => {
+        let ang = (grados - 90) * Math.PI / 180;
+        ctx.strokeStyle = color; ctx.lineWidth = ancho / cam.zoom;
+        ctx.setLineDash(rayas ? [10 / cam.zoom, 8 / cam.zoom] : []);
+        ctx.beginPath(); ctx.moveTo(c.x + Math.cos(ang) * r0, c.y + Math.sin(ang) * r0);
+        ctx.lineTo(c.x + Math.cos(ang) * R, c.y + Math.sin(ang) * R); ctx.stroke();
+    };
+    calcularReflexion().forEach((gr, i) => linea(gr.grados, COLORES_REFLEXION[i % COLORES_REFLEXION.length], 2.5, true));
+    linea(alineacion.eje, '#e0b040', 4, false);
+    ctx.setLineDash([]);
+    ctx.fillStyle = isPrint ? '#ffffff' : '#0a0a0a';
+    ctx.beginPath(); ctx.arc(c.x, c.y, r0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#e0b040'; ctx.lineWidth = 3 / cam.zoom; ctx.stroke();
+    let tam = Math.min(r0 * 0.6, (r0 * 1.7) / Math.max(1, alineacion.idea.length) * 1.6);
+    ctx.fillStyle = isPrint ? '#7a5a00' : '#f0d070';
+    ctx.font = `bold ${tam}px ${getComputedStyle(document.body).getPropertyValue('--font-magical')}`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(alineacion.idea, c.x, c.y);
+}
+
+function alineacionAJSON() {
+    let c = alineacion.circulo;
+    return {
+        formato: 'atanor-alineacion', version: 1, idea: alineacion.idea, eje: alineacion.eje,
+        circulos: c.anillos.map((a, aIdx) => {
+            let en = sombraEnEje(a);
+            return { categoria: a.nombre, sombra: en.alineada ? nombreSombra(categoriaPorNombre(a.nombre), en.indice) : null,
+                tomado: alineacion.anillos[aIdx].tomado };
+        }),
+        imagen: alineacion.imagen,
+        reflexiones: calcularReflexion().map(gr => ({
+            grados: gr.grados,
+            sombras: gr.puntos.map(p => ({ categoria: c.anillos[p.aIdx].nombre, sombra: nombreSombra(categoriaPorNombre(c.anillos[p.aIdx].nombre), p.k) })),
+            sintesis: alineacion.sintesis[gr.grados] || ''
+        }))
+    };
+}
+
+async function guardarAlineacionJSON() {
+    if(!alineacion) { alert('Primero forma el círculo de una idea.'); return; }
+    let texto = JSON.stringify(alineacionAJSON(), null, 2) + '\n';
+    let nombre = alineacion.idea.replace(/[\\/:*?"<>|]/g, '') + '.json';
+    // Donde se pueda, se elige dónde guardarlo (la carpeta Gran Atanor/Alineaciones); si no, se descarga
+    if(window.showSaveFilePicker) {
+        try {
+            let h = await window.showSaveFilePicker({ suggestedName: nombre, types: [{ description: 'Alineación astral', accept: { 'application/json': ['.json'] } }] });
+            let w = await h.createWritable(); await w.write(texto); await w.close();
+            return;
+        } catch(e) { if(e.name === 'AbortError') return; }
+    }
+    let a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([texto], { type: 'application/json;charset=utf-8' }));
+    a.download = nombre; a.click();
+}
+
+function abrirAlineacionDoc(doc) {
+    if(doc.formato !== 'atanor-alineacion' || !Array.isArray(doc.circulos)) throw new Error('No tiene el formato "atanor-alineacion".');
+    crearAlineacion(doc);
+}
+function abrirAlineacionGuardada() {
+    let i = document.getElementById('alin-guardadas').value;
+    if(i === '' || typeof ALINEACIONES === 'undefined') return;
+    abrirAlineacionDoc(JSON.parse(JSON.stringify(ALINEACIONES[parseInt(i)])));
+}
+function abrirAlineacionJSON(input) {
+    let archivo = input.files[0];
+    if(!archivo) return;
+    let lector = new FileReader();
+    lector.onload = () => {
+        try { abrirAlineacionDoc(JSON.parse(lector.result)); }
+        catch(e) { alert('No se pudo abrir la alineación: ' + e.message); }
+        input.value = '';
+    };
+    lector.readAsText(archivo, 'utf-8');
 }
 
 // INICIAR

@@ -13,6 +13,8 @@
 //    Sombras/, solo la parte entre %% auto-inicio %% y %% auto-fin %%. Obsidian no lleva combinados.
 //    La descripción de cada sombra es tuya: si falta la nota, se crea con «Descripción pendiente».
 //    Cada sombra se define en el .json de su categoría: anillos[0].items = [{ nota, orientacion } | null].
+// 5. Las alineaciones astrales (Gran Atanor/Alineaciones/*.json, una idea por archivo) también se copian en
+//    Atanor (ALINEACIONES) y cada una tiene su nota en Ideas/, que se reescribe siempre.
 // Uso (desde la carpeta MetodoIcaro):  node herramientas/sincronizar-circulos.js
 const fs = require('fs');
 const path = require('path');
@@ -20,7 +22,8 @@ const path = require('path');
 const RAIZ = path.join(__dirname, '..');
 const CARPETA = path.join(RAIZ, 'Gran Atanor', 'Círculos');
 const COMBINADOS = path.join(CARPETA, 'Combinados');
-const ATANOR = path.join(RAIZ, 'Gran Atanor', 'Atanor.html');
+const { construirAtanor } = require('./construir-atanor.js');
+const DATOS_JS = path.join(RAIZ, 'Gran Atanor', 'src', 'datos-circulos.js');
 const DESTINO_SVG = path.join(RAIZ, 'MetodoIcaro', 'Círculos');
 
 function nombreBase(circulo) {
@@ -79,15 +82,25 @@ const combinados = leerCarpeta(COMBINADOS, 'Combinados').map(c => ({
 const circulos = [...categorias, ...combinados];
 const paraAtanor = c => { const { carpeta, ...resto } = c; return resto; };
 
+// Alineaciones astrales: { formato: "atanor-alineacion", idea, eje, circulos: [{ categoria, sombra, tomado }], imagen, reflexiones }
+const CARPETA_ALINEACIONES = path.join(RAIZ, 'Gran Atanor', 'Alineaciones');
+const alineaciones = !fs.existsSync(CARPETA_ALINEACIONES) ? [] : fs.readdirSync(CARPETA_ALINEACIONES)
+    .filter(f => f.toLowerCase().endsWith('.json')).map(f => {
+        const doc = JSON.parse(fs.readFileSync(path.join(CARPETA_ALINEACIONES, f), 'utf8'));
+        if (doc.formato !== 'atanor-alineacion' || !Array.isArray(doc.circulos)) throw new Error(`${f} no tiene el formato "atanor-alineacion"`);
+        doc.circulos.forEach(c => { if (!porNombre.has(c.categoria)) throw new Error(`${f}: no existe la categoría «${c.categoria}»`); });
+        return doc;
+    }).sort((a, b) => a.idea.localeCompare(b.idea, 'es'));
+
 // ---------- 1. Atanor.html ----------
-let html = fs.readFileSync(ATANOR, 'utf8');
-const marcas = /(\/\*INICIO-CIRCULOS-LIBRO\*\/)[\s\S]*?(\/\*FIN-CIRCULOS-LIBRO\*\/)/;
-if (!marcas.test(html)) throw new Error('No se encontraron las marcas de CIRCULOS_LIBRO en Atanor.html');
-const salto = html.includes('\r\n') ? '\r\n' : '\n';
+const salto = '\n';
 const datos = JSON.stringify(circulos.map(paraAtanor), null, 4).replace(/\n/g, salto);
-html = html.replace(marcas, (_, ini, fin) => ini + datos + fin);
-fs.writeFileSync(ATANOR, html, 'utf8');
-console.log(`Atanor.html: ${categorias.length} categorías y ${combinados.length} combinados`);
+// La fuente de los datos es src/datos-circulos.js; Atanor.html se construye desde src/
+fs.mkdirSync(path.dirname(DATOS_JS), { recursive: true });
+fs.writeFileSync(DATOS_JS, `// Generado por herramientas/sincronizar-circulos.js: no editar a mano.${salto}const CIRCULOS_LIBRO = ${datos};${salto}`
+    + `const ALINEACIONES = ${JSON.stringify(alineaciones, null, 4)};${salto}`, 'utf8');
+const html = construirAtanor();
+console.log(`Atanor.html: ${categorias.length} categorías, ${combinados.length} combinados y ${alineaciones.length} alineaciones`);
 
 // ---------- 2. Copia .html por círculo ----------
 // Mismo código que Atanor; el estado embebido (state-data) trae solo ese círculo y pide encuadrarlo.
@@ -247,7 +260,8 @@ const tamanos = [...new Set(categorias.map(c => c.anillos[0].sombras.length))];
 fs.writeFileSync(path.join(BOVEDA, INDICE + '.md'), [
     '---', 'tags: [índice]', '---', AVISO, `# ${INDICE}`, '',
     'Todas las categorías, agrupadas por tabla (número de sombras) como en el Módulo de Tablas de Atanor.', '',
-    ...tamanos.flatMap(t => [`## ${nombreTabla(t)} · ${t} sombras`, ...categorias.filter(c => c.anillos[0].sombras.length === t).map(c => `- ${enlace(c.nombre)}`), ''])
+    ...tamanos.flatMap(t => [`## ${nombreTabla(t)} · ${t} sombras`, ...categorias.filter(c => c.anillos[0].sombras.length === t).map(c => `- ${enlace(c.nombre)}`), '']),
+    ...(alineaciones.length ? ['## Ideas', 'Imágenes formadas por alineación astral.', '', ...alineaciones.map(a => `- ${enlace(a.idea)}`), ''] : [])
 ].join('\n'), 'utf8');
 
 // 4c. Sombras/: solo la parte automática (la descripción es del usuario)
@@ -266,4 +280,41 @@ for (const [nota, datos] of apariciones) {
     texto = AUTO.test(texto) ? texto.replace(AUTO, () => auto) : texto.trimEnd() + '\n\n' + auto + '\n';
     fs.writeFileSync(archivo, texto, 'utf8');
 }
-console.log(`Obsidian: ${notasCategorias.size} categorías, ${apariciones.size} sombras`);
+
+// 4d. Ideas/: una nota por alineación astral (se reescriben siempre)
+const DIR_IDEAS = path.join(BOVEDA, 'Ideas');
+const RUMBOS = ['norte', 'noreste', 'este', 'sureste', 'sur', 'suroeste', 'oeste', 'noroeste'];
+const rumbo = g => RUMBOS[Math.round((((g % 360) + 360) % 360) / 45) % 8];
+const enlaceSombra = s => apariciones.has(s) ? enlace(s) : s;
+const cita = texto => texto.split('\n').map(l => '> ' + l).join('\n');
+fs.mkdirSync(DIR_IDEAS, { recursive: true });
+const notasIdeas = new Set();
+alineaciones.forEach(al => {
+    if (porNombre.has(al.idea) || apariciones.has(al.idea)) {
+        console.warn(`Aviso: la idea «${al.idea}» se llama igual que una categoría o una sombra y sus enlaces se confunden en Obsidian.`);
+    }
+    const filas = al.circulos.map(c => {
+        const n = porNombre.get(c.categoria).anillos[0].sombras.length;
+        return `| ${nombreTabla(n)} | ${enlace(c.categoria)} | ${c.sombra ? enlaceSombra(c.sombra) : '—'} | ${celda((c.tomado || []).join('; '))} |`;
+    });
+    const reflexiones = (al.reflexiones || []).flatMap(r => [
+        `### Hacia el ${rumbo(r.grados)} (${r.grados}°)`,
+        ...r.sombras.map(s => `- ${enlace(s.categoria)} · ${enlaceSombra(s.sombra)}`), '',
+        r.sintesis ? cita(r.sintesis) : '_Síntesis pendiente._', ''
+    ]);
+    const archivo = nombreBase({ nombre: al.idea }) + '.md';
+    fs.writeFileSync(path.join(DIR_IDEAS, archivo), [
+        '---', 'tags: [idea]', '---', AVISO, `# ${al.idea}`, '',
+        `Imagen formada por alineación astral (${enlace(INDICE)}): una sombra de cada círculo, alineadas hacia el **${rumbo(al.eje)}**.`
+        + ' Para girarla, ábrela en Atanor desde «☉ Alineación Astral» → «Ideas guardadas».', '',
+        '## Sombras alineadas', '| Tabla | Categoría | Sombra | Lo tomado |', '|---|---|---|---|', ...filas, '',
+        '## Imagen', al.imagen ? cita(al.imagen) : '_Imagen pendiente._', '',
+        ...(reflexiones.length ? ['## Reflexión astral', ...reflexiones] : [])
+    ].join('\n'), 'utf8');
+    notasIdeas.add(archivo);
+});
+fs.readdirSync(DIR_IDEAS).filter(f => f.endsWith('.md') && !notasIdeas.has(f)).forEach(f => {
+    fs.unlinkSync(path.join(DIR_IDEAS, f));
+    console.log('Borrada nota de idea sin alineación:', f);
+});
+console.log(`Obsidian: ${notasCategorias.size} categorías, ${apariciones.size} sombras y ${notasIdeas.size} ideas`);

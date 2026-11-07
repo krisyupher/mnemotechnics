@@ -12,6 +12,7 @@ interface are in **Spanish**. Keep new text, comments and variable names in Span
 There is no build system, no package manager and no tests here. Version control is at the repository root, one folder up.
 Each tool is **one self-contained `.html` file** (HTML + CSS + JavaScript inline).
 To run a tool, open the file in a browser (double click). To "deploy", copy the file.
+**Exception: `Atanor.html` is generated.** Its sources are in `src/`: `atanor.html` (template with `/*@css*/` and `/*@datos*/` placeholders), `atanor.css` and `datos-circulos.js` (the circle data). Edit those, then run `node ../herramientas/construir-atanor.js` (or the circle sync, which also runs it). Never edit `Atanor.html` directly.
 
 ## Files
 
@@ -26,8 +27,8 @@ To run a tool, open the file in a browser (double click). To "deploy", copy the 
 
 ## Architecture notes
 
-- **Single file per tool.** Do not split into separate `.js` or `.css` files unless the user asks.
-  Every file must keep working when opened directly from disk (no server).
+- **Single file per tool.** The other tools stay one file; do not split them unless the user asks.
+  `Atanor.html` is built from `src/` but still has to work when opened directly from disk (no server).
 - **Layout pattern:** a left control panel (`#panel-izquierdo`, resizable or collapsible) plus a
   full-height `<canvas>` workspace. A `loop` / `dibujar` function redraws the canvas.
 - **Theming:** colors are CSS custom properties on `:root` (for example `--bg-body`, `--accent`,
@@ -50,9 +51,11 @@ Data lives in the browser, not in the files:
 | `localStorage` → `atanor_db` | `Atanor.html`, `Gematrías.html`, `De las Ideas a las Palabras.html` | Shared table database (name → "shadows" lists). **Same key across tools: keep the data format identical.** |
 | IndexedDB → `AtanorImagenesDB` (v1) | `Atanor.html` | Images |
 | IndexedDB → `AtanorMultimediaDB` (v2) | `Mundo de las Sombras.html` | Multimedia files |
+| `localStorage` → `atanor_desfases` | `Atanor.html` | Column offset per category for «☉ Alineación Astral» (category name → offset into the module tables) |
+| `Alineaciones/*.json`; format `atanor-alineacion` | `Atanor.html` | One astral alignment (an idea) per file; the sync embeds them as `ALINEACIONES` and writes `Ideas/` notes |
 | `localStorage` → `bd_*`, `cfg_*` | `Mundo de las Sombras.html` | Citations, entities, entourage, inventory, map objects, avatar stats, favorite colors |
 | `<script id="state-data" type="application/json">` | `Atanor.html` | Base64-encoded JSON snapshot embedded in the file itself (used when saving the page as HTML) |
-| `Círculos/*.json` (one category per file) and `Círculos/Combinados/*.json`; format `atanor-circulos` | `Atanor.html` | Source of all categories. Treat every category the same, whatever its origin (book or not): never label or group them by origin. A table is a number of sombras with a Greek name (Díada = 2 … Octacontaóctada = 88; `NOMBRES_TABLAS`, same list in Atanor.html and the sync script); a category is named after what it contains (Tria Prima, Constelaciones…). When a category is renamed, list the old name in `nombresAnteriores` so Atanor renames the copy already imported into `atanor_db`. A combined circle's rings are references `{categoria, radio, anguloInicial?}`. `node ../herramientas/sincronizar-circulos.js` embeds everything in `CIRCULOS_LIBRO` between the `/*INICIO-CIRCULOS-LIBRO*/` markers (never hand-edit that copy), writes an `.html` copy of Atanor per circle next to each `.json`, and regenerates the Obsidian SVGs and notes (`Categorías/`, `Índice`, and the auto block of `Sombras/`). Each category ring has `items: [{nota, orientacion} | null]`, aligned with `sombras`. A category may mix image cells (`data:image` URIs) and text cells; set an image with `node ../herramientas/poner-imagen.js`, which replaces that cell's text and keeps its meaning in `item.significado`. Inserting or opening a circle registers its named rings in `atanor_db`. |
+| `Círculos/*.json` (one category per file) and `Círculos/Combinados/*.json`; format `atanor-circulos` | `Atanor.html` | Source of all categories. Treat every category the same, whatever its origin (book or not): never label or group them by origin. A table is a number of sombras with a Greek name (Díada = 2 … Octacontaóctada = 88; `NOMBRES_TABLAS`, same list in Atanor.html and the sync script); a category is named after what it contains (Tria Prima, Constelaciones…). When a category is renamed, list the old name in `nombresAnteriores` so Atanor renames the copy already imported into `atanor_db`. A combined circle's rings are references `{categoria, radio, anguloInicial?}`. `node ../herramientas/sincronizar-circulos.js` writes everything into `src/datos-circulos.js` (`CIRCULOS_LIBRO`) and rebuilds `Atanor.html` (never hand-edit the data), writes an `.html` copy of Atanor per circle next to each `.json`, and regenerates the Obsidian SVGs and notes (`Categorías/`, `Índice`, and the auto block of `Sombras/`). Each category ring has `items: [{nota, orientacion} | null]`, aligned with `sombras`. A category may mix image cells (`data:image` URIs) and text cells; set an image with `node ../herramientas/poner-imagen.js`, which replaces that cell's text and keeps its meaning in `item.significado`. Inserting or opening a circle registers its named rings in `atanor_db`. |
 
 Rules:
 - Never rename a storage key or change a stored data shape without a migration step. The user's

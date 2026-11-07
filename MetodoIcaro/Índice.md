@@ -45,3 +45,8 @@ Todas las categorías, agrupadas por tabla (número de sombras) como en el Módu
 ## Octacontaóctada · 88 sombras
 - [[Caballeros del Zodiaco]]
 - [[Constelaciones]]
+
+## Ideas
+Imágenes formadas por alineación astral.
+
+- [[Fe]]

@@ -42,11 +42,11 @@ The Browser pane shows `file://` pages as static snapshots without running their
 
 ## How the data flows
 
-`sincronizar-circulos.js` reads `Círculos/*.json` and `Combinados/*.json` and generates everything else:
+`sincronizar-circulos.js` reads `Círculos/*.json`, `Combinados/*.json` and `Alineaciones/*.json` and generates everything else:
 
 - the `CIRCULOS_LIBRO` block inside `Atanor.html`, between the `/*INICIO-CIRCULOS-LIBRO*/` markers;
 - one `.html` copy of Atanor per circle, next to its `.json`, opening with that circle centered;
-- `MetodoIcaro/Círculos/*.svg`, `MetodoIcaro/Categorías/*.md` and `MetodoIcaro/Índice.md`;
+- `MetodoIcaro/Círculos/*.svg`, `MetodoIcaro/Categorías/*.md`, `MetodoIcaro/Ideas/*.md` and `MetodoIcaro/Índice.md`;
 - the block between `%% auto-inicio %%` and `%% auto-fin %%` in each `MetodoIcaro/Sombras/*.md`.
 
 Never hand-edit any of those. The `.html` copies embed all of `Atanor.html`, so a code change
@@ -77,11 +77,25 @@ category can share a name and differ in content or order.
 - The 88-position categories share `anguloInicial` 277, ordered by right ascension, so the zodiac
   constellations fall inside their sector of the Zodiaco category. Keep positions aligned between them.
 
+## Astral alignment (Alineación Astral)
+
+Book pp. 56–59: an idea goes in the center; from each chosen circle one sombra is aligned on an axis
+(south by default); "entering" a sombra shows its column, the same position in the other categories of
+its table plus the module's tables; what is taken composes the idea's image; sombras that line up on
+other bearings give the "astral reflection". The «☉ Alineación Astral» window in Atanor does all of this.
+
+- Saved as `Gran Atanor/Alineaciones/<idea>.json`, format `atanor-alineacion`:
+  `{ idea, eje, circulos: [{categoria, sombra, tomado}], imagen, reflexiones: [{grados, sombras: [{categoria, sombra}], sintesis}] }`.
+  `eje` and `grados` are bearings clockwise from north. `sombra` is the item's `nota`.
+- Module tables may start at another sombra than the category; Atanor guesses the column offset from the
+  best-matching module table, and the user can shift it («⟳ Correr columnas»), stored in `localStorage` → `atanor_desfases`.
+- Book text about an idea is paraphrased, never copied: the repository is public.
+
 ## Obsidian conventions
 
 The vault is meant to be read as a graph: one note per item, linked to its categories.
 
-- There are no notes for orientations or combined circles.
+- There are no notes for orientations or combined circles. `Ideas/` holds one generated note per alignment.
 - Items shared between categories reuse one note (Agua, Tierra, Fuego, Mercurio).
 - Zodiac constellations are named `X (constelación)` so they do not clash with the sign notes.
 - A note name must not match a category name: both resolve as the same `[[link]]`.
