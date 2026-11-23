@@ -1,0 +1,39 @@
+{
+  "formato": "atanor-circulos",
+  "version": 1,
+  "descripcion": "anguloInicial: grados en sentido horario desde el norte (arriba) donde va la primera sombra; las demás siguen en sentido horario. En cada sombra solo se dibuja el texto antes de \":\"; lo demás es su significado.",
+  "circulos": [
+    {
+      "nombre": "Ciclo Lunar",
+      "fuente": "Las ocho fases de la Luna en un mes sinódico de unos 29,5 días, empezando por la luna nueva al norte",
+      "estilo": "normal",
+      "textoRecto": true,
+      "anillos": [
+        {
+          "radio": 200,
+          "anguloInicial": 0,
+          "sombras": [
+            "🌑️: Luna nueva · hacia el día 0 (Norte)",
+            "🌒️: Luna creciente · días 1 a 6 (Noreste)",
+            "🌓️: Cuarto creciente · hacia el día 7 (Este)",
+            "🌔️: Gibosa creciente · días 8 a 14 (Sureste)",
+            "🌕️: Luna llena · hacia el día 15 (Sur)",
+            "🌖️: Gibosa menguante · días 16 a 21 (Suroeste)",
+            "🌗️: Cuarto menguante · hacia el día 22 (Oeste)",
+            "🌘️: Luna menguante · días 23 a 29 (Noroeste)"
+          ],
+          "items": [
+            { "nota": "Luna nueva", "orientacion": "Norte" },
+            { "nota": "Luna creciente", "orientacion": "Noreste" },
+            { "nota": "Cuarto creciente", "orientacion": "Este" },
+            { "nota": "Gibosa creciente", "orientacion": "Sureste" },
+            { "nota": "Luna llena", "orientacion": "Sur" },
+            { "nota": "Gibosa menguante", "orientacion": "Suroeste" },
+            { "nota": "Cuarto menguante", "orientacion": "Oeste" },
+            { "nota": "Luna menguante", "orientacion": "Noroeste" }
+          ]
+        }
+      ]
+    }
+  ]
+}

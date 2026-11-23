@@ -13,6 +13,7 @@ Todas las categorías, agrupadas por tabla (número de sombras) como en el Módu
 - [[Tria Prima]]
 
 ## Tétrada · 4 sombras
+- [[Ciclo Menstrual]]
 - [[Elementos]]
 
 ## Péntada · 5 sombras
@@ -25,6 +26,7 @@ Todas las categorías, agrupadas por tabla (número de sombras) como en el Módu
 - [[Astros]]
 
 ## Ogdóada · 8 sombras
+- [[Ciclo Lunar]]
 - [[Eones de Valentín]]
 
 ## Enéada · 9 sombras

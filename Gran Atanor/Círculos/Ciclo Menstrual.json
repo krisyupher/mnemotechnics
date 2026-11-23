@@ -1,0 +1,31 @@
+{
+  "formato": "atanor-circulos",
+  "version": 1,
+  "descripcion": "anguloInicial: grados en sentido horario desde el norte (arriba) donde va la primera sombra; las demás siguen en sentido horario. En cada sombra solo se dibuja el texto antes de \":\"; lo demás es su significado.",
+  "circulos": [
+    {
+      "nombre": "Ciclo Menstrual",
+      "fuente": "Las cuatro fases del ciclo menstrual en un ciclo típico de unos 28 días; empieza al norte como el Ciclo Lunar, con la menstruación junto a la luna nueva y la ovulación junto a la luna llena",
+      "estilo": "normal",
+      "textoRecto": true,
+      "anillos": [
+        {
+          "radio": 200,
+          "anguloInicial": 0,
+          "sombras": [
+            "🩸: Menstruación · días 1 a 5 (Norte)",
+            "🌱: Fase folicular · días 6 a 13 (Este)",
+            "🥚: Ovulación · hacia el día 14 (Sur)",
+            "🍂: Fase lútea · días 15 a 28 (Oeste)"
+          ],
+          "items": [
+            { "nota": "Menstruación", "orientacion": "Norte" },
+            { "nota": "Fase folicular", "orientacion": "Este" },
+            { "nota": "Ovulación", "orientacion": "Sur" },
+            { "nota": "Fase lútea", "orientacion": "Oeste" }
+          ]
+        }
+      ]
+    }
+  ]
+}
