@@ -30,12 +30,13 @@ describe('catálogo real (Círculos/, Combinados/, Alineaciones/)', () => {
     });
 
     it('resuelve los anillos de los combinados con las sombras de su categoría', () => {
-        for (const comb of catalogo.combinados) {
-            for (const a of comb.anillos) {
-                const cat = catalogo.categorias.find(c => c.nombre === a.nombre);
-                expect(cat, `${comb.nombre} → ${a.nombre}`).toBeDefined();
-                expect(a.sombras).toBe(cat!.anillos[0].sombras);
-            }
+        // Un anillo puede ser una referencia { categoria } o traer sus propias sombras
+        const referencias = catalogo.combinados.flatMap(comb => comb.anillos.filter(a => a.categoria).map(a => ({ comb, a })));
+        expect(referencias.length).toBeGreaterThan(0);
+        for (const { comb, a } of referencias) {
+            const cat = catalogo.categorias.find(c => c.nombre === a.categoria);
+            expect(cat, `${comb.nombre} → ${a.categoria}`).toBeDefined();
+            expect(a.sombras).toBe(cat!.anillos[0].sombras);
         }
     });
 
@@ -67,6 +68,11 @@ describe('construirCatalogo', () => {
     it('rechaza un combinado que nombra una categoría que no existe', () => {
         const comb: [string, DocumentoCirculos] = ['c.json', { formato: 'atanor-circulos', circulos: [{ nombre: 'C', anillos: [{ radio: 1, categoria: 'Nada' }] }] }];
         expect(() => construirCatalogo([doc('A', ['a', 'b'])], [comb])).toThrow(/Nada/);
+    });
+
+    it('avisa de un combinado con un anillo vacío', () => {
+        const comb: [string, DocumentoCirculos] = ['c.json', { formato: 'atanor-circulos', circulos: [{ nombre: 'C', anillos: [{ radio: 1, sombras: [] }] }] }];
+        expect(revisarCatalogo(construirCatalogo([doc('A', ['a', 'b'])], [comb]))).toContain('El anillo 1 de «C» no tiene sombras');
     });
 
     it('avisa si una sombra se llama igual que una categoría', () => {

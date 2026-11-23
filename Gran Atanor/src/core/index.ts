@@ -3,4 +3,5 @@ export * from './tablas';
 export * from './catalogo';
 export * from './geometria';
 export * from './columnas';
+export * from './texto';
 export type * from './tipos';

@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-    construirCatalogo, esCeldaImagen, nombreTabla, revisarCatalogo,
+    conPresentacionEmoji, construirCatalogo, esCeldaImagen, nombreTabla, revisarCatalogo,
     type Alineacion, type Anillo, type DocumentoCirculos, type Item, type Plantilla
 } from '../Gran Atanor/src/core/index.ts';
 
@@ -49,8 +49,8 @@ const DESTINO_SVG = path.join(BOVEDA, 'Círculos');
 const FONDO = '#0a0a0a', LINEA = '#666666', TEXTO = '#e0e0e0';
 const FUENTE_TEXTO = "'Palatino Linotype', 'Book Antiqua', Palatino, 'Segoe UI Symbol', 'Noto Sans Symbols', serif";
 const escaparXML = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-// Igual que en Atanor: solo se ve lo que va antes de ':'
-const textoVisible = (sombra: string) => sombra.split(':')[0].trim();
+// Igual que en Atanor: solo se ve lo que va antes de ':', con los emojis en color
+const textoVisible = (sombra: string) => conPresentacionEmoji(sombra.split(":")[0].trim());
 
 function circuloASVG(circulo: Plantilla): string {
     const radioMax = Math.max(...circulo.anillos.map(a => a.radio));

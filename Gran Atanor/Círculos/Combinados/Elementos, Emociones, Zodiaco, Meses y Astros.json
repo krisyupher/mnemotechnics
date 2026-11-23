@@ -1,0 +1,98 @@
+{
+  "formato": "atanor-circulos",
+  "version": 1,
+  "circulos": [
+    {
+      "nombre": "Elementos, Emociones, Zodiaco, Meses y Astros",
+      "estilo": "luliano",
+      "textoRecto": false,
+      "textoRadial": false,
+      "x": -386,
+      "y": -67,
+      "tamanoFuente": 18,
+      "proporcionFuente": 1,
+      "radioCentral": 60,
+      "mostrarLineasLulianas": true,
+      "colorLineasLulianas": "#666666",
+      "transparenteLuliano": false,
+      "anillos": [
+        {
+          "nombre": "Elementos",
+          "radio": 80,
+          "anguloInicial": 0,
+          "sombras": [
+            "🜃 Tierra · Tradición",
+            "🜂 Fuego · Belleza",
+            "🜄 Agua · Creatividad",
+            "🜁 Aire · Practicidad"
+          ]
+        },
+        {
+          "nombre": "Emociones",
+          "radio": 100,
+          "anguloInicial": 209.971245,
+          "sombras": [
+            "Miedo",
+            "Ira",
+            "Asco",
+            "Tristeza",
+            "Alegría",
+            "Curiosidad"
+          ]
+        },
+        {
+          "nombre": "Zodiaco",
+          "radio": 120,
+          "anguloInicial": 150,
+          "sombras": [
+            "♐︎ Sagitario",
+            "♑︎ Capricornio",
+            "♒︎ Acuario",
+            "♓︎ Piscis",
+            "♈︎ Aries",
+            "♉︎ Tauro",
+            "♊︎ Geminis",
+            "♋︎ Cáncer",
+            "♌︎ Leo",
+            "♍︎ Virgo",
+            "♎︎ Libra",
+            "♏︎ Escorpio"
+          ]
+        },
+        {
+          "nombre": "Meses",
+          "radio": 140,
+          "anguloInicial": 180,
+          "sombras": [
+            "Enero",
+            "Febrero",
+            "Marzo",
+            "Abril",
+            "Mayo",
+            "Junio",
+            "Julio",
+            "Agosto",
+            "Septiembre",
+            "Octubre",
+            "Noviembre",
+            "Diciembre"
+          ]
+        },
+        {
+          "nombre": "Astros",
+          "radio": 160,
+          "anguloInicial": 205.714286,
+          "sombras": [
+            "☽ Luna",
+            "☿ Mercurio",
+            "♀ Venus",
+            "⊙ Sol",
+            "♂ Marte",
+            "♃ Júpiter",
+            "♄ Saturno"
+          ]
+        }
+      ]
+    }
+  ]
+}

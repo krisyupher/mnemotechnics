@@ -604,6 +604,22 @@ function guardarCirculosJSON() {
     a.click();
 }
 
+// Un anillo de combinado no trae sombras, solo { categoria, radio, anguloInicial? }: las toma de la
+// categoría ya cargada en el catálogo (window.CIRCULOS_LIBRO), igual que al insertar un combinado.
+function resolverAnillosDeReferencia(p) {
+    let catalogo = window.CIRCULOS_LIBRO || [];
+    return { ...p, anillos: (p.anillos || []).map(a => {
+        if(Array.isArray(a.sombras)) return a;
+        let cat = catalogo.find(c => c.nombre === a.categoria && c.anillos && c.anillos[0] && Array.isArray(c.anillos[0].sombras));
+        if(!cat) throw new Error(`no existe la categoría «${a.categoria}»`);
+        return {
+            nombre: a.nombre || cat.nombre, radio: a.radio,
+            anguloInicial: a.anguloInicial !== undefined ? a.anguloInicial : cat.anillos[0].anguloInicial,
+            sombras: [...cat.anillos[0].sombras]
+        };
+    }) };
+}
+
 function abrirCirculosJSON(input) {
     let archivo = input.files[0];
     if(!archivo) return;
@@ -618,7 +634,8 @@ function abrirCirculosJSON(input) {
             let cx = (canvas.width/2 - cam.x)/cam.zoom, cy = (canvas.height/2 - cam.y)/cam.zoom;
             let base = lista[0].x !== undefined ? { x: lista[0].x, y: lista[0].y } : null;
             let siguienteX = cx, nuevos = [];
-            lista.forEach(p => {
+            lista.forEach(p0 => {
+                let p = resolverAnillosDeReferencia(p0);
                 let radioMax = Math.max(60, ...(p.anillos || []).map(a => a.radio));
                 let x, y;
                 if(base && p.x !== undefined) { x = cx + p.x - base.x; y = cy + p.y - base.y; }
@@ -995,7 +1012,8 @@ function dibujar() {
 
                 } else {
                     // 3. Lógica para Texto Normal (Incluyendo Estilo Luliano)
-                    txtVisual = txtVisual + '\uFE0E';
+                    // Los emojis se piden en color; el '\uFE0E' final solo afecta a un \u00FAltimo s\u00EDmbolo sin selector
+                    txtVisual = Nucleo.conPresentacionEmoji(txtVisual) + '\uFE0E';
                     // Luliano curva el texto sobre el anillo, salvo en orientación radial (nombres largos)
                     if(c.estilo === 'luliano' && !c.textoRadial) {
                         ctx.save();
@@ -1004,7 +1022,8 @@ function dibujar() {
                         let charStartAngle = angle - spanAngulo/2;
                         
                         ctx.fillStyle = colorLuz;
-                        let chars = Array.from(txtVisual);
+                        // Por grafemas: un emoji y su selector de color se dibujan juntos
+                        let chars = Nucleo.grafemas(txtVisual);
                         for(let j=0; j<chars.length; j++) {
                             let char = chars[j]; let cw = ctx.measureText(char).width;
                             let charAng = charStartAngle + (cw/2)/radioTexto;

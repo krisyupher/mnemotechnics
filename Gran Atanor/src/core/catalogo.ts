@@ -54,7 +54,7 @@ export function construirCatalogo(
                 if (!cat) throw new Error(`${c.nombre}: no existe la categoría «${a.categoria}»`);
                 const base = cat.anillos[0];
                 return {
-                    nombre: cat.nombre, nombresAnteriores: cat.nombresAnteriores, radio: a.radio,
+                    categoria: cat.nombre, nombre: cat.nombre, nombresAnteriores: cat.nombresAnteriores, radio: a.radio,
                     anguloInicial: a.anguloInicial ?? base.anguloInicial, sombras: base.sombras
                 };
             });
@@ -101,8 +101,12 @@ export function revisarCatalogo({ categorias, combinados, alineaciones }: Catalo
     // Una nota de sombra no puede llamarse como una categoría: en Obsidian sería el mismo [[enlace]]
     const notas = new Set(categorias.flatMap(c => (c.anillos[0].items ?? []).filter(Boolean).map(it => it!.nota)));
     for (const n of notas) if (nombres.has(n)) problemas.push(`La sombra «${n}» se llama igual que una categoría`);
+    const nombresCombinados = new Set<string>();
     for (const c of combinados) {
         if (nombres.has(c.nombre)) problemas.push(`El combinado «${c.nombre}» se llama igual que una categoría`);
+        if (nombresCombinados.has(c.nombre)) problemas.push(`Combinado repetido: «${c.nombre}»`);
+        nombresCombinados.add(c.nombre);
+        c.anillos.forEach((a, i) => { if (!a.sombras.length) problemas.push(`El anillo ${i + 1} de «${c.nombre}» no tiene sombras`); });
     }
     const porNombre = new Map(categorias.map(c => [c.nombre, c]));
     for (const al of alineaciones) {
