@@ -1,0 +1,165 @@
+{
+  "formato": "atanor-circulos",
+  "version": 1,
+  "descripcion": "anguloInicial: grados en sentido horario desde el norte (arriba) donde va la primera sombra; las demás siguen en sentido horario. En cada sombra solo se dibuja el texto antes de \":\"; lo demás es su significado.",
+  "circulos": [
+    {
+      "nombre": "Animales",
+      "fuente": "Un animal por sombra de la Icosióctada (A–Z, Θ, Ψ), en la misma posición que su letra en el Alfabeto, con su nombre científico",
+      "estilo": "normal",
+      "textoRadial": true,
+      "tamanoFuente": 14,
+      "radioCentral": 150,
+      "anillos": [
+        {
+          "radio": 300,
+          "anguloInicial": 192.857143,
+          "sombras": [
+            "🐼 Panda: Ailuropoda melanoleuca",
+            "🐂 Toro: Bos taurus",
+            "🐍 Serpiente de cascabel: Crotalus horridus",
+            "🐉 Dragón volador: Draco volans",
+            "🐎 Caballo: Equus caballus",
+            "🐈 Gato: Felis catus",
+            "🐓 Gallo: Gallus gallus",
+            "🦫 Capibara: Hydrochoerus hydrochaeris",
+            "🦎 Iguana: Iguana iguana",
+            "🐭 Jerbo: Jaculus jaculus",
+            "🦜 Kakapo: Strigops habroptilus",
+            "🐾 Lince: Lynx lynx",
+            "🦘 Canguro: Macropus giganteus",
+            "🐍 Cobra: Naja naja",
+            "🐙 Pulpo: Octopus vulgaris",
+            "🐆 Puma: Puma concolor",
+            "🐦‍⬛ Zanate: Quiscalus mexicanus",
+            "🐦 Reyezuelo: Regulus regulus",
+            "🐍 Víbora pigmea: Sistrurus miliarius",
+            "🐢 Tortuga: Testudo hermanni",
+            "🦊 Zorro gris: Urocyon cinereoargenteus",
+            "🦎 Dragón de Komodo: Varanus komodoensis",
+            "🐸 Rana: Werneria preussi",
+            "🐝 Avispa parásita: Xorides praecatorius",
+            "🐀 Peste bubónica: Yersinia pestis",
+            "🐤 Pájaro amarillo: Zosterops",
+            "🦉 Lechuza: Tyto alba",
+            "🐨 Coala: Phascolarctos cinereus"
+          ],
+          "items": [
+            {
+              "nota": "Panda",
+              "orientacion": "Sur"
+            },
+            {
+              "nota": "Toro",
+              "orientacion": "Suroeste"
+            },
+            {
+              "nota": "Serpiente de cascabel",
+              "orientacion": "Suroeste"
+            },
+            {
+              "nota": "Dragón volador",
+              "orientacion": "Suroeste"
+            },
+            {
+              "nota": "Caballo",
+              "orientacion": "Suroeste"
+            },
+            {
+              "nota": "Gato",
+              "orientacion": "Oeste"
+            },
+            {
+              "nota": "Gallo",
+              "orientacion": "Oeste"
+            },
+            {
+              "nota": "Capibara",
+              "orientacion": "Oeste"
+            },
+            {
+              "nota": "Iguana",
+              "orientacion": "Noroeste"
+            },
+            {
+              "nota": "Jerbo",
+              "orientacion": "Noroeste"
+            },
+            {
+              "nota": "Kakapo",
+              "orientacion": "Noroeste"
+            },
+            {
+              "nota": "Lince euroasiático",
+              "orientacion": "Noroeste"
+            },
+            {
+              "nota": "Canguro",
+              "orientacion": "Norte"
+            },
+            {
+              "nota": "Cobra",
+              "orientacion": "Norte"
+            },
+            {
+              "nota": "Pulpo",
+              "orientacion": "Norte"
+            },
+            {
+              "nota": "Puma",
+              "orientacion": "Noreste"
+            },
+            {
+              "nota": "Zanate",
+              "orientacion": "Noreste"
+            },
+            {
+              "nota": "Reyezuelo",
+              "orientacion": "Noreste"
+            },
+            {
+              "nota": "Víbora pigmea",
+              "orientacion": "Noreste"
+            },
+            {
+              "nota": "Tortuga",
+              "orientacion": "Este"
+            },
+            {
+              "nota": "Zorro gris",
+              "orientacion": "Este"
+            },
+            {
+              "nota": "Dragón de Komodo",
+              "orientacion": "Este"
+            },
+            {
+              "nota": "Rana",
+              "orientacion": "Sureste"
+            },
+            {
+              "nota": "Avispa parásita",
+              "orientacion": "Sureste"
+            },
+            {
+              "nota": "Peste bubónica",
+              "orientacion": "Sureste"
+            },
+            {
+              "nota": "Pájaro amarillo",
+              "orientacion": "Sureste"
+            },
+            {
+              "nota": "Lechuza",
+              "orientacion": "Sur"
+            },
+            {
+              "nota": "Coala",
+              "orientacion": "Sur"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

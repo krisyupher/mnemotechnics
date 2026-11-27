@@ -43,6 +43,7 @@ Todas las categorías, agrupadas por tabla (número de sombras) como en el Módu
 
 ## Icosióctada · 28 sombras
 - [[Alfabeto]]
+- [[Animales]]
 
 ## Octacontaóctada · 88 sombras
 - [[Caballeros del Zodiaco]]
