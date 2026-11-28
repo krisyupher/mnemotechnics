@@ -16,6 +16,7 @@ Tools and notes for the **Método Ícaro**, a way of memorizing books with conce
 | `Gran Atanor/Círculos/`, `Alineaciones/` | **Source of truth:** one `.json` per category (plus `Combinados/`) and per idea |
 | `Gran Atanor/legado/` | The last offline build, only to export old browser data (see below) |
 | `MetodoIcaro/` | Obsidian vault (generated notes plus hand-written descriptions) |
+| `Ciudad de la Memoria/` | Standalone 3D memory palace (`ciudad.html`, Three.js 170 from jsdelivr via import map, own code as classic scripts) opened from disk: each building is a circular amphitheatre, one ring per floor, 28 positions with 28 at the entrance, a stair tower at each reference (7, 14, 21, 28); content in `datos/` (one file per floor, listed in `datos/indice.js`), images in `imagenes/`. Own rules in its `CLAUDE.md`; user guide in `LEEME.md`; check data with `node "Ciudad de la Memoria/herramientas/revisar-datos.mjs"`; test `tests/e2e/ciudad.spec.ts` |
 | `herramientas/` | Node scripts: Obsidian sync and images |
 | `tests/unit/`, `tests/e2e/` | Vitest (core, against the real data) and Playwright (Atanor in Chromium) |
 | `.claude/agents/`, `.claude/skills/orquestar/` | Specialist agents and the `/orquestar` playbook |
