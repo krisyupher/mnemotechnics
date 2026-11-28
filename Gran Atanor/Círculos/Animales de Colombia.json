@@ -1,0 +1,165 @@
+{
+  "formato": "atanor-circulos",
+  "version": 1,
+  "descripcion": "anguloInicial: grados en sentido horario desde el norte (arriba) donde va la primera sombra; las demás siguen en sentido horario. En cada sombra solo se dibuja el texto antes de \":\"; lo demás es su significado.",
+  "circulos": [
+    {
+      "nombre": "Animales de Colombia",
+      "fuente": "Un animal de Colombia por sombra de la Icosióctada (A–Z, Θ, Ψ), en la misma posición que su letra en el Alfabeto, con su nombre científico",
+      "estilo": "normal",
+      "textoRadial": true,
+      "tamanoFuente": 14,
+      "radioCentral": 150,
+      "anillos": [
+        {
+          "radio": 300,
+          "anguloInicial": 192.857143,
+          "sombras": [
+            "🦜 Guacamaya roja: Ara macao",
+            "🦥 Perezoso: Bradypus variegatus",
+            "🐊 Cocodrilo americano: Crocodylus acutus",
+            "🐾 Armadillo: Dasypus novemcinctus",
+            "🐍 Anaconda: Eunectes murinus",
+            "🐦 Fragata: Fregata magnificens",
+            "🦅 Águila mora: Geranoaetus melanoleucus",
+            "🦅 Águila arpía: Harpia harpyja",
+            "🐬 Delfín rosado: Inia geoffrensis",
+            "🐦 Jacana: Jacana jacana",
+            "🐢 Tortuga de pantano: Kinosternon scorpioides",
+            "🐆 Ocelote: Leopardus pardalis",
+            "🐾 Oso hormiguero: Myrmecophaga tridactyla",
+            "🦝 Coatí: Nasua nasua",
+            "🐔 Guacharaca: Ortalis columbiana",
+            "🐆 Jaguar: Panthera onca",
+            "🐦‍⬛ Zanate caribeño: Quiscalus lugubris",
+            "🐦 Tucán: Ramphastos sulfuratus",
+            "🐒 Tití cabeciblanco: Saguinus oedipus",
+            "🐻 Oso de anteojos: Tremarctos ornatus",
+            "🦅 Gavilán negro: Urubitinga urubitinga",
+            "🦅 Cóndor de los Andes: Vultur gryphus",
+            "🐦 Hormiguero: Willisornis poecilinotus",
+            "🐦 Trepatroncos: Xiphorhynchus guttatus",
+            "🦔 Puercoespín: Coendou prehensilis",
+            "🐟 Bagre: Zungaro zungaro",
+            "🕷️ Tarántula: Theraphosa blondi",
+            "🦋 Mariposa: Phoebis philea"
+          ],
+          "items": [
+            {
+              "nota": "Guacamaya roja",
+              "orientacion": "Sur"
+            },
+            {
+              "nota": "Perezoso de tres dedos",
+              "orientacion": "Suroeste"
+            },
+            {
+              "nota": "Cocodrilo americano",
+              "orientacion": "Suroeste"
+            },
+            {
+              "nota": "Armadillo",
+              "orientacion": "Suroeste"
+            },
+            {
+              "nota": "Anaconda",
+              "orientacion": "Suroeste"
+            },
+            {
+              "nota": "Fragata",
+              "orientacion": "Oeste"
+            },
+            {
+              "nota": "Águila mora",
+              "orientacion": "Oeste"
+            },
+            {
+              "nota": "Águila arpía",
+              "orientacion": "Oeste"
+            },
+            {
+              "nota": "Delfín rosado",
+              "orientacion": "Noroeste"
+            },
+            {
+              "nota": "Jacana",
+              "orientacion": "Noroeste"
+            },
+            {
+              "nota": "Tortuga de pantano",
+              "orientacion": "Noroeste"
+            },
+            {
+              "nota": "Ocelote",
+              "orientacion": "Noroeste"
+            },
+            {
+              "nota": "Oso hormiguero",
+              "orientacion": "Norte"
+            },
+            {
+              "nota": "Coatí",
+              "orientacion": "Norte"
+            },
+            {
+              "nota": "Guacharaca colombiana",
+              "orientacion": "Norte"
+            },
+            {
+              "nota": "Jaguar",
+              "orientacion": "Noreste"
+            },
+            {
+              "nota": "Zanate caribeño",
+              "orientacion": "Noreste"
+            },
+            {
+              "nota": "Tucán pico iris",
+              "orientacion": "Noreste"
+            },
+            {
+              "nota": "Tití cabeciblanco",
+              "orientacion": "Noreste"
+            },
+            {
+              "nota": "Oso de anteojos",
+              "orientacion": "Este"
+            },
+            {
+              "nota": "Gavilán negro",
+              "orientacion": "Este"
+            },
+            {
+              "nota": "Cóndor de los Andes",
+              "orientacion": "Este"
+            },
+            {
+              "nota": "Hormiguero de espalda escamada",
+              "orientacion": "Sureste"
+            },
+            {
+              "nota": "Trepatroncos",
+              "orientacion": "Sureste"
+            },
+            {
+              "nota": "Puercoespín",
+              "orientacion": "Sureste"
+            },
+            {
+              "nota": "Bagre",
+              "orientacion": "Sureste"
+            },
+            {
+              "nota": "Tarántula goliat",
+              "orientacion": "Sur"
+            },
+            {
+              "nota": "Mariposa amarilla",
+              "orientacion": "Sur"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -38,7 +38,7 @@ En el orden del círculo: la primera y las demás en sentido horario.
 | 20 | 🐢 | [[Tortuga]] | Este | Testudo hermanni |
 | 21 | 🦊 | [[Zorro gris]] | Este | Urocyon cinereoargenteus |
 | 22 | 🦎 | [[Dragón de Komodo]] | Este | Varanus komodoensis |
-| 23 | 🐸 | [[Rana]] | Sureste | Werneria preussi |
+| 23 | 🐸 | [[Sapo]] | Sureste | Werneria preussi |
 | 24 | 🐝 | [[Avispa parásita]] | Sureste | Xorides praecatorius |
 | 25 | 🐀 | [[Peste bubónica]] | Sureste | Yersinia pestis |
 | 26 | 🐤 | [[Pájaro amarillo]] | Sureste | Zosterops |

@@ -1,0 +1,165 @@
+{
+  "formato": "atanor-circulos",
+  "version": 1,
+  "descripcion": "anguloInicial: grados en sentido horario desde el norte (arriba) donde va la primera sombra; las demás siguen en sentido horario. En cada sombra solo se dibuja el texto antes de \":\"; lo demás es su significado.",
+  "circulos": [
+    {
+      "nombre": "Animales del mundo",
+      "fuente": "Un animal conocido en todo el mundo por sombra de la Icosióctada (A–Z, Θ, Ψ), en la misma posición que su letra en el Alfabeto, con su nombre científico",
+      "estilo": "normal",
+      "textoRadial": true,
+      "tamanoFuente": 14,
+      "radioCentral": 150,
+      "anillos": [
+        {
+          "radio": 300,
+          "anguloInicial": 192.857143,
+          "sombras": [
+            "🦅 Águila real: Aquila chrysaetos",
+            "🐋 Ballena azul: Balaenoptera musculus",
+            "🦈 Tiburón blanco: Carcharodon carcharias",
+            "🐬 Delfín común: Delphinus delphis",
+            "🐘 Elefante asiático: Elephas maximus",
+            "🦅 Halcón peregrino: Falco peregrinus",
+            "🦍 Gorila: Gorilla gorilla",
+            "🦛 Hipopótamo: Hippopotamus amphibius",
+            "🐒 Indri: Indri indri",
+            "🦞 Langosta de roca: Jasus lalandii",
+            "🕷️ Araña: Kukulcania hibernalis",
+            "🐘 Elefante africano: Loxodonta africana",
+            "🐵 Mandril: Mandrillus sphinx",
+            "🐚 Nautilo: Nautilus pompilius",
+            "🦆 Ornitorrinco: Ornithorhynchus anatinus",
+            "🐅 Tigre: Panthera tigris",
+            "🐦 Quelea: Quelea quelea",
+            "🦏 Rinoceronte: Rhinoceros unicornis",
+            "🪶 Avestruz: Struthio camelus",
+            "🐬 Delfín mular: Tursiops truncatus",
+            "🐻‍❄️ Oso polar: Ursus maritimus",
+            "🦊 Zorro rojo: Vulpes vulpes",
+            "🦘 Wallaby: Wallabia bicolor",
+            "🐟 Pez espada: Xiphias gladius",
+            "🦫 Castor: Castor fiber",
+            "🦭 León marino: Zalophus californianus",
+            "🦉 Búho: Bubo bubo",
+            "🐐 Cabra de las Rocosas: Oreamnos americanus"
+          ],
+          "items": [
+            {
+              "nota": "Águila real",
+              "orientacion": "Sur"
+            },
+            {
+              "nota": "Ballena azul",
+              "orientacion": "Suroeste"
+            },
+            {
+              "nota": "Tiburón blanco",
+              "orientacion": "Suroeste"
+            },
+            {
+              "nota": "Delfín común",
+              "orientacion": "Suroeste"
+            },
+            {
+              "nota": "Elefante asiático",
+              "orientacion": "Suroeste"
+            },
+            {
+              "nota": "Halcón peregrino",
+              "orientacion": "Oeste"
+            },
+            {
+              "nota": "Gorila",
+              "orientacion": "Oeste"
+            },
+            {
+              "nota": "Hipopótamo",
+              "orientacion": "Oeste"
+            },
+            {
+              "nota": "Indri",
+              "orientacion": "Noroeste"
+            },
+            {
+              "nota": "Langosta de roca",
+              "orientacion": "Noroeste"
+            },
+            {
+              "nota": "Araña de grieta",
+              "orientacion": "Noroeste"
+            },
+            {
+              "nota": "Elefante africano",
+              "orientacion": "Noroeste"
+            },
+            {
+              "nota": "Mandril",
+              "orientacion": "Norte"
+            },
+            {
+              "nota": "Nautilo",
+              "orientacion": "Norte"
+            },
+            {
+              "nota": "Ornitorrinco",
+              "orientacion": "Norte"
+            },
+            {
+              "nota": "Tigre",
+              "orientacion": "Noreste"
+            },
+            {
+              "nota": "Quelea",
+              "orientacion": "Noreste"
+            },
+            {
+              "nota": "Rinoceronte indio",
+              "orientacion": "Noreste"
+            },
+            {
+              "nota": "Avestruz",
+              "orientacion": "Noreste"
+            },
+            {
+              "nota": "Delfín mular",
+              "orientacion": "Este"
+            },
+            {
+              "nota": "Oso polar",
+              "orientacion": "Este"
+            },
+            {
+              "nota": "Zorro rojo",
+              "orientacion": "Este"
+            },
+            {
+              "nota": "Wallaby",
+              "orientacion": "Sureste"
+            },
+            {
+              "nota": "Pez espada",
+              "orientacion": "Sureste"
+            },
+            {
+              "nota": "Castor",
+              "orientacion": "Sureste"
+            },
+            {
+              "nota": "León marino",
+              "orientacion": "Sureste"
+            },
+            {
+              "nota": "Búho real",
+              "orientacion": "Sur"
+            },
+            {
+              "nota": "Cabra de las Rocosas",
+              "orientacion": "Sur"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

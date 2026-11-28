@@ -37,7 +37,7 @@
             "🐢 Tortuga: Testudo hermanni",
             "🦊 Zorro gris: Urocyon cinereoargenteus",
             "🦎 Dragón de Komodo: Varanus komodoensis",
-            "🐸 Rana: Werneria preussi",
+            "🐸 Sapo: Werneria preussi",
             "🐝 Avispa parásita: Xorides praecatorius",
             "🐀 Peste bubónica: Yersinia pestis",
             "🐤 Pájaro amarillo: Zosterops",
@@ -134,7 +134,7 @@
               "orientacion": "Este"
             },
             {
-              "nota": "Rana",
+              "nota": "Sapo",
               "orientacion": "Sureste"
             },
             {

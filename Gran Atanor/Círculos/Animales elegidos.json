@@ -1,0 +1,165 @@
+{
+  "formato": "atanor-circulos",
+  "version": 1,
+  "descripcion": "anguloInicial: grados en sentido horario desde el norte (arriba) donde va la primera sombra; las demás siguen en sentido horario. En cada sombra solo se dibuja el texto antes de \":\"; lo demás es su significado.",
+  "circulos": [
+    {
+      "nombre": "Animales elegidos",
+      "fuente": "Un animal por sombra de la Icosióctada (A–Z, Θ, Ψ), escogido entre las otras tres categorías de animales, en la misma posición que su letra en el Alfabeto, con su nombre científico",
+      "estilo": "normal",
+      "textoRadial": true,
+      "tamanoFuente": 14,
+      "radioCentral": 150,
+      "anillos": [
+        {
+          "radio": 300,
+          "anguloInicial": 192.857143,
+          "sombras": [
+            "🦅 Águila real: Aquila chrysaetos",
+            "🐋 Ballena azul: Balaenoptera musculus",
+            "🐊 Cocodrilo americano: Crocodylus acutus",
+            "🐾 Armadillo: Dasypus novemcinctus",
+            "🐘 Elefante asiático: Elephas maximus",
+            "🐈 Gato: Felis catus",
+            "🦍 Gorila: Gorilla gorilla",
+            "🦫 Capibara: Hydrochoerus hydrochaeris",
+            "🦎 Iguana: Iguana iguana",
+            "🦞 Langosta de roca: Jasus lalandii",
+            "🕷️ Araña: Kukulcania hibernalis",
+            "🐾 Lince: Lynx lynx",
+            "🦘 Canguro: Macropus giganteus",
+            "🐚 Nautilo: Nautilus pompilius",
+            "🦆 Ornitorrinco: Ornithorhynchus anatinus",
+            "🐆 Jaguar: Panthera onca",
+            "🐦‍⬛ Zanate: Quiscalus mexicanus",
+            "🦏 Rinoceronte: Rhinoceros unicornis",
+            "🐒 Tití cabeciblanco: Saguinus oedipus",
+            "🐢 Tortuga: Testudo hermanni",
+            "🦊 Zorro gris: Urocyon cinereoargenteus",
+            "🦅 Cóndor de los Andes: Vultur gryphus",
+            "🐸 Sapo: Werneria preussi",
+            "🐝 Avispa parásita: Xorides praecatorius",
+            "🦔 Puercoespín: Coendou prehensilis",
+            "🐟 Bagre: Zungaro zungaro",
+            "🦉 Búho: Bubo bubo",
+            "🦋 Mariposa: Phoebis philea"
+          ],
+          "items": [
+            {
+              "nota": "Águila real",
+              "orientacion": "Sur"
+            },
+            {
+              "nota": "Ballena azul",
+              "orientacion": "Suroeste"
+            },
+            {
+              "nota": "Cocodrilo americano",
+              "orientacion": "Suroeste"
+            },
+            {
+              "nota": "Armadillo",
+              "orientacion": "Suroeste"
+            },
+            {
+              "nota": "Elefante asiático",
+              "orientacion": "Suroeste"
+            },
+            {
+              "nota": "Gato",
+              "orientacion": "Oeste"
+            },
+            {
+              "nota": "Gorila",
+              "orientacion": "Oeste"
+            },
+            {
+              "nota": "Capibara",
+              "orientacion": "Oeste"
+            },
+            {
+              "nota": "Iguana",
+              "orientacion": "Noroeste"
+            },
+            {
+              "nota": "Langosta de roca",
+              "orientacion": "Noroeste"
+            },
+            {
+              "nota": "Araña de grieta",
+              "orientacion": "Noroeste"
+            },
+            {
+              "nota": "Lince euroasiático",
+              "orientacion": "Noroeste"
+            },
+            {
+              "nota": "Canguro",
+              "orientacion": "Norte"
+            },
+            {
+              "nota": "Nautilo",
+              "orientacion": "Norte"
+            },
+            {
+              "nota": "Ornitorrinco",
+              "orientacion": "Norte"
+            },
+            {
+              "nota": "Jaguar",
+              "orientacion": "Noreste"
+            },
+            {
+              "nota": "Zanate",
+              "orientacion": "Noreste"
+            },
+            {
+              "nota": "Rinoceronte indio",
+              "orientacion": "Noreste"
+            },
+            {
+              "nota": "Tití cabeciblanco",
+              "orientacion": "Noreste"
+            },
+            {
+              "nota": "Tortuga",
+              "orientacion": "Este"
+            },
+            {
+              "nota": "Zorro gris",
+              "orientacion": "Este"
+            },
+            {
+              "nota": "Cóndor de los Andes",
+              "orientacion": "Este"
+            },
+            {
+              "nota": "Sapo",
+              "orientacion": "Sureste"
+            },
+            {
+              "nota": "Avispa parásita",
+              "orientacion": "Sureste"
+            },
+            {
+              "nota": "Puercoespín",
+              "orientacion": "Sureste"
+            },
+            {
+              "nota": "Bagre",
+              "orientacion": "Sureste"
+            },
+            {
+              "nota": "Búho real",
+              "orientacion": "Sur"
+            },
+            {
+              "nota": "Mariposa amarilla",
+              "orientacion": "Sur"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
